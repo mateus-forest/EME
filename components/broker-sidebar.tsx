@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation"
 import {
   BarChart3,
   BookOpenText,
+  BriefcaseBusiness,
   Bot,
   Building2,
   CalendarDays,
@@ -76,6 +77,7 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
   {
     label: "DOCUMENTOS",
     items: [
+      { label: "Negócios", icon: BriefcaseBusiness, href: "/corretor/negocios" },
       { label: "Propostas", icon: FileSignature, href: "/corretor/documentos" },
       { label: "Contratos", icon: FileSignature, href: "/corretor/documentos/contratos" },
     ],

@@ -5,9 +5,10 @@ import Link from "next/link"
 import { useParams, useRouter } from "next/navigation"
 import { PropertyPhotoPreview } from "@/components/property-photo-preview"
 import { MARKETPLACE_COVER_REQUIREMENT, MARKETPLACE_MEDIA_RECOMMENDATION } from "@/lib/property-image-requirements"
-import { Bath, BedDouble, BookOpenCheck, CarFront, CircleAlert, FileText, Filter, ImagePlus, KeyRound, MapPin, Mic, MoreHorizontal, PencilLine, Plus, Store, Trash2, X } from "lucide-react"
+import { BookOpenCheck, CircleAlert, FileText, Filter, ImagePlus, KeyRound, Mic, MoreHorizontal, PencilLine, Store, Trash2, X } from "lucide-react"
 import { BrokerFreePlanLimitModal } from "@/components/broker-free-plan-limit-modal"
 import { BrokerPageShell } from "@/components/broker-page-shell"
+import ui from "@/components/portal-premium/portal-premium.module.css"
 import {
   isPropertyPublicationBlockedError,
   useBrokerProperties,
@@ -22,14 +23,13 @@ import { requestPropertyAi } from "@/lib/property-ai-client"
 import { getPropertyImage } from "@/lib/property-media"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { StructuredInput } from "@/components/ui/structured-input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import { BrokerPropertyRentalPanel, BrokerRentalStartDialog, RentalStatusBadge, useBrokerRentals } from "@/components/broker-property-rentals"
+import { BrokerPropertyRentalPanel, BrokerRentalStartDialog, useBrokerRentals } from "@/components/broker-property-rentals"
 
 type EditableProperty = {
   id: string
@@ -556,137 +556,194 @@ export function BrokerMyPropertiesPage({ initialPropertyId }: { initialPropertyI
             </div>
           </div>
         )}
-        {hasActiveFilters && (
-          <div className="mb-4 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3 text-sm text-[#5F6B7A]">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span>Filtrando resultados...</span>
-              <Button type="button" variant="ghost" onClick={clearFilters} className="h-8 rounded-lg border border-black/[0.06] bg-white/80 px-3 text-xs text-[#4B5563] hover:bg-white hover:text-[#050505]">
-                Limpar filtros
-              </Button>
-            </div>
-          </div>
-        )}
-
-        <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[1.15rem] border border-black/[0.06] bg-white/80 px-4 py-3 text-sm text-[#667085]">
-          <span><strong className="text-[#111827]">{rentalSummary.sale}</strong> à venda</span><span>·</span><span><strong className="text-[#111827]">{rentalSummary.available}</strong> disponíveis para aluguel</span><span>·</span><span><strong className="text-[#111827]">{rentalSummary.active}</strong> locações ativas</span>
-        </div>
-        {rentalManagement.error ? <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{rentalManagement.error}</div> : null}
-
-        {hasProperties ? (
-          <section className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 min-[1380px]:grid-cols-4">
-            {filteredProperties.map((property) => (
-              <Card
-                key={property.id}
-                className="flex h-full min-w-0 flex-col overflow-hidden rounded-[1.15rem] border-black/[0.065] bg-white/94 py-0 shadow-[0_10px_30px_rgba(15,23,42,0.045)] transition-all hover:-translate-y-0.5 hover:border-[#009b3a]/14 hover:shadow-[0_16px_38px_rgba(15,23,42,0.07)]"
+        <div className={ui.scope}>
+          <div className={ui.tabs} role="group" aria-label="Filtrar imóveis por finalidade">
+            {[
+              { value: "all" as const, label: "Todos", count: properties.length },
+              { value: "sale" as const, label: "Venda", count: rentalSummary.sale },
+              { value: "rent" as const, label: "Aluguel", count: properties.filter((property) => property.purpose === "Locação").length },
+              { value: "active" as const, label: "Locações ativas", count: rentalSummary.active },
+            ].map((tab) => (
+              <button
+                key={tab.value}
+                type="button"
+                className={ui.tab}
+                aria-pressed={rentalView === tab.value}
+                onClick={() => setRentalView(tab.value)}
               >
-                <CardContent className="flex h-full min-w-0 flex-col gap-3 p-2.5 sm:p-3">
-                  <div className={`relative min-h-0 w-full overflow-hidden rounded-[0.9rem] border border-black/[0.055] ${getPropertyImage(property.images?.[0] ?? null, property.id) ? "aspect-[16/9] bg-[#fbfbf8]" : "aspect-[16/9] bg-[linear-gradient(180deg,#f8faf8_0%,#f3f5f2_100%)]"}`}>
-                    {getPropertyImage(property.images?.[0] ?? null, property.id) ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={getPropertyImage(property.images?.[0] ?? null, property.id)} alt={property.title} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center px-4 text-center">
-                        <div className="flex size-12 items-center justify-center rounded-2xl border border-black/[0.05] bg-white/70">
-                          <ImagePlus className="size-5 text-[#8B95A1]" />
-                        </div>
-                        <p className="mt-2 text-xs font-medium text-[#5F6B7A]">Sem imagem cadastrada</p>
-                      </div>
-                    )}
-                    {getPropertyImage(property.images?.[0] ?? null, property.id) ? <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" /> : null}
-                    <div className="absolute top-2 left-2 flex flex-wrap gap-1.5">
-                      {property.published ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#009b3a]/16 bg-white/92 px-2 py-0.5 text-[10px] font-semibold text-[#008633] backdrop-blur-md">
-                          <BookOpenCheck className="size-3" /> Catálogo
-                        </span>
-                      ) : null}
-                      {property.marketplacePublished ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#009b3a]/16 bg-white/92 px-2 py-0.5 text-[10px] font-semibold text-[#008633] backdrop-blur-md">
-                          <Store className="size-3" /> Marketplace
-                        </span>
-                      ) : null}
-                      <RentalStatusBadge purpose={property.purpose} active={Boolean(rentalManagement.activeByProperty[property.id])} available={rentalManagement.availability[property.id] !== false} hasHistory={Boolean(rentalManagement.byProperty[property.id]?.length)} />
-                    </div>
-                  </div>
-
-                  <div className="flex min-w-0 flex-1 flex-col gap-2.5 px-0.5">
-                    <div className="min-w-0">
-                      {property.publicCode ? (
-                        <span className="mb-1.5 inline-flex rounded-full border border-[#009b3a]/14 bg-[#009b3a]/7 px-2 py-0.5 text-[10px] font-semibold text-[#008633]">
-                          Imóvel {property.publicCode}
-                        </span>
-                      ) : null}
-                      <h2 className="line-clamp-1 text-base font-semibold leading-tight text-[#111827]">{property.title}</h2>
-                      <div className="mt-1.5 flex items-center gap-1.5 text-xs text-[#667085]">
-                        <MapPin className="size-3.5 shrink-0 text-[#009b3a]" />
-                        <span className="truncate">{property.location}</span>
-                      </div>
-                      <p className="mt-2 text-xl font-semibold tracking-tight text-[#111827]">{property.price}</p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 text-xs text-[#667085]">
-                      <Spec icon={BedDouble} value={`${property.bedrooms} quartos`} />
-                      <Spec icon={Bath} value={`${property.bathrooms} banheiros`} />
-                      <Spec icon={CarFront} value={`${property.parking} vagas`} />
-                    </div>
-                  </div>
-
-                  <div className="mt-auto flex min-w-0 flex-col gap-2.5 px-0.5 pb-0.5">
-                    {!property.marketplacePublished && property.images.length > 0 ? (
-                      <div className="text-xs leading-5 text-amber-800">
-                        <p role="status">{MARKETPLACE_MEDIA_RECOMMENDATION}</p>
-                        <button type="button" onClick={() => void toggleMarketplace(property)} className="mt-1 font-semibold underline underline-offset-2">
-                          Publicar mesmo assim
-                        </button>
-                      </div>
-                    ) : null}
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <MetricCard label="Visualizações" value={property.views} />
-                      <MetricCard label="Leads" value={property.leads} />
-                    </div>
-
-                    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-2">
-                      <Button asChild className="h-8 min-w-0 rounded-lg bg-[#009b3a] px-3 text-xs font-semibold text-white shadow-none hover:bg-[#008633]">
-                        <Link href={`/corretor/imoveis/${property.id}`} scroll={false}>
-                          Ver imóvel
-                        </Link>
-                      </Button>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button type="button" variant="ghost" size="icon" className="size-8 rounded-lg border border-black/[0.07] bg-white text-[#667085] hover:bg-[#f7f8f5] hover:text-[#111827]">
-                            <MoreHorizontal className="size-4" />
-                            <span className="sr-only">Mais ações para {property.title}</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-56 rounded-xl border-black/[0.07] bg-white p-1.5 text-[#344054]">
-                          <DropdownMenuItem onSelect={() => openEditModal(property)} className="rounded-lg"><PencilLine className="size-4" />Editar imóvel</DropdownMenuItem>
-                          {property.purpose === "Locação" && !rentalManagement.activeByProperty[property.id] && rentalManagement.availability[property.id] !== false ? <DropdownMenuItem onSelect={() => setRentalStartProperty(property)} className="rounded-lg"><KeyRound className="size-4" />Iniciar locação</DropdownMenuItem> : null}
-                          <DropdownMenuSeparator className="bg-black/[0.06]" />
-                          <DropdownMenuItem onSelect={() => void toggleCatalog(property)} className="rounded-lg"><BookOpenCheck className="size-4" />{property.published ? "Despublicar do Catálogo" : "Publicar no Catálogo"}</DropdownMenuItem>
-                          <DropdownMenuItem onSelect={() => void toggleMarketplace(property)} className="rounded-lg"><Store className="size-4" />{property.marketplacePublished ? "Despublicar do Marketplace" : "Publicar no Marketplace"}</DropdownMenuItem>
-                          <DropdownMenuSeparator className="bg-black/[0.06]" />
-                          <DropdownMenuItem asChild className="rounded-lg"><Link href="/corretor/documentos"><FileText className="size-4" />Propostas</Link></DropdownMenuItem>
-                          <DropdownMenuSeparator className="bg-black/[0.06]" />
-                          <DropdownMenuItem onSelect={() => handleDeleteProperty(property.id)} className="rounded-lg text-red-600 focus:bg-red-50 focus:text-red-700"><Trash2 className="size-4" />Excluir imóvel</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                {tab.label}
+                {!isLoadingProperties ? <span className={ui.tabCount}>{tab.count}</span> : null}
+              </button>
             ))}
+            {hasActiveFilters ? (
+              <button type="button" className={ui.tab} onClick={clearFilters}>
+                Limpar filtros
+              </button>
+            ) : null}
+          </div>
+          {rentalManagement.error ? (
+            <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{rentalManagement.error}</p>
+          ) : null}
+
+          <section className={ui.frame} aria-label="Lista de imóveis">
+            {isLoadingProperties && properties.length === 0 ? (
+              <div aria-busy="true" aria-label="Carregando imóveis">
+                {[0, 1, 2].map((index) => (
+                  <div key={index} className={ui.skeleton} />
+                ))}
+              </div>
+            ) : hasProperties ? (
+              <div className={ui.scroll}>
+                <table className={ui.table}>
+                  <thead>
+                    <tr>
+                      <th scope="col">Imóvel</th>
+                      <th scope="col" className={ui.right}>Preço pedido</th>
+                      <th scope="col">Detalhes</th>
+                      <th scope="col">Publicação</th>
+                      <th scope="col" className={`${ui.right} ${ui.hideNarrow} ${ui.hideMedium}`}>Visitas e leads</th>
+                      <th scope="col"><span className="sr-only">Ações</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredProperties.map((property) => {
+                      const cover = getPropertyImage(property.images?.[0] ?? null, property.id)
+                      const activeRental = Boolean(rentalManagement.activeByProperty[property.id])
+                      const rentalAvailable = rentalManagement.availability[property.id] !== false
+                      const rentalLabel =
+                        property.purpose !== "Locação"
+                          ? null
+                          : activeRental
+                            ? "Locação ativa"
+                            : rentalAvailable
+                              ? "Disponível para aluguel"
+                              : rentalManagement.byProperty[property.id]?.length
+                                ? "Locação encerrada"
+                                : "Indisponível para aluguel"
+                      return (
+                        <tr
+                          key={property.id}
+                          onClick={(event) => {
+                            if ((event.target as HTMLElement).closest("a,button,[role=menuitem]")) return
+                            router.push(`/corretor/imoveis/${property.id}`, { scroll: false })
+                          }}
+                        >
+                          <td>
+                            <div className={ui.withPhoto}>
+                              {cover ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={cover} alt="" loading="lazy" decoding="async" className={ui.photo} />
+                              ) : (
+                                <span className={ui.photo} aria-hidden="true" />
+                              )}
+                              <div>
+                                <Link href={`/corretor/imoveis/${property.id}`} scroll={false} className={ui.rowLink}>
+                                  {property.title}
+                                </Link>
+                                <small>
+                                  {property.location}
+                                  {property.publicCode ? `, código ${property.publicCode}` : ""}
+                                </small>
+                              </div>
+                            </div>
+                          </td>
+                          <td className={`${ui.right} ${ui.num}`}>
+                            {property.price}
+                            <small>{property.purpose === "Locação" ? "Aluguel" : "Venda"}</small>
+                          </td>
+                          <td className={ui.num}>
+                            {property.type}
+                            <small>
+                              {property.bedrooms} dorm., {property.bathrooms} banh., {property.parking} {property.parking === 1 ? "vaga" : "vagas"}
+                            </small>
+                          </td>
+                          <td className={ui.wide}>
+                            <span className={ui.stage} data-tone={property.published ? "new" : property.status === "Pausado" ? "deal" : "none"}>
+                              {property.published ? "No catálogo" : property.status}
+                            </span>
+                            {property.marketplacePublished ? (
+                              <small>No Marketplace</small>
+                            ) : property.images.length > 0 ? (
+                              <small>
+                                Fora do Marketplace.{" "}
+                                <button
+                                  type="button"
+                                  className={ui.rowLink}
+                                  style={{ minHeight: 24, fontSize: 14 }}
+                                  aria-describedby={`recomendacao-${property.id}`}
+                                  onClick={() => void toggleMarketplace(property)}
+                                >
+                                  Publicar mesmo assim
+                                </button>
+                                <span id={`recomendacao-${property.id}`} className="sr-only">{MARKETPLACE_MEDIA_RECOMMENDATION}</span>
+                              </small>
+                            ) : (
+                              <small>Fora do Marketplace</small>
+                            )}
+                            {rentalLabel ? <small>{rentalLabel}</small> : null}
+                          </td>
+                          <td className={`${ui.right} ${ui.num} ${ui.hideNarrow} ${ui.hideMedium}`}>
+                            {property.views}
+                            <small>{property.leads} {property.leads === "1" ? "lead" : "leads"}</small>
+                          </td>
+                          <td className={ui.actions}>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <button type="button" className={ui.iconButton}>
+                                  <MoreHorizontal className="size-4" aria-hidden="true" />
+                                  <span className="sr-only">Mais ações para {property.title}</span>
+                                </button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end" className="w-60 rounded-xl border-black/[0.07] bg-white p-1.5 text-[#17201b]">
+                                <DropdownMenuItem asChild className="min-h-11 rounded-lg">
+                                  <Link href={`/corretor/imoveis/${property.id}`} scroll={false}><Store className="size-4" />Ver imóvel</Link>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => openEditModal(property)} className="min-h-11 rounded-lg"><PencilLine className="size-4" />Editar imóvel</DropdownMenuItem>
+                                {property.purpose === "Locação" && !activeRental && rentalAvailable ? (
+                                  <DropdownMenuItem onSelect={() => setRentalStartProperty(property)} className="min-h-11 rounded-lg"><KeyRound className="size-4" />Iniciar locação</DropdownMenuItem>
+                                ) : null}
+                                <DropdownMenuSeparator className="bg-black/[0.06]" />
+                                <DropdownMenuItem onSelect={() => void toggleCatalog(property)} className="min-h-11 rounded-lg"><BookOpenCheck className="size-4" />{property.published ? "Despublicar do Catálogo" : "Publicar no Catálogo"}</DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => void toggleMarketplace(property)} className="min-h-11 rounded-lg"><Store className="size-4" />{property.marketplacePublished ? "Despublicar do Marketplace" : "Publicar no Marketplace"}</DropdownMenuItem>
+                                <DropdownMenuSeparator className="bg-black/[0.06]" />
+                                <DropdownMenuItem asChild className="min-h-11 rounded-lg"><Link href="/corretor/documentos"><FileText className="size-4" />Propostas</Link></DropdownMenuItem>
+                                <DropdownMenuSeparator className="bg-black/[0.06]" />
+                                <DropdownMenuItem onSelect={() => handleDeleteProperty(property.id)} className="min-h-11 rounded-lg text-red-700 focus:bg-red-50 focus:text-red-800"><Trash2 className="size-4" />Excluir imóvel</DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className={ui.empty}>
+                <b>{properties.length > 0 ? "Nenhum imóvel encontrado." : "Você ainda não cadastrou imóveis."}</b>
+                {properties.length > 0 ? "Tente outra busca ou limpe os filtros." : "Cadastre o primeiro imóvel para montar sua carteira e o seu catálogo."}
+                {properties.length === 0 ? (
+                  <div className="mt-5">
+                    <Button
+                      type="button"
+                      onClick={hasReachedLimit ? () => setIsLimitModalOpen(true) : () => router.push("/corretor/novo-imovel")}
+                      className="h-11 rounded-full bg-[#17201b] px-6 text-sm font-medium text-[#f6f6f3] hover:bg-[#138a3e]"
+                    >
+                      Cadastrar imóvel
+                    </Button>
+                  </div>
+                ) : null}
+              </div>
+            )}
+            <div className={ui.footer}>
+              <span>{`${filteredProperties.length} ${filteredProperties.length === 1 ? "imóvel" : "imóveis"}`}</span>
+              <nav aria-label="Páginas">
+                <button type="button" className={ui.pageButton} disabled>Anterior</button>
+                <button type="button" className={ui.pageButton} disabled>Próxima</button>
+              </nav>
+            </div>
           </section>
-        ) : (
-          <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
-            <CardContent className="flex flex-col items-center justify-center px-6 py-20 text-center">
-              <div className="flex size-14 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]"><Plus className="size-6" /></div>
-              <h2 className="mt-6 text-2xl font-semibold text-[#050505]">{properties.length > 0 ? "Nenhum imóvel encontrado" : "Você ainda não cadastrou imóveis"}</h2>
-              <p className="mt-3 max-w-md text-sm leading-6 text-[#6B7280]">{properties.length > 0 ? "Ajuste a busca ou os filtros para ver mais resultados." : "Comece agora e publique seu primeiro imóvel em segundos."}</p>
-              <Button type="button" onClick={hasReachedLimit ? () => setIsLimitModalOpen(true) : () => router.push("/corretor/novo-imovel")} className="mt-6 h-11 rounded-xl bg-[#009b3a] px-5 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30">
-                Adicionar imóvel
-              </Button>
-            </CardContent>
-          </Card>
-        )}
+        </div>
 
         <Dialog open={isEditModalOpen} onOpenChange={closeEditModal}>
           <DialogContent className="max-h-[92vh] max-w-[calc(100%-1.5rem)] overflow-hidden rounded-[1.75rem] border-black/[0.06] bg-white/90 p-0 text-[#050505] shadow-[0_30px_80px_rgba(15,23,42,0.12)] sm:max-w-4xl">
@@ -1009,14 +1066,6 @@ export function BrokerMyPropertiesPage({ initialPropertyId }: { initialPropertyI
       <BrokerFreePlanLimitModal open={isLimitModalOpen} onOpenChange={setIsLimitModalOpen} />
     </>
   )
-}
-
-function MetricCard({ label, value }: { label: string; value: string }) {
-  return <div className="rounded-lg border border-black/[0.055] bg-[#fbfbf8] px-2.5 py-2"><p className="text-[10px] text-[#7B8491]">{label}</p><p className="mt-0.5 text-xs font-semibold text-[#111827]">{value}</p></div>
-}
-
-function Spec({ icon: Icon, value }: { icon: typeof BedDouble; value: string }) {
-  return <div className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.055] bg-[#fbfbf8] px-2 py-1"><Icon className="size-3.5 text-[#009b3a]" /><span>{value}</span></div>
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
