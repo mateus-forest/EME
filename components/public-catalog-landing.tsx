@@ -558,7 +558,7 @@ export function PublicCatalogLanding({
         {!profileOnly ? (
         <section className="catalog-search" aria-label="Buscar imóveis">
           <div>
-            <div className="catalog-search-heading"><h2>Encontre seu próximo endereço.</h2><p>Imóveis selecionados para você.</p></div>
+            <div className="catalog-search-heading"><h2>{kind === "broker" && catalog.displayName ? `Os imóveis de ${catalog.displayName.split(" ")[0]}` : "Imóveis do catálogo"}</h2><p>Busque por bairro, cidade ou o que você precisa</p></div>
             <form className="catalog-search-form" onSubmit={(event) => { event.preventDefault(); submitSearch(); document.getElementById("imoveis")?.scrollIntoView({ block: "start", behavior: "auto" }) }}>
               <Search size={19} aria-hidden="true" />
               <input aria-label="Buscar imóveis" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Cidade, bairro ou o que você procura" />

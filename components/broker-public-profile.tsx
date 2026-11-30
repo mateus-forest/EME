@@ -129,104 +129,61 @@ export function BrokerProfileHero({
       : null,
   ].filter((metric): metric is NonNullable<typeof metric> => Boolean(metric))
 
-  if (compact) return (
-    <section className="catalog-profile" aria-label="Seu corretor">
-      <div className="catalog-profile-main">
-        <div className="catalog-portrait">
-          {catalog.photoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={catalog.photoUrl} alt={catalog.displayName} fetchPriority="high" />
-          ) : <span>{getInitials(catalog.displayName)}</span>}
+  // Topo do catálogo: a foto do topo que o corretor escolhe no portal, de ponta a ponta,
+  // com o corretor apresentado sobre a parte escura da imagem. Igual em Imóveis e em Sobre.
+  const catalogPath = buildBrokerCatalogPath(catalog.slug)
+  const firstName = catalog.displayName.split(" ")[0] || "o corretor"
+  const scene = (
+    <section className="catalog-hero" aria-label="Seu corretor">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="catalog-hero-photo" src={catalog.bannerUrl || PREMIUM_BANNER_FALLBACK} alt="" fetchPriority="high" decoding="async" />
+      <div className="catalog-hero-shade" aria-hidden="true" />
+      <div className="catalog-hero-body">
+        <div className="catalog-profile-main">
+          <div className="catalog-portrait">
+            {catalog.photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={catalog.photoUrl} alt={catalog.displayName} />
+            ) : <span>{getInitials(catalog.displayName)}</span>}
+          </div>
+          <div className="catalog-profile-copy">
+            <h1>{catalog.displayName}</h1>
+            <p className="catalog-profile-meta">
+              {creciLabel(catalog) ? (
+                <span className={catalog.creciVerified ? "catalog-creci is-verified" : "catalog-creci"}>
+                  {creciLabel(catalog)}{catalog.creciVerified ? ", verificado" : ""}
+                </span>
+              ) : null}
+              {catalog.serviceArea ? <span>{catalog.serviceArea}</span> : null}
+            </p>
+            {catalog.specialties.length ? <p className="catalog-specialty">{catalog.specialties.slice(0, 3).join(", ")}</p> : null}
+          </div>
         </div>
-        <div className="catalog-profile-copy">
-          <p className="catalog-eyebrow">Seu corretor de imóveis</p>
-          <h1>{catalog.displayName}{catalog.creciVerified ? <BadgeCheck aria-label="CRECI verificado" className="catalog-verified" /> : null}</h1>
-          <p className="catalog-profile-meta">{[creciLabel(catalog), catalog.serviceArea].filter(Boolean).join(", ")}</p>
-          {catalog.specialties[0] ? <p className="catalog-specialty">{catalog.specialties[0]}</p> : null}
-        </div>
+        {compact ? (
+          <Link className="catalog-profile-link" href={catalogPath + "/sobre"}>Conheça {firstName} <ChevronRight size={16} aria-hidden="true" /></Link>
+        ) : (
+          <Link className="catalog-profile-link" href={catalogPath}>Ver os imóveis <ChevronRight size={16} aria-hidden="true" /></Link>
+        )}
       </div>
-      <Link className="catalog-profile-link" href={buildBrokerCatalogPath(catalog.slug) + "/sobre"}>Conheça o corretor <ChevronRight size={15} /></Link>
     </section>
   )
 
+  if (compact) return scene
+
   return (
-    <section className="relative mx-auto w-full max-w-[1240px] pt-0">
-      <div className="eme-catalog-profile-hero relative overflow-hidden rounded-[14px] border border-[#dfe2dc] bg-[#f5f2ec] lg:min-h-[268px]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={catalog.bannerUrl || PREMIUM_BANNER_FALLBACK}
-          alt=""
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="eme-catalog-profile-hero-overlay absolute inset-0 bg-[linear-gradient(90deg,rgba(249,248,245,.97)_0%,rgba(249,248,245,.91)_25%,rgba(249,248,245,.70)_45%,rgba(249,248,245,.30)_64%,rgba(249,248,245,.07)_78%,transparent_88%)]" />
-
-          <div className="relative z-10 grid gap-5 px-5 py-7 text-center sm:px-7 sm:py-8 lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-center lg:gap-7 lg:px-8 lg:py-8 lg:text-left">
-          <div className="relative z-10 mx-auto size-32 shrink-0 overflow-hidden rounded-full border-[5px] border-white/75 bg-white/45 shadow-[inset_0_2px_3px_rgba(255,255,255,.96),0_10px_26px_rgba(43,38,31,.15),0_0_0_1px_rgba(255,255,255,.55)] before:pointer-events-none before:absolute before:inset-0 before:z-10 before:rounded-full before:shadow-[inset_0_2px_2px_rgba(255,255,255,.92),inset_0_-2px_4px_rgba(56,107,76,.08)] after:pointer-events-none after:absolute after:inset-[3px] after:z-10 after:rounded-full after:bg-[linear-gradient(135deg,rgba(255,255,255,.20),transparent_40%,rgba(255,255,255,.08))] sm:size-40 lg:size-48">
-            {catalog.photoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={catalog.photoUrl} alt={catalog.displayName} className="h-full w-full object-cover object-center" />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-[#edf7ef] text-4xl font-semibold text-[#168a40]">
-                {getInitials(catalog.displayName)}
-              </div>
-            )}
-          </div>
-
-            <div className="relative z-10 min-w-0 max-w-[38rem] space-y-3 text-center lg:text-left">
-              <div className="flex flex-wrap items-start justify-center gap-2.5 lg:justify-start">
-                <h1 className="max-w-full text-[2rem] font-normal leading-tight tracking-[-0.045em] text-[#111411] [text-shadow:0_1px_16px_rgba(255,255,255,.75)] sm:text-[2.35rem] lg:text-[2.8rem]">
-                  {catalog.displayName}
-                </h1>
-                {catalog.creciVerified ? (
-                  <BadgeCheck className="mt-1.5 size-5 shrink-0 fill-[#17a24c] text-white sm:size-6 lg:mt-2" aria-label="CRECI verificado" />
-                ) : null}
-              </div>
-
-              <BrokerSpecialtyChips specialties={catalog.specialties} compact hero liquidGlass className="w-full justify-center lg:w-auto lg:justify-start" />
-              {creciLabel(catalog) ? (
-                <p className="mx-auto inline-flex items-center justify-center rounded-full border border-white/65 bg-white/86 px-2 py-0.5 text-[13px] font-medium italic text-[#334d3f] shadow-[inset_0_1px_0_rgba(255,255,255,.92),inset_1px_0_0_rgba(255,255,255,.36),0_5px_12px_rgba(25,57,39,.09)] backdrop-saturate-[1.5] supports-[backdrop-filter]:bg-white/0 supports-[backdrop-filter]:bg-[linear-gradient(145deg,rgba(255,255,255,.50),rgba(255,255,255,.22))] sm:text-xs lg:mx-0 lg:supports-[backdrop-filter]:bg-[linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.32))]">
-                  {creciLabel(catalog)}
-                </p>
-              ) : null}
-
-          </div>
-        </div>
-      </div>
-
+    <>
+      {scene}
       {metrics.length ? (
-        <div className={cn("relative z-10 mx-auto mt-3 grid w-full grid-cols-2 gap-2 sm:mt-4 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5", metrics.length === 5 && "grid-cols-6")}>
-          {metrics.map(({ icon: Icon, value, label, wideMobile }, index) => (
-            <div
-              key={label}
-              className={cn(
-                "eme-catalog-metric-card relative grid min-h-[82px] items-center overflow-hidden rounded-[0.85rem] border border-[#dfe2dc] bg-white px-2 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,.96),0_6px_16px_rgba(57,50,41,.06)] sm:col-span-1 sm:min-h-[132px] sm:rounded-[12px] sm:px-3 sm:py-4 sm:shadow-[inset_0_1px_0_rgba(255,255,255,.96),0_8px_20px_rgba(57,50,41,.07)]",
-                metrics.length === 5 ? (index < 3 ? "col-span-2" : "col-span-3") : wideMobile ? "col-span-2" : "col-span-1",
-                wideMobile && "sm:col-span-2 sm:py-2.5 lg:col-span-1 lg:py-2.5",
-              )}
-            >
-              <div className={cn(
-                "flex items-center justify-center text-center",
-                "flex-col gap-1 sm:gap-1.5",
-              )}>
-                <span className="relative flex size-7 items-center justify-center rounded-full border border-[#e6eee8] bg-white text-[#128b41] sm:size-8 sm:shadow-[0_3px_9px_rgba(40,75,52,.07)]">
-                  <Icon className="size-3 sm:size-3.5" />
-                </span>
-                <span className="flex min-w-0 flex-col items-center text-center">
-                  <strong className={cn(
-                    "text-[13px] font-semibold leading-tight text-[#151b17] sm:text-[15px] sm:leading-snug",
-                    wideMobile ? "max-w-full whitespace-nowrap tracking-[-0.02em]" : "line-clamp-2",
-                  )}>{value}</strong>
-                  <span className="mt-0.5 text-[13px] leading-3 text-[#777b78] sm:mt-1 sm:text-xs sm:leading-4">{label}</span>
-                </span>
-              </div>
+        <dl className="catalog-facts">
+          {metrics.map(({ value, label }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       ) : null}
-    </section>
+    </>
   )
 }
 
@@ -242,13 +199,13 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
         {hasBiography ? (
           <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-6 sm:p-8")}>
             <SectionTitle icon={Sparkles}>Sobre o corretor</SectionTitle>
-            <div className="mt-5 whitespace-pre-line text-[15px] leading-7 text-[#56605a]">{catalog.bio}</div>
+            <div className="mt-4 max-w-[62ch] whitespace-pre-line text-[17px] leading-8 text-[#17201b]">{catalog.bio}</div>
           </article>
         ) : null}
 
         {catalog.videoUrl ? (
           <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-4 sm:p-6")}>
-            <h2 className="px-1 text-lg font-semibold text-[#172019]">Vídeo de apresentação</h2>
+            <h2 className="px-1 text-[20px] font-medium text-[#17201b]">Vídeo de apresentação</h2>
             <div className="mt-4 flex min-h-48 items-center justify-center overflow-hidden rounded-[12px] bg-[#101411]">
               <video src={catalog.videoUrl} controls preload="metadata" playsInline className="h-auto max-h-[680px] w-auto max-w-full object-contain" aria-label={`Vídeo de apresentação de ${catalog.displayName}`} />
             </div>
@@ -258,7 +215,7 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
         {hasSpecialties ? (
           <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-6")}>
             <SectionTitle icon={Star}>Especialidades</SectionTitle>
-            <BrokerSpecialtyChips specialties={catalog.specialties} liquidGlass className="mt-4" />
+            <p className="mt-3 text-[16px] leading-7 text-[#17201b]">{catalog.specialties.join(", ")}</p>
           </article>
         ) : null}
       </div>
@@ -267,10 +224,10 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
         {hasArea ? (
           <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-6")}>
             <SectionTitle icon={MapPin}>Atuação</SectionTitle>
-            {catalog.serviceArea ? <p className="mt-4 text-sm leading-6 text-[#66706a]">{catalog.serviceArea}</p> : null}
+            {catalog.serviceArea ? <p className="mt-3 text-[15px] leading-6 text-[#636963]">{catalog.serviceArea}</p> : null}
             {catalog.cities.length ? (
-              <ul className="mt-4 grid gap-2.5">
-                {catalog.cities.map((city) => <li key={city} className="flex items-center gap-2 text-sm text-[#38423c]"><CheckCircle2 className="size-4 shrink-0 text-[#19a24b]" />{city}</li>)}
+              <ul className="mt-3 grid">
+                {catalog.cities.map((city) => <li key={city} className="border-b border-[#e8ebe6] py-2 text-[15px] text-[#17201b] last:border-b-0">{city}</li>)}
               </ul>
             ) : null}
           </article>
@@ -280,14 +237,14 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
           <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-6")}>
             <SectionTitle icon={Star}>Diferenciais</SectionTitle>
             <ul className="mt-4 grid gap-3">
-              {catalog.differentials.map((differential) => <li key={differential} className="flex gap-3 text-sm leading-6 text-[#4f5953]"><span className={cn(CATALOG_ICON_SURFACE_CLASS, "mt-0.5 size-7 shrink-0")}><CheckCircle2 className="size-4" /></span><span>{differential}</span></li>)}
+              {catalog.differentials.map((differential) => <li key={differential} className="flex gap-3 text-[15px] leading-6 text-[#17201b]"><CheckCircle2 className="mt-1 size-4 shrink-0 text-[#636963]" aria-hidden="true" /><span>{differential}</span></li>)}
             </ul>
           </article>
         ) : null}
 
         <article id="contato" className={cn(CATALOG_GLASS_SURFACE_CLASS, "scroll-mt-32 rounded-[14px] p-6")}>
           <SectionTitle icon={MessageCircle}>Atendimento</SectionTitle>
-          <p className="mt-4 text-sm leading-6 text-[#66706a]">Fale diretamente com {catalog.displayName} pelos canais informados no perfil.</p>
+          <p className="mt-3 text-[15px] leading-6 text-[#636963]">Fale direto com {catalog.displayName}.</p>
           <ContactRows catalog={catalog} />
           <Button type="button" onClick={onContact} className={cn(CATALOG_PRIMARY_CTA_CLASS, "mt-5 h-11 w-full font-semibold")}>Ver opções de contato</Button>
         </article>
@@ -297,14 +254,15 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
 }
 
 function SectionTitle({ icon: Icon, children }: { icon: typeof Star; children: string }) {
-  return <h2 className="flex items-center gap-2 text-xl font-semibold tracking-[-0.025em] text-[#172019]"><Icon className="size-5 text-[#159447]" />{children}</h2>
+  void Icon
+  return <h2 className="text-[20px] font-medium tracking-[-0.01em] text-[#17201b]">{children}</h2>
 }
 
 function ContactRows({ catalog }: { catalog: PublicBrokerCatalogData }) {
   return (
-    <div className="mt-4 grid gap-2.5 text-sm text-[#3f4943]">
-      {catalog.phone ? <a href={`tel:${catalog.phone}`} className="flex items-center gap-2 hover:text-[#12863d]"><Phone className="size-4 text-[#159447]" />{formatPhone(catalog.phone)}</a> : null}
-      {catalog.email ? <a href={`mailto:${catalog.email}`} className="flex min-w-0 items-center gap-2 hover:text-[#12863d]"><Mail className="size-4 shrink-0 text-[#159447]" /><span className="truncate">{catalog.email}</span></a> : null}
+    <div className="mt-4 grid gap-1 text-[15px] text-[#17201b]">
+      {catalog.phone ? <a href={`tel:${catalog.phone}`} className="flex min-h-11 items-center gap-2.5 hover:underline hover:underline-offset-4"><Phone className="size-4 text-[#636963]" aria-hidden="true" />{formatPhone(catalog.phone)}</a> : null}
+      {catalog.email ? <a href={`mailto:${catalog.email}`} className="flex min-h-11 min-w-0 items-center gap-2.5 hover:underline hover:underline-offset-4"><Mail className="size-4 shrink-0 text-[#636963]" aria-hidden="true" /><span className="truncate">{catalog.email}</span></a> : null}
     </div>
   )
 }
