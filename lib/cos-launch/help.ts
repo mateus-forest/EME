@@ -60,4 +60,6 @@ const help: Partial<Record<CosLaunchIntent, CosLaunchResponse>> = {
     message: "O Dot é o assistente operacional do EME. Use para consultar dados reais, localizar registros, criar rascunhos e executar ações simples suportadas sem sair da conversa. Escolha uma ação rápida ou escreva de forma direta; quando uma tarefa não estiver disponível, o Dot indica a tela correta.",
   },
 }
+// Os mesmos textos de ajuda viram o conhecimento do Dot quando ele responde com o motor da Atenda.
+export function cosLaunchHelpKnowledge() { return Object.values(help).map((item) => item?.message).filter(Boolean).join(" ") }
 export function getCosLaunchHelp(intent: CosLaunchIntent): CosLaunchResponse { return help[intent] ?? { message: "Ainda não consigo fazer isso diretamente por aqui.", actions: [{ id: "help:cos", label: "Ver ajuda" }] } }
