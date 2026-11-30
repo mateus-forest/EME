@@ -3073,12 +3073,10 @@ export function BrokerContractsPage({
         <CardHeader className="border-b border-[var(--broker-border)] px-4 py-4 sm:px-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="space-y-1.5">
-              <p className="text-[13px] text-[#636963]">Workspace de contratos</p>
-              <CardTitle className="flex items-center gap-2 text-[1.55rem] tracking-[-0.04em] text-[#17201b]">
-                <FileSignature className="size-5 text-[#138a3e]" />
+              <CardTitle className="text-[2rem] font-light leading-tight tracking-[-0.02em] text-[#17201b]">
                 Contratos
               </CardTitle>
-              <p className="text-sm text-[#636963]">Planeje, acompanhe e revise documentos em um único fluxo profissional.</p>
+              <p className="text-[15px] text-[#636963]">Do rascunho à assinatura, com o cliente e o imóvel de cada negócio</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {onImportTemplate ? (
@@ -3114,19 +3112,17 @@ export function BrokerContractsPage({
         </CardHeader>
 
         <CardContent className="grid gap-3 p-4 sm:p-5">
-          <div className="grid gap-2 sm:grid-cols-3">
-            <div className="rounded-[var(--broker-radius-md)] bg-[#fafaf8] px-3 py-2.5">
-              <p className="text-[13px] text-[#636963]">Rascunhos</p>
-              <p className="mt-1 text-xl font-semibold text-[#17201b]">{overview.drafts}</p>
-            </div>
-            <div className="rounded-[var(--broker-radius-md)] bg-[#fafaf8] px-3 py-2.5">
-              <p className="text-[13px] text-[#636963]">Em andamento</p>
-              <p className="mt-1 text-xl font-semibold text-[#17201b]">{overview.awaiting}</p>
-            </div>
-            <div className="rounded-[var(--broker-radius-md)] bg-[#fafaf8] px-3 py-2.5">
-              <p className="text-[13px] text-[#636963]">Assinados</p>
-              <p className="mt-1 text-xl font-semibold text-[#17201b]">{overview.signed}</p>
-            </div>
+          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[var(--broker-radius-md)] border border-[var(--broker-border)] bg-[var(--broker-border)]">
+            {[
+              { label: "Rascunhos", value: overview.drafts },
+              { label: "Em andamento", value: overview.awaiting },
+              { label: "Assinados", value: overview.signed },
+            ].map((item) => (
+              <div key={item.label} className="bg-white px-4 py-4">
+                <p className="text-[14px] text-[#636963]">{item.label}</p>
+                <p className="mt-1 text-[1.75rem] font-light leading-tight tracking-[-0.02em] tabular-nums text-[#17201b]">{item.value}</p>
+              </div>
+            ))}
           </div>
 
           <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_220px]">

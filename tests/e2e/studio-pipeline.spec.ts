@@ -46,10 +46,10 @@ test.describe("Studio IA — hub", () => {
     await expect(actions).toContainText("Criar vídeo")
     await expect(actions).toContainText("Criar anúncio")
     await expect(actions).not.toContainText("Captar imóveis")
-    await expect(page.getByText("Atividade do Estúdio", { exact: true })).toBeVisible()
+    await expect(page.getByText("O que você produziu", { exact: true })).toBeVisible()
     await expect(page.getByText("Recentes", { exact: true })).toBeVisible()
     await expect(page.getByRole("link", { name: /Sala preparada/ })).toHaveAttribute("href", "/corretor/studio-ia/biblioteca/prepared-campaign")
-    await expect(page.getByRole("link", { name: "Ver biblioteca", exact: true })).toHaveAttribute("href", "/corretor/studio-ia/biblioteca")
+    await expect(page.getByRole("link", { name: "Ver todos", exact: true })).toHaveAttribute("href", "/corretor/studio-ia/biblioteca")
   })
 })
 

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { Activity, CalendarDays, ChevronDown, CircleAlert, FileText, House, RefreshCw, Users, WalletCards } from "lucide-react"
+import { CalendarDays, ChevronDown, CircleAlert, FileText, House, RefreshCw, Users, WalletCards } from "lucide-react"
 
 type OperationHealth = {
   score: number
@@ -65,7 +65,7 @@ function PendingBreakdown({ items, showAll, onToggleAll }: { items: PendingItem[
         </div>
       )}
       {items.length > 6 ? (
-        <button type="button" onClick={onToggleAll} className="text-[13px] font-medium text-[#0f6e31] transition hover:text-[#0f6e31]">
+        <button type="button" onClick={onToggleAll} className="min-h-11 text-[14px] font-medium text-[#17201b] underline underline-offset-4 transition-colors hover:text-[#138a3e]">
           {showAll ? "Mostrar principais" : "Ver todas as pendências"}
         </button>
       ) : null}
@@ -91,10 +91,10 @@ function HealthDetails({ scores, financial, pendingItems, showAllPending, onTogg
 }) {
   return (
     <div>
-      <div className="grid gap-1.5">
+      <div className="grid">
         {(Object.entries(scores) as Array<[keyof OperationHealth["scores"], number]>).map(([section, value]) => (
-          <div key={section} className="flex min-h-8 items-center gap-2 rounded-xl bg-white/58 px-2 text-[13px] text-[#636963]">
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#e3efe6] text-[#0f6e31]">
+          <div key={section} className="flex min-h-9 items-center gap-2.5 border-b border-[#e8ebe6] text-[14px] text-[#636963] last:border-b-0">
+            <span className="shrink-0 text-[#636963]" aria-hidden="true">
               <ScoreIcon section={section} />
             </span>
             <span className="min-w-0 flex-1">
@@ -105,7 +105,7 @@ function HealthDetails({ scores, financial, pendingItems, showAllPending, onTogg
                 </span>
               ) : null}
             </span>
-            <span className="shrink-0 font-semibold text-[#17201b]">{value}%</span>
+            <span className="shrink-0 font-medium tabular-nums text-[#17201b]">{value}%</span>
           </div>
         ))}
       </div>
@@ -155,9 +155,9 @@ export function CosLaunchOperationHealth() {
 
   return (
     <>
-      <aside className="absolute bottom-[5.5rem] right-4 z-20 lg:hidden">
+      <aside className="absolute right-4 top-4 z-20 lg:hidden">
         {expanded && health ? (
-          <div className="absolute bottom-[calc(100%+8px)] right-0 max-h-[min(31rem,calc(100dvh-9rem))] w-60 overflow-y-auto rounded-[14px] border border-[#dfe2dc] bg-white p-3 [scrollbar-width:thin]">
+          <div className="absolute right-0 top-[calc(100%+8px)] max-h-[min(31rem,calc(100dvh-9rem))] w-64 overflow-y-auto rounded-[14px] border border-[#dfe2dc] bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)] [scrollbar-width:thin]">
             <HealthDetails scores={health.scores} financial={health.financial} pendingItems={pendingItems} showAllPending={showAllPending} onToggleAllPending={() => setShowAllPending((current) => !current)} />
           </div>
         ) : null}
@@ -165,36 +165,33 @@ export function CosLaunchOperationHealth() {
           type="button"
           disabled={!health}
           onClick={() => setExpanded((current) => !current)}
-          className="flex min-h-11 items-center gap-2 rounded-full border border-[#dfe2dc] bg-white px-3.5 disabled:cursor-not-allowed disabled:opacity-70"
+          className="flex min-h-11 items-center gap-2 rounded-full border border-[#c9cdc7] bg-white px-4 transition-colors hover:border-[#17201b] disabled:cursor-not-allowed disabled:opacity-70"
           aria-expanded={expanded}
           aria-label={expanded ? "Ocultar detalhes da saúde da operação" : "Ver detalhes da saúde da operação"}
         >
-          <span className="size-2.5 rounded-full bg-[#138a3e]" aria-hidden="true" />
-          <span className="text-sm font-medium text-[#17201b]">Saúde</span>
-          <strong className="text-base font-semibold tracking-tight text-[#17201b]">
+          <span className="size-[7px] rounded-full bg-[#138a3e]" aria-hidden="true" />
+          <span className="text-[14px] font-medium text-[#17201b]">Saúde</span>
+          <strong className="text-[14px] font-medium tabular-nums text-[#17201b]">
             {loading ? "—" : health ? `${health.score}%` : "—"}
           </strong>
-          <span className="grid min-w-8 place-items-center rounded-full bg-[#e3efe6] px-2 py-1 text-[13px] font-semibold text-[#0f6e31]">
+          <span className="text-[14px] tabular-nums text-[#636963]">
             {loading ? "—" : health ? pendingCount : "!"}
           </span>
         </button>
       </aside>
 
-      <aside className="hidden max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[14px] border border-[#dfe2dc] bg-white p-3.5 [scrollbar-width:thin] lg:absolute lg:right-5 lg:top-4 lg:z-10 lg:block lg:w-56">
+      <aside className="hidden max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[14px] border border-[#dfe2dc] bg-white p-4 [scrollbar-width:thin] lg:absolute lg:right-6 lg:top-6 lg:z-10 lg:block lg:w-60">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#e3efe6] text-[#0f6e31] lg:size-8 lg:rounded-xl">
-            <Activity className="size-3.5 lg:size-4" />
-          </span>
           <div className="min-w-0">
-            <p className="whitespace-nowrap text-[13px] font-semibold text-[#636963] lg:text-[13px]">Saúde da operação</p>
-            <p className="text-[13px] text-[#636963] lg:mt-0.5 lg:text-xs">{loading ? "Consultando..." : health ? `${pendingCount} pendência${pendingCount === 1 ? "" : "s"}` : "Resumo indisponível"}</p>
+            <p className="whitespace-nowrap text-[14px] font-medium text-[#17201b]">Saúde da operação</p>
+            <p className="mt-0.5 text-[14px] text-[#636963]">{loading ? "Consultando" : health ? `${pendingCount} pendência${pendingCount === 1 ? "" : "s"}` : "Resumo indisponível"}</p>
           </div>
         </div>
-        <strong className="text-lg font-semibold tracking-tight text-[#17201b] lg:text-xl">{loading ? "—" : health ? `${health.score}%` : "—"}</strong>
+        <strong className="text-[1.75rem] font-light leading-none tracking-[-0.02em] tabular-nums text-[#17201b]">{loading ? "—" : health ? `${health.score}%` : "—"}</strong>
       </div>
 
-      <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#eef0ec] lg:mt-3 lg:h-1.5" aria-hidden="true">
+      <div className="mt-3 h-1 overflow-hidden rounded-full bg-[#eef0ec]" aria-hidden="true">
         <div className="h-full rounded-full bg-[#138a3e] transition-[width] duration-500" style={{ width: `${health?.score ?? 0}%` }} />
       </div>
 
@@ -208,12 +205,12 @@ export function CosLaunchOperationHealth() {
         type="button"
         disabled={!health}
         onClick={() => setExpanded((current) => !current)}
-        className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[#e8ebe6] bg-white px-3 text-[13px] font-semibold text-[#636963] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 lg:mt-3"
+        className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] transition-colors hover:border-[#17201b] disabled:cursor-not-allowed disabled:opacity-50"
         aria-expanded={expanded}
       >
-        {!health && !loading ? <RefreshCw className="size-3" /> : null}
+        {!health && !loading ? <RefreshCw className="size-4" aria-hidden="true" /> : null}
         {expanded ? "Ocultar detalhes" : "Ver detalhes"}
-        {health ? <ChevronDown className={`size-3 transition-transform ${expanded ? "rotate-180" : ""}`} /> : null}
+        {health ? <ChevronDown className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" /> : null}
       </button>
       </aside>
     </>

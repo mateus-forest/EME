@@ -53,14 +53,16 @@ export function BrokerHomeView({ name, photoUrl, summary, loading = false, error
   const firstName = name.trim().split(/\s+/)[0]
   const ready = !loading && !error && summary !== null
   const priorities = ready ? [
-    { count: summary.pending.unattendedLeads, label: "Contatos sem atendimento", detail: "Retome a conversa com quem demonstrou interesse.", href: "/corretor/clientes", icon: MessageCircle },
-    { count: summary.pending.pendingAgenda, label: "Compromissos pendentes", detail: "Confira os compromissos de hoje e os atrasados.", href: "/corretor/agenda", icon: CalendarDays },
-    { count: summary.pending.awaitingSignature, label: "Contratos para assinatura", detail: "Acompanhe a próxima etapa da negociação.", href: "/corretor/documentos/contratos", icon: FileSignature },
-    { count: summary.pending.overdueFinancialReceipts, label: "Recebimentos atrasados", detail: "Revise os valores que precisam de acompanhamento.", href: "/corretor/financeiro", icon: WalletCards },
-    { count: summary.pending.draftDocuments, label: "Documentos em rascunho", detail: "Continue de onde parou.", href: "/corretor/documentos", icon: FileSignature },
+    { count: summary.pending.unattendedLeads, label: "Contatos sem atendimento", detail: "Quem demonstrou interesse e ainda espera resposta", href: "/corretor/clientes", icon: MessageCircle },
+    { count: summary.pending.pendingAgenda, label: "Compromissos pendentes", detail: "Visitas e retornos de hoje, mais os atrasados", href: "/corretor/agenda", icon: CalendarDays },
+    { count: summary.pending.awaitingSignature, label: "Contratos para assinatura", detail: "Propostas aceitas esperando assinatura", href: "/corretor/documentos/contratos", icon: FileSignature },
+    { count: summary.pending.overdueFinancialReceipts, label: "Recebimentos atrasados", detail: "Valores vencidos que ainda não entraram", href: "/corretor/financeiro", icon: WalletCards },
+    { count: summary.pending.draftDocuments, label: "Documentos em rascunho", detail: "Propostas e contratos que você começou", href: "/corretor/documentos", icon: FileSignature },
   ].filter((item) => item.count > 0) : []
 
-  const today = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })
+  const todayLabel = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })
+  const today = todayLabel.charAt(0).toUpperCase() + todayLabel.slice(1)
+  const totalPending = priorities.reduce((total, item) => total + item.count, 0)
   const shortcuts = [
     { title: "Meus imóveis", meta: ready ? `${summary.activePropertiesCount} ${summary.activePropertiesCount === 1 ? "ativo" : "ativos"}` : "", href: "/corretor/imoveis", icon: Building2 },
     { title: "Clientes", meta: "", href: "/corretor/clientes", icon: UsersRound },
@@ -73,17 +75,17 @@ export function BrokerHomeView({ name, photoUrl, summary, loading = false, error
     <section className={styles.intro} aria-label="Boas-vindas">
       <div className={styles.identity}>
         <Avatar className={styles.avatar}><AvatarImage src={photoUrl} alt={name || "Seu perfil"} /><AvatarFallback>{firstName?.slice(0, 1) || "E"}</AvatarFallback></Avatar>
-        <div><p className={styles.date}>{today}</p><h1>{firstName ? `Olá, ${firstName}.` : "Boas-vindas ao EME."}</h1></div>
+        <div><h1>{today}</h1><p className={styles.who}>{name ? `${name}, ` : ""}{ready ? (priorities.length > 0 ? `${totalPending} ${totalPending === 1 ? "item" : "itens"} para hoje` : "nada pendente hoje") : "seu dia no EME"}</p></div>
       </div>
       <Link href="/corretor/novo-imovel" className={styles.primary}><Plus size={17} aria-hidden="true" /> Adicionar imóvel</Link>
     </section>
 
     <div className={styles.grid}>
       <section className={styles.today} aria-labelledby="home-priorities-title" aria-busy={loading}>
-        <div className={styles.heading}><h2 id="home-priorities-title">Para hoje</h2>{ready && priorities.length > 0 ? <span>{priorities.reduce((total, item) => total + item.count, 0)} itens</span> : null}</div>
+        <div className={styles.heading}><h2 id="home-priorities-title">Para hoje</h2></div>
         {loading ? <div className={styles.list} role="status" aria-label="Buscando suas pendências">{[0, 1, 2].map((index) => <div key={index} className={styles.skeleton} />)}</div>
           : error || !summary ? <div className={styles.status} role="status"><p>Não foi possível carregar suas pendências. Os atalhos ao lado continuam funcionando.</p><button onClick={onRetry} type="button"><RefreshCw size={15} aria-hidden="true" /> Tentar novamente</button></div>
-          : priorities.length === 0 ? <div className={styles.empty}><h3>Nada pendente por aqui.</h3><p>Atendimentos, agenda, assinaturas e recebimentos estão em dia.</p></div>
+          : priorities.length === 0 ? <div className={styles.empty}><h3>Nada pendente por aqui</h3><p>Atendimentos, agenda, assinaturas e recebimentos em dia</p></div>
           : <div className={styles.list}>{priorities.map((item) => <Link href={item.href} key={item.href} className={styles.row}><span className={styles.count}>{item.count}</span><div><h3>{item.label}</h3><p>{item.detail}</p></div><span className={styles.rowGo} aria-hidden="true"><ChevronRight size={18} /></span></Link>)}</div>}
       </section>
 
@@ -102,7 +104,7 @@ export function BrokerHomeView({ name, photoUrl, summary, loading = false, error
     </div>
 
     <section className={styles.catalog} aria-labelledby="home-catalog-title">
-      <div className={styles.catalogCopy}><h2 id="home-catalog-title">Seu catálogo público</h2><p>Os imóveis publicados aparecem aqui, com seu nome e seu CRECI. É o endereço que você manda para os clientes.</p><Link href="/corretor/catalogo" className={styles.catalogAction}>Editar catálogo</Link></div>
+      <div className={styles.catalogCopy}><h2 id="home-catalog-title">Seu catálogo público</h2><p>Os imóveis publicados aparecem com seu nome e seu CRECI. É o endereço que você manda para os clientes.</p><Link href="/corretor/catalogo" className={styles.catalogAction}>Editar catálogo</Link></div>
       <div className={styles.catalogPhoto} style={{ backgroundImage: "url(/landing-2026/assets/casa.webp)" }} role="img" aria-label="Fachada de uma casa com jardim" />
     </section>
   </div>

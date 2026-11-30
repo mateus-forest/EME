@@ -142,35 +142,30 @@ export function BrokerStudioIaHomePage() {
       <div className="grid min-w-0 gap-3.5">
         <BrokerPageIntro
           eyebrow="Studio IA"
-          title="Estúdio"
-          description="Crie o material comercial dos seus imóveis."
+          title="Material de divulgação dos seus imóveis"
+          description="Campanhas, fotos preparadas, vídeos e anúncios feitos a partir da sua carteira."
           actions={
             <Link
               href="/corretor/studio-ia/biblioteca"
-              className="inline-flex h-9 w-fit shrink-0 items-center gap-1.5 rounded-lg border border-black/[0.07] bg-white px-3 text-[13px] font-semibold text-[#344054] transition-colors hover:bg-[#fafaf8] hover:text-[#0f6e31] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138a3e]/25"
+              className="inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-[#c9cdc7] bg-white px-5 text-[14px] font-medium text-[#17201b] transition-colors hover:border-[#17201b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138a3e]/25"
             >
-              Biblioteca
-              <ArrowUpRight className="size-4" />
+              Abrir a biblioteca
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           }
         />
 
-        <section data-testid="studio-actions" className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <section data-testid="studio-actions" className="grid min-w-0 gap-px overflow-hidden rounded-[var(--broker-radius-lg)] border border-[var(--broker-border)] bg-[var(--broker-border)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {studioActions.map((action) => {
             const Icon = action.icon
 
             return (
-              <Link key={action.title} href={action.href} className="group min-w-0 rounded-[var(--broker-radius-lg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138a3e]/25">
-                <BrokerSurface as="article" padding="compact" className="flex h-full min-h-[8.25rem] flex-col transition duration-200 group-hover:-translate-y-0.5 group-hover:border-[#138a3e]/16 group-hover:shadow-[0_16px_38px_rgba(15,23,42,0.07)]">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex size-8 items-center justify-center rounded-[0.7rem] border border-transparent bg-[#eef0ec] text-[#17201b]">
-                      <Icon className="size-4" />
-                    </div>
-                    <ArrowRight className="mt-1 size-4 text-[#B0B7C0] transition group-hover:translate-x-0.5 group-hover:text-[#138a3e]" />
-                  </div>
-                  <h3 className="mt-3 text-[15px] font-semibold leading-tight text-[#17201b]">{action.title}</h3>
-                  <p className="mt-1.5 line-clamp-2 text-[13px] leading-[1.15rem] text-[#636963]">{action.description}</p>
-                </BrokerSurface>
+              <Link key={action.title} href={action.href} className="group min-w-0 bg-white transition-colors hover:bg-[#fafaf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#138a3e]">
+                <article className="flex h-full min-h-[9rem] flex-col p-5">
+                  <Icon className="size-[18px] text-[#636963] transition-colors group-hover:text-[#138a3e]" aria-hidden="true" />
+                  <h3 className="mt-4 text-[16px] font-medium leading-tight text-[#17201b]">{action.title}</h3>
+                  <p className="mt-2 text-[14px] leading-5 text-[#636963]">{action.description}</p>
+                </article>
               </Link>
             )
           })}
@@ -180,21 +175,21 @@ export function BrokerStudioIaHomePage() {
           <BrokerSurface padding="compact" className="min-w-0 overflow-hidden">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="text-base font-semibold text-[#17201b]">Atividade do Estúdio</p>
-                <p className="mt-1 text-[13px] text-[#636963]">Produção real registrada no período selecionado.</p>
+                <p className="text-[17px] font-medium text-[#17201b]">O que você produziu</p>
+                <p className="mt-1 text-[14px] text-[#636963]">Materiais criados no período escolhido</p>
               </div>
               <label className="sr-only" htmlFor="studio-activity-period">Período da atividade</label>
               <select
                 id="studio-activity-period"
                 value={period}
                 onChange={(event) => setPeriod(Number(event.target.value) as StudioPeriod)}
-                className="h-9 rounded-lg border border-black/[0.07] bg-white px-3 text-[13px] font-medium text-[#344054] outline-none focus:border-[#138a3e]/35 focus:ring-2 focus:ring-[#138a3e]/10"
+                className="h-11 rounded-full border border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] outline-none focus:border-[#17201b] focus-visible:ring-2 focus-visible:ring-[#138a3e]"
               >
                 {periodOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-[#dfe2dc] bg-[#dfe2dc] lg:grid-cols-4">
               {(Object.keys(metricLabels) as StudioMetricKey[]).map((key) => (
                 <StudioMetric
                   key={key}
@@ -206,7 +201,7 @@ export function BrokerStudioIaHomePage() {
               ))}
             </div>
 
-            <div className="mt-4 h-56 min-w-0 rounded-[12px] border border-black/[0.055] bg-[#fbfcfa] px-2 pb-2 pt-4">
+            <div className="mt-4 h-56 min-w-0 px-2 pb-2 pt-4">
               {isLoading ? (
                 <div className="h-full animate-pulse rounded-xl bg-[#f1f4f1]" />
               ) : error ? (
@@ -216,22 +211,22 @@ export function BrokerStudioIaHomePage() {
                   <AreaChart data={activity.chart} margin={{ top: 4, right: 8, left: -24, bottom: 0 }}>
                     <defs>
                       <linearGradient id="studioMaterialsFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#138a3e" stopOpacity={0.24} />
-                        <stop offset="100%" stopColor="#138a3e" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#138a3e" stopOpacity={0.14} />
+                        <stop offset="100%" stopColor="#138a3e" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid vertical={false} stroke="#e8ece8" strokeDasharray="3 4" />
-                    <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#636963", fontSize: 10 }} interval={period === 7 ? 0 : period === 30 ? 4 : 14} />
-                    <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#636963", fontSize: 10 }} />
+                    <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#636963", fontSize: 12 }} interval={period === 7 ? 0 : period === 30 ? 4 : 14} />
+                    <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#636963", fontSize: 12 }} />
                     <Tooltip contentStyle={{ borderRadius: 12, borderColor: "rgba(0,0,0,.07)", boxShadow: "0 12px 30px rgba(15,23,42,.08)", fontSize: 12 }} />
                     <Area type="monotone" dataKey="materials" name="Materiais" stroke="#138a3e" strokeWidth={2} fill="url(#studioMaterialsFill)" />
-                    <Area type="monotone" dataKey="campaigns" name="Campanhas" stroke="#344054" strokeWidth={1.5} fill="transparent" />
+                    <Area type="monotone" dataKey="campaigns" name="Campanhas" stroke="#9aa09a" strokeWidth={1.5} fill="transparent" />
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
                 <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                  <p className="text-sm font-medium text-[#344054]">Nenhuma atividade neste período</p>
-                  <p className="mt-1 text-[13px] text-[#636963]">As próximas criações aparecerão aqui automaticamente.</p>
+                  <p className="text-[15px] font-medium text-[#17201b]">Nada criado neste período</p>
+                  <p className="mt-1 text-[14px] text-[#636963]">Escolha uma das criações acima para começar</p>
                 </div>
               )}
             </div>
@@ -240,10 +235,10 @@ export function BrokerStudioIaHomePage() {
           <BrokerSurface padding="compact" className="min-w-0 overflow-hidden">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-base font-semibold text-[#17201b]">Recentes</p>
-                <p className="mt-1 text-[13px] text-[#636963]">Últimos materiais criados.</p>
+                <p className="text-[17px] font-medium text-[#17201b]">Recentes</p>
+                <p className="mt-1 text-[14px] text-[#636963]">Últimos materiais criados</p>
               </div>
-              <Link href="/corretor/studio-ia/biblioteca" className="text-[13px] font-semibold text-[#0f6e31] hover:text-[#006f2b]">Ver biblioteca</Link>
+              <Link href="/corretor/studio-ia/biblioteca" className="inline-flex min-h-11 items-center text-[14px] font-medium text-[#17201b] underline underline-offset-4 hover:text-[#138a3e]">Ver todos</Link>
             </div>
 
             <div className="mt-3 grid gap-1.5">
@@ -253,11 +248,11 @@ export function BrokerStudioIaHomePage() {
                   <div className="flex-1 space-y-2 py-1"><div className="h-3 w-3/4 rounded bg-[#eef1ee]" /><div className="h-2.5 w-1/2 rounded bg-[#f2f4f2]" /></div>
                 </div>
               )) : error ? (
-                <p className="rounded-xl border border-black/[0.055] bg-[#fafaf8] p-4 text-sm text-[#636963]">Não foi possível carregar os itens recentes.</p>
+                <p className="py-4 text-[15px] text-[#636963]">Não foi possível carregar os itens recentes</p>
               ) : recentCampaigns.length ? (
                 recentCampaigns.map((campaign) => <RecentStudioItem key={campaign.id} campaign={campaign} />)
               ) : (
-                <p className="rounded-xl border border-dashed border-black/[0.08] bg-[#fafaf8] p-4 text-sm leading-5 text-[#636963]">Nenhum material foi criado ainda.</p>
+                <p className="py-4 text-[15px] leading-6 text-[#636963]">Nenhum material criado ainda</p>
               )}
             </div>
           </BrokerSurface>
@@ -273,12 +268,12 @@ function StudioMetric({ label, value, previousValue, loading }: { label: string;
     : null
 
   return (
-    <div className="min-w-0 rounded-[12px] border border-black/[0.055] bg-[#fafaf8] px-3 py-3">
-      <p className="truncate text-[13px] font-medium text-[#636963]">{label}</p>
-      {loading ? <div className="mt-2 h-7 w-12 animate-pulse rounded-lg bg-[#e9ede9]" /> : <p className="mt-1.5 text-2xl font-semibold tracking-[-0.04em] text-[#17201b]">{value}</p>}
+    <div className="min-w-0 bg-white px-4 py-4">
+      <p className="truncate text-[14px] text-[#636963]">{label}</p>
+      {loading ? <div className="mt-2 h-7 w-12 animate-pulse rounded-lg bg-[#e9ede9]" /> : <p className="mt-1 text-[1.75rem] font-light leading-tight tracking-[-0.02em] tabular-nums text-[#17201b]">{value}</p>}
       {!loading && comparison !== null ? (
-        <p className={`mt-1 text-[13px] ${comparison >= 0 ? "text-[#0a8f3d]" : "text-[#b54708]"}`}>
-          {comparison > 0 ? "+" : ""}{comparison}% vs. período anterior
+        <p className={`mt-1 text-[13px] tabular-nums ${comparison >= 0 ? "text-[#0f6e31]" : "text-[#8a5a00]"}`}>
+          {comparison > 0 ? "+" : ""}{comparison}% sobre o período anterior
         </p>
       ) : null}
     </div>

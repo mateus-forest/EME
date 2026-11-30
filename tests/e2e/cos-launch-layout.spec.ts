@@ -16,7 +16,7 @@ test.describe("COS Launch — layout", () => {
     await loginAsBroker(page)
 
     await expect(page.getByRole("heading", { name: /Olá,/ })).toBeVisible()
-    await expect(page.getByText("Consulte seus dados ou escolha uma ação para começar.")).toBeVisible()
+    await expect(page.getByText("Comece por uma das perguntas abaixo ou escreva do seu jeito.")).toBeVisible()
     await expect(page.getByText("Saúde da operação")).toBeVisible()
     await expect(page.getByRole("button", { name: "Meus imóveis", exact: true })).toBeVisible()
     await expect(page.getByRole("button", { name: "Cadastrar cliente", exact: true })).toBeVisible()

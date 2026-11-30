@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { CalendarDays, Home, Plus, UserRound } from "lucide-react"
+import { ArrowUpRight, CalendarDays, Home, Plus, UserRound } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { BrokerPageShell } from "@/components/broker-page-shell"
@@ -45,8 +45,17 @@ type ConversationCreateResponse = {
 const welcome: Message = {
   id: "welcome",
   role: "assistant",
-  text: "Consulte seus dados ou escolha uma ação para começar.",
+  text: "Comece por uma das perguntas abaixo ou escreva do seu jeito.",
 }
+// Perguntas que o COS já resolve com os dados reais (ver lib/cos-launch/intent.ts).
+const suggestedQuestions = [
+  "Minha agenda de hoje",
+  "Quanto recebi este mês?",
+  "Próximos recebimentos",
+  "Quanto vale minha carteira?",
+  "Meus contratos",
+  "O que o COS faz?",
+]
 const quickActions = [
   { id: "query:properties", label: "Meus imóveis", icon: Home },
   { id: "query:clients", label: "Meus clientes", icon: UserRound },
@@ -228,6 +237,12 @@ export function CosLaunchPanel() {
     await request({ message })
   }
 
+  async function askQuestion(text: string) {
+    if (busy || requestInFlightRef.current) return
+    setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", text }])
+    await request({ message: text })
+  }
+
   async function runAction(action: string, label?: string) {
     if (busy || requestInFlightRef.current) return
 
@@ -268,10 +283,10 @@ export function CosLaunchPanel() {
         <CosLaunchOperationHealth />
         <div className="mx-auto flex min-h-0 w-full min-w-0 max-w-6xl flex-1 flex-col px-4 pb-3 pt-2 sm:px-6 lg:pb-4 lg:pt-7 lg:pr-[260px]">
           <header className="mb-5 shrink-0">
-            <h1 className="text-[2rem] font-light leading-[1.05] tracking-[-0.03em] text-[#17201b] sm:text-[2.5rem]">
+            <h1 className="pr-40 text-[2rem] font-light leading-[1.05] tracking-[-0.03em] text-[#17201b] sm:text-[2.5rem] lg:pr-0">
               Olá, {firstName}.
             </h1>
-            <p className="mt-2 text-[15px] text-[#636963]">Pergunte sobre sua carteira, sua agenda ou seus números. O COS consulta os dados reais do EME.</p>
+            <p className="mt-4 text-[15px] text-[#636963] lg:mt-2">Pergunte sobre sua carteira, sua agenda ou seus números. O COS consulta os dados reais do EME.</p>
           </header>
           <div className="mb-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {quickActions.map((item) => (
@@ -356,6 +371,24 @@ export function CosLaunchPanel() {
                     ) : null}
                   </section>
                 ))}
+
+                {!isConversationLoading && !messages.some((message) => message.role === "user") ? (
+                  <ul className="grid gap-px overflow-hidden rounded-[12px] border border-[#dfe2dc] bg-[#dfe2dc] sm:grid-cols-2" aria-label="Perguntas prontas">
+                    {suggestedQuestions.map((question, index) => (
+                      <li key={question} className={index >= 4 ? "hidden bg-white sm:block" : "bg-white"}>
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() => void askQuestion(question)}
+                          className="flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-[15px] text-[#17201b] transition-colors hover:bg-[#fafaf8] disabled:opacity-50"
+                        >
+                          {question}
+                          <ArrowUpRight className="size-4 shrink-0 text-[#636963]" aria-hidden="true" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
 
                 {busy ? (
                   <div className="flex w-fit items-center gap-2 px-1 py-2 text-[14px] text-[#636963]">
