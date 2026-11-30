@@ -90,7 +90,7 @@ export function BrokerPageShell({
       <div
         className={`broker-portal-scope pwa-safe-shell relative w-full overflow-hidden text-[var(--broker-ink)] ${isHomeVariant ? homeStyles.shell : ""} ${
           isCosVariant
-            ? "h-full min-h-0 bg-[radial-gradient(circle_at_top_left,rgba(214,244,229,.52),transparent_38%),linear-gradient(180deg,#fbfcfa,#f4f7f4)] md:bg-none md:bg-[#f4f1eb]"
+            ? "h-full min-h-0 bg-[var(--broker-canvas)]"
             : "min-h-svh bg-[var(--broker-canvas)]"
         }`}
       >
@@ -193,11 +193,11 @@ export function BrokerPageShell({
               className={
                 isCosVariant
                   ? "min-h-0 min-w-0 flex-1 overflow-hidden rounded-none border-y-0 border-r border-l border-[var(--broker-border)] bg-transparent shadow-none"
-                  : isHomeVariant ? "min-w-0 flex-1 overflow-hidden bg-transparent" : "min-w-0 flex-1 overflow-hidden rounded-none border-0 bg-transparent shadow-none md:rounded-[var(--broker-radius-lg)] md:border md:border-[var(--broker-border)] md:bg-white/82 md:shadow-[var(--broker-shadow-sm)]"
+                  : isHomeVariant ? "min-w-0 flex-1 overflow-hidden bg-transparent" : "min-w-0 flex-1 overflow-hidden rounded-none border-0 bg-transparent shadow-none md:rounded-[var(--broker-radius-lg)] md:border md:border-[var(--broker-border)] md:bg-white"
               }
             >
               <div
-                className={`h-full max-w-full overflow-x-hidden ${
+                className={`eme-page-enter h-full max-w-full overflow-x-hidden ${
                   isCosVariant
                     ? "overflow-y-hidden px-0 py-0"
                     : "eme-subtle-scrollbar overflow-y-auto px-0 py-0 sm:px-3.5 sm:py-3.5 lg:px-4"

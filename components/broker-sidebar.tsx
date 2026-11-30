@@ -172,7 +172,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
 
   const sidebarInner = (
     <div
-      className={`flex h-full min-w-0 max-w-full flex-col overflow-hidden border border-[var(--broker-border)] bg-[var(--broker-surface)] shadow-[var(--broker-shadow-sm)] ${
+      className={`eme-sidebar-ink flex h-full min-w-0 max-w-full flex-col overflow-hidden border border-[var(--broker-border)] bg-[var(--broker-surface)] ${
         variant === "cos"
           ? "rounded-[var(--broker-radius-lg)] md:rounded-l-none md:rounded-r-[var(--broker-radius-lg)]"
           : "rounded-[var(--broker-radius-lg)]"
@@ -184,11 +184,11 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
           className={`flex min-w-0 items-center rounded-[var(--broker-radius-sm)] bg-transparent transition-colors hover:bg-[var(--broker-surface-inset)] ${collapsed && !isMobile ? "size-9 justify-center px-0" : "h-9 flex-1 px-2"}`}
         >
           <Image
-            src="/images/eme-logo-official.png"
+            src="/landing-2026/premium/eme-logo-claro.png"
             alt="EME"
-            width={96}
-            height={36}
-            className={`${collapsed && !isMobile ? "size-6" : "size-7"} object-contain`}
+            width={240}
+            height={80}
+            className={`${collapsed && !isMobile ? "h-5 w-auto" : "h-6 w-auto"} object-contain`}
             priority
           />
         </Link>
@@ -258,7 +258,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
           <div className={`flex items-center gap-2.5 ${collapsed && !isMobile ? "justify-center" : ""}`}>
             <Avatar className={`${collapsed && !isMobile ? "size-7" : "size-9"} shrink-0 border border-[var(--broker-border-strong)] transition-all`}>
               <AvatarImage src={profile.photoUrl} alt={profile.fullName} />
-              <AvatarFallback className="bg-[#138a3e]/10 font-semibold text-[#138a3e]">
+              <AvatarFallback className="bg-[#138a3e] font-semibold text-white">
                 {initials || "EM"}
               </AvatarFallback>
             </Avatar>
@@ -274,10 +274,10 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
                 variant="ghost"
                 size="icon"
                 onClick={handleLogout}
-                className="size-8 shrink-0 rounded-[var(--broker-radius-sm)] text-[var(--broker-muted)] hover:bg-white hover:text-[var(--broker-ink)]"
+                className="size-9 shrink-0 rounded-full text-[var(--broker-muted)] hover:bg-[var(--broker-surface-inset)] hover:text-[var(--broker-ink)]"
               >
                 <LogOut className="size-4" />
-                <span className="sr-only">Logout</span>
+                <span className="sr-only">Sair do portal</span>
               </Button>
             )}
           </div>
@@ -291,7 +291,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
       <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent
           side="left"
-          className="broker-portal-scope w-[17rem] border-[var(--broker-border)] bg-[var(--broker-canvas)] px-2.5 pb-[max(env(safe-area-inset-bottom,0px),0.625rem)] pt-[max(env(safe-area-inset-top,0px),0.625rem)] text-[var(--broker-ink)] [&>button]:hidden"
+          className="broker-portal-scope w-[17rem] border-0 bg-[#17201b] px-2.5 pb-[max(env(safe-area-inset-bottom,0px),0.625rem)] pt-[max(env(safe-area-inset-top,0px),0.625rem)] text-[var(--broker-ink)] [&>button]:hidden"
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Portal do corretor</SheetTitle>
