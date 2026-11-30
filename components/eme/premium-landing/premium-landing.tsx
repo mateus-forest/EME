@@ -175,6 +175,10 @@ export function PremiumLanding() {
             </div>
             <p className={styles.free}>Grátis para até 20 imóveis.</p>
           </div>
+          <a className={styles.coverDot} href="#dot">
+            <span className={styles.coverBubble}>Oi, sou o Dot. Pergunte o que quiser sobre seu dia.</span>
+            <Image src="/dot/dot-eme.webp" alt="Dot, o assistente do EME" width={200} height={200} sizes="200px" priority />
+          </a>
           <p className={styles.credit}>Imagem ilustrativa</p>
         </section>
 

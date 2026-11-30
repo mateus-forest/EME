@@ -55,7 +55,7 @@
 .lead { margin-top: 24px !important; max-width: 34ch; font-size: clamp(18px, 1.4vw, 21px); color: rgba(246,246,243,.92); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .free { margin-top: 14px !important; font-size: 14px; color: rgba(246,246,243,.88); }
-.credit { position: absolute; right: var(--gutter); bottom: 24px; z-index: 2; font-size: 13px; color: rgba(246,246,243,.85); }
+.credit { position: absolute; right: var(--gutter); bottom: 20px; z-index: 2; font-size: 13px; color: rgba(246,246,243,.85); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -163,6 +163,20 @@
 .footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer a:hover { color: var(--paper); }
 
+/* Dot na capa: o mascote acena do canto e leva para a seção dele. */
+.coverDot {
+  position: absolute; right: var(--gutter); bottom: clamp(56px, 9vh, 96px); z-index: 3;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-decoration: none;
+}
+.coverDot img { width: clamp(150px, 13vw, 200px); height: auto; filter: drop-shadow(0 18px 24px rgba(12,18,15,.35)); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.coverDot:hover img, .coverDot:focus-visible img { transform: translateY(-4px) rotate(-3deg); }
+.coverBubble {
+  max-width: 22ch; padding: 12px 16px; border-radius: 16px 16px 4px 16px;
+  background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(12,18,15,.18);
+}
+.coverDot:hover .coverBubble { background: #fff; }
+
 /* Dot, o assistente: o mascote é o único ponto de cor da seção; a conversa fica sóbria. */
 .dot {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -203,4 +217,10 @@
   .landing *, .landing *::before, .landing *::after { animation: none !important; transition: none !important; }
   .curtain { transform: scaleX(0) !important; }
   .room text, .furniture { opacity: 1 !important; }
+}
+
+@media (max-width: 900px) {
+  .coverDot { right: 12px; bottom: auto; top: 88px; }
+  .coverDot img { width: 96px; }
+  .coverBubble { display: none; }
 }
