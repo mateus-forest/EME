@@ -69,7 +69,7 @@ export function BrokerAnalyticsPage() {
     fetch(`/api/brokers/analytics?${params.toString()}`, { credentials: "include", cache: "no-store" })
       .then(async (response) => {
         const data = (await response.json().catch(() => null)) as BrokerAnalytics | null
-        if (!ignore && response.ok && data) setAnalytics(data)
+        if (!ignore && response.ok && data && Array.isArray(data.mostAccessed) && Array.isArray(data.leadOrigins) && Array.isArray(data.sources) && Array.isArray(data.recentSearches)) setAnalytics(data)
       })
       .catch(() => null)
       .finally(() => {

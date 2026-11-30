@@ -24,12 +24,8 @@ test.describe("COS Launch — layout", () => {
     const healthBox = await page.getByText("Saúde da operação").locator("../..").boundingBox()
     expect(healthBox?.width ?? 999).toBeLessThanOrEqual(250)
 
-    const conversationHistory = page.getByRole("button", { name: "Conversas", exact: true })
-    await expect(conversationHistory).toHaveAttribute("aria-expanded", "false")
-    await conversationHistory.click()
-    await expect(page.getByPlaceholder("Buscar conversas")).toBeVisible()
-    await conversationHistory.click()
-    await expect(page.getByPlaceholder("Buscar conversas")).toHaveCount(0)
+    // O histórico de conversas saiu do menu lateral.
+    await expect(page.getByRole("button", { name: "Conversas", exact: true })).toHaveCount(0)
 
     await page.getByRole("button", { name: "Ver detalhes", exact: true }).click()
     await expect(page.getByText("Financeiro", { exact: true })).toBeVisible()

@@ -2,35 +2,16 @@
 
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  Clapperboard,
-  ImagePlus,
-  Megaphone,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react"
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts"
+import { ArrowUpRight, Clapperboard, ImagePlus, LayoutGrid, type LucideIcon } from "lucide-react"
 
 import { BrokerPageShell } from "@/components/broker-page-shell"
-import { BrokerPageIntro, BrokerSurface } from "@/components/broker-portal-ui"
+import { BrokerPageIntro } from "@/components/broker-portal-ui"
 import { studioCampaignsClient, type StudioCampaignRecord } from "@/lib/studio-campaigns-client"
 import {
   formatStudioCampaignDate,
   formatStudioCampaignKind,
   resolveStudioLibraryThumbnail,
 } from "@/lib/studio-campaigns-ui"
-import { isProjectVisualization } from "@/lib/studio-asset-context"
 
 type StudioAction = {
   title: string
@@ -39,115 +20,70 @@ type StudioAction = {
   href: string
 }
 
-type StudioPeriod = 7 | 30 | 90
-type StudioMetricKey = "campaigns" | "projects" | "videos" | "materials"
-
+// O Studio fica com o que o corretor usa no dia a dia: imagem, vídeo e post editável.
+// As outras rotas do Studio continuam existindo, só saem da entrada.
 const studioActions: StudioAction[] = [
   {
-    title: "Criar campanha",
-    description: "Crie conteúdo completo para divulgar seus imóveis nas redes sociais.",
-    icon: Megaphone,
-    href: "/corretor/studio-ia/criar-campanha-instagram",
-  },
-  {
-    title: "Preparar imóvel",
-    description: "Organize e prepare as fotografias do imóvel para uma apresentação mais atraente.",
+    title: "Criar imagem",
+    description: "Mobilie um ambiente, acerte a luz ou limpe a foto de um imóvel da sua carteira.",
     icon: ImagePlus,
     href: "/corretor/studio-ia/preparar-imovel",
   },
   {
-    title: "Visualizar projeto",
-    description: "Área reservada para representações arquitetônicas em validação.",
-    icon: Building2,
-    href: "/corretor/studio-ia/visualizar-projeto",
-  },
-  {
     title: "Criar vídeo",
-    description: "Transforme as melhores imagens do imóvel em uma apresentação em vídeo.",
+    description: "Um vídeo curto do imóvel montado a partir das melhores fotos.",
     icon: Clapperboard,
     href: "/corretor/studio-ia/criar-video-do-imovel",
   },
   {
-    title: "Criar anúncio",
-    description: "Crie materiais e mensagens focados em promover um imóvel e gerar oportunidades.",
-    icon: Sparkles,
-    href: "/corretor/studio-ia/atrair-compradores",
+    title: "Post para feed e reels",
+    description: "Texto e imagens no formato do Instagram, prontos para você editar e publicar.",
+    icon: LayoutGrid,
+    href: "/corretor/studio-ia/criar-campanha-instagram",
   },
 ]
 
-const periodOptions: Array<{ value: StudioPeriod; label: string }> = [
-  { value: 7, label: "Últimos 7 dias" },
-  { value: 30, label: "Últimos 30 dias" },
-  { value: 90, label: "Últimos 90 dias" },
-]
-
-const metricLabels: Record<StudioMetricKey, string> = {
-  campaigns: "Campanhas",
-  projects: "Projetos",
-  videos: "Vídeos",
-  materials: "Materiais",
-}
-
 export function BrokerStudioIaHomePage() {
   const [campaigns, setCampaigns] = useState<StudioCampaignRecord[]>([])
-  const [period, setPeriod] = useState<StudioPeriod>(30)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
 
   useEffect(() => {
     let active = true
-
-    async function loadStudioActivity() {
-      setIsLoading(true)
-      setError("")
-
-      try {
-        const firstPage = await studioCampaignsClient.list({ page: 1, limit: 100 })
-        const remainingPages = Array.from(
-          { length: Math.max(0, firstPage.pagination.totalPages - 1) },
-          (_, index) => index + 2,
-        )
-        const remainingResults = await Promise.all(
-          remainingPages.map((page) => studioCampaignsClient.list({ page, limit: 100 })),
-        )
-        if (!active) return
-        setCampaigns([
-          ...firstPage.campaigns,
-          ...remainingResults.flatMap((result) => result.campaigns),
-        ])
-      } catch (caughtError) {
-        if (!active) return
-        setError(caughtError instanceof Error ? caughtError.message : "Não foi possível carregar a atividade do Studio.")
-      } finally {
+    studioCampaignsClient
+      .list({ page: 1, limit: 6 })
+      .then((result) => {
+        if (active) setCampaigns(Array.isArray(result?.campaigns) ? result.campaigns : [])
+      })
+      .catch((caughtError: unknown) => {
+        if (active) setError(caughtError instanceof Error ? caughtError.message : "Não foi possível carregar os itens recentes")
+      })
+      .finally(() => {
         if (active) setIsLoading(false)
-      }
-    }
-
-    void loadStudioActivity()
+      })
     return () => {
       active = false
     }
   }, [])
 
-  const activity = useMemo(() => buildStudioActivity(campaigns, period), [campaigns, period])
   const recentCampaigns = useMemo(
     () => [...campaigns]
       .sort((first, second) => new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime())
-      .slice(0, 4),
+      .slice(0, 6),
     [campaigns],
   )
 
   return (
     <BrokerPageShell title="Studio IA">
-      <div className="grid min-w-0 gap-3.5">
+      <div className="grid min-w-0 gap-8">
         <BrokerPageIntro
           eyebrow="Studio IA"
-          title="Material de divulgação dos seus imóveis"
-          description="Campanhas, fotos preparadas, vídeos e anúncios feitos a partir da sua carteira."
+          title="O que você quer criar"
+          description="Imagens, vídeos e posts feitos a partir dos imóveis da sua carteira."
           actions={
             <Link
               href="/corretor/studio-ia/biblioteca"
-              className="inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-[#c9cdc7] bg-white px-5 text-[14px] font-medium text-[#17201b] transition-colors hover:border-[#17201b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138a3e]/25"
+              className="inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-[#c9cdc7] bg-white px-5 text-[14px] font-medium text-[#17201b] transition-colors hover:border-[#17201b]"
             >
               Abrir a biblioteca
               <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -155,128 +91,60 @@ export function BrokerStudioIaHomePage() {
           }
         />
 
-        <section data-testid="studio-actions" className="grid min-w-0 gap-px overflow-hidden rounded-[var(--broker-radius-lg)] border border-[var(--broker-border)] bg-[var(--broker-border)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <section
+          data-testid="studio-actions"
+          aria-label="Criar no Studio"
+          className="grid min-w-0 gap-px overflow-hidden rounded-[var(--broker-radius-lg)] border border-[var(--broker-border)] bg-[var(--broker-border)] md:grid-cols-3"
+        >
           {studioActions.map((action) => {
             const Icon = action.icon
-
             return (
-              <Link key={action.title} href={action.href} className="group min-w-0 bg-white transition-colors hover:bg-[#fafaf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#138a3e]">
-                <article className="flex h-full min-h-[9rem] flex-col p-5">
-                  <Icon className="size-[18px] text-[#636963] transition-colors group-hover:text-[#138a3e]" aria-hidden="true" />
-                  <h3 className="mt-4 text-[16px] font-medium leading-tight text-[#17201b]">{action.title}</h3>
-                  <p className="mt-2 text-[14px] leading-5 text-[#636963]">{action.description}</p>
-                </article>
+              <Link
+                key={action.title}
+                href={action.href}
+                className="group flex min-h-[12rem] min-w-0 flex-col bg-white p-6 transition-colors hover:bg-[#fafaf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#138a3e]"
+              >
+                <Icon className="size-5 text-[#636963] transition-colors group-hover:text-[#138a3e]" strokeWidth={1.5} aria-hidden="true" />
+                <h2 className="mt-6 text-[20px] font-medium leading-tight tracking-[-0.01em] text-[#17201b]">{action.title}</h2>
+                <p className="mt-2 text-[15px] leading-6 text-[#636963]">{action.description}</p>
+                <span className="mt-auto pt-6 text-[14px] font-medium text-[#17201b] underline decoration-[#c9cdc7] underline-offset-4 group-hover:decoration-[#17201b]">
+                  Começar
+                </span>
               </Link>
             )
           })}
         </section>
 
-        <section className="grid min-w-0 gap-3 xl:grid-cols-[minmax(0,1.55fr)_minmax(18rem,.75fr)]">
-          <BrokerSurface padding="compact" className="min-w-0 overflow-hidden">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <p className="text-[17px] font-medium text-[#17201b]">O que você produziu</p>
-                <p className="mt-1 text-[14px] text-[#636963]">Materiais criados no período escolhido</p>
+        <section aria-labelledby="studio-recent-title" className="min-w-0">
+          <div className="mb-3 flex items-baseline justify-between gap-3">
+            <h2 id="studio-recent-title" className="text-[17px] font-medium text-[#17201b]">Recentes</h2>
+            <Link
+              href="/corretor/studio-ia/biblioteca"
+              className="inline-flex min-h-11 items-center text-[14px] font-medium text-[#17201b] underline underline-offset-4 hover:text-[#138a3e]"
+            >
+              Ver todos
+            </Link>
+          </div>
+          <div className="overflow-hidden rounded-[var(--broker-radius-lg)] border border-[var(--broker-border)] bg-white">
+            {isLoading ? (
+              <div className="grid gap-px bg-[#e8ebe6] sm:grid-cols-2 lg:grid-cols-3" aria-label="Carregando itens recentes">
+                {Array.from({ length: 3 }).map((_, index) => <div key={index} className="h-[76px] bg-white" />)}
               </div>
-              <label className="sr-only" htmlFor="studio-activity-period">Período da atividade</label>
-              <select
-                id="studio-activity-period"
-                value={period}
-                onChange={(event) => setPeriod(Number(event.target.value) as StudioPeriod)}
-                className="h-11 rounded-full border border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] outline-none focus:border-[#17201b] focus-visible:ring-2 focus-visible:ring-[#138a3e]"
-              >
-                {periodOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-              </select>
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-[#dfe2dc] bg-[#dfe2dc] lg:grid-cols-4">
-              {(Object.keys(metricLabels) as StudioMetricKey[]).map((key) => (
-                <StudioMetric
-                  key={key}
-                  label={metricLabels[key]}
-                  value={activity.current[key]}
-                  previousValue={activity.previous[key]}
-                  loading={isLoading}
-                />
-              ))}
-            </div>
-
-            <div className="mt-4 h-56 min-w-0 px-2 pb-2 pt-4">
-              {isLoading ? (
-                <div className="h-full animate-pulse rounded-xl bg-[#f1f4f1]" />
-              ) : error ? (
-                <div className="flex h-full items-center justify-center px-6 text-center text-sm text-[#636963]">{error}</div>
-              ) : activity.hasActivity ? (
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={activity.chart} margin={{ top: 4, right: 8, left: -24, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="studioMaterialsFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#138a3e" stopOpacity={0.14} />
-                        <stop offset="100%" stopColor="#138a3e" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid vertical={false} stroke="#e8ece8" strokeDasharray="3 4" />
-                    <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#636963", fontSize: 12 }} interval={period === 7 ? 0 : period === 30 ? 4 : 14} />
-                    <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#636963", fontSize: 12 }} />
-                    <Tooltip contentStyle={{ borderRadius: 12, borderColor: "rgba(0,0,0,.07)", boxShadow: "0 12px 30px rgba(15,23,42,.08)", fontSize: 12 }} />
-                    <Area type="monotone" dataKey="materials" name="Materiais" stroke="#138a3e" strokeWidth={2} fill="url(#studioMaterialsFill)" />
-                    <Area type="monotone" dataKey="campaigns" name="Campanhas" stroke="#9aa09a" strokeWidth={1.5} fill="transparent" />
-                  </AreaChart>
-                </ResponsiveContainer>
-              ) : (
-                <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                  <p className="text-[15px] font-medium text-[#17201b]">Nada criado neste período</p>
-                  <p className="mt-1 text-[14px] text-[#636963]">Escolha uma das criações acima para começar</p>
-                </div>
-              )}
-            </div>
-          </BrokerSurface>
-
-          <BrokerSurface padding="compact" className="min-w-0 overflow-hidden">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[17px] font-medium text-[#17201b]">Recentes</p>
-                <p className="mt-1 text-[14px] text-[#636963]">Últimos materiais criados</p>
+            ) : error ? (
+              <p className="px-5 py-6 text-[15px] text-[#636963]">Não foi possível carregar os itens recentes</p>
+            ) : recentCampaigns.length ? (
+              <div className="grid gap-px bg-[#e8ebe6] sm:grid-cols-2 lg:grid-cols-3">
+                {recentCampaigns.map((campaign) => <RecentStudioItem key={campaign.id} campaign={campaign} />)}
               </div>
-              <Link href="/corretor/studio-ia/biblioteca" className="inline-flex min-h-11 items-center text-[14px] font-medium text-[#17201b] underline underline-offset-4 hover:text-[#138a3e]">Ver todos</Link>
-            </div>
-
-            <div className="mt-3 grid gap-1.5">
-              {isLoading ? Array.from({ length: 4 }).map((_, index) => (
-                <div key={index} className="flex animate-pulse gap-3 rounded-xl p-2">
-                  <div className="h-12 w-14 rounded-lg bg-[#eef1ee]" />
-                  <div className="flex-1 space-y-2 py-1"><div className="h-3 w-3/4 rounded bg-[#eef1ee]" /><div className="h-2.5 w-1/2 rounded bg-[#f2f4f2]" /></div>
-                </div>
-              )) : error ? (
-                <p className="py-4 text-[15px] text-[#636963]">Não foi possível carregar os itens recentes</p>
-              ) : recentCampaigns.length ? (
-                recentCampaigns.map((campaign) => <RecentStudioItem key={campaign.id} campaign={campaign} />)
-              ) : (
-                <p className="py-4 text-[15px] leading-6 text-[#636963]">Nenhum material criado ainda</p>
-              )}
-            </div>
-          </BrokerSurface>
+            ) : (
+              <p className="px-5 py-6 text-[15px] leading-6 text-[#636963]">
+                Nada criado ainda. O que você criar aparece aqui e fica guardado na biblioteca.
+              </p>
+            )}
+          </div>
         </section>
       </div>
     </BrokerPageShell>
-  )
-}
-
-function StudioMetric({ label, value, previousValue, loading }: { label: string; value: number; previousValue: number; loading: boolean }) {
-  const comparison = previousValue > 0
-    ? Math.round(((value - previousValue) / previousValue) * 100)
-    : null
-
-  return (
-    <div className="min-w-0 bg-white px-4 py-4">
-      <p className="truncate text-[14px] text-[#636963]">{label}</p>
-      {loading ? <div className="mt-2 h-7 w-12 animate-pulse rounded-lg bg-[#e9ede9]" /> : <p className="mt-1 text-[1.75rem] font-light leading-tight tracking-[-0.02em] tabular-nums text-[#17201b]">{value}</p>}
-      {!loading && comparison !== null ? (
-        <p className={`mt-1 text-[13px] tabular-nums ${comparison >= 0 ? "text-[#0f6e31]" : "text-[#8a5a00]"}`}>
-          {comparison > 0 ? "+" : ""}{comparison}% sobre o período anterior
-        </p>
-      ) : null}
-    </div>
   )
 }
 
@@ -291,72 +159,19 @@ function RecentStudioItem({ campaign }: { campaign: StudioCampaignRecord }) {
   useEffect(() => setCandidates(initialCandidates), [initialCandidates])
 
   return (
-    <Link href={`/corretor/studio-ia/biblioteca/${campaign.id}`} className="group flex min-w-0 items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#f7f9f7]">
-      <div className="h-12 w-14 shrink-0 overflow-hidden rounded-lg border border-black/[0.055] bg-[#eef3ef]">
+    <Link href={`/corretor/studio-ia/biblioteca/${campaign.id}`} className="group flex min-w-0 items-center gap-3 bg-white p-3 transition-colors hover:bg-[#fafaf8]">
+      <div className="h-[52px] w-16 shrink-0 overflow-hidden rounded-[8px] bg-[#eef0ec]">
         {candidates[0] ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={candidates[0]} alt="" className="h-full w-full object-cover" onError={() => setCandidates((current) => current.slice(1))} />
         ) : (
-          <span className="flex h-full w-full items-center justify-center text-[#636963]"><ImagePlus className="size-4" /></span>
+          <span className="flex h-full w-full items-center justify-center text-[#636963]"><ImagePlus className="size-4" aria-hidden="true" /></span>
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-[#17201b] group-hover:text-[#0f6e31]">{campaign.title}</p>
+        <p className="truncate text-[15px] font-medium text-[#17201b] group-hover:text-[#138a3e]">{campaign.title}</p>
         <p className="mt-0.5 truncate text-[13px] text-[#636963]">{formatStudioCampaignKind(campaign.kind)}, {formatStudioCampaignDate(campaign.createdAt)}</p>
       </div>
-      <ArrowUpRight className="size-4 shrink-0 text-[#B0B7C0] transition-colors group-hover:text-[#138a3e]" />
     </Link>
   )
-}
-
-function buildStudioActivity(campaigns: StudioCampaignRecord[], period: StudioPeriod) {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const currentStart = new Date(today)
-  currentStart.setDate(currentStart.getDate() - (period - 1))
-  const previousStart = new Date(currentStart)
-  previousStart.setDate(previousStart.getDate() - period)
-
-  const currentCampaigns = campaigns.filter((campaign) => new Date(campaign.createdAt) >= currentStart)
-  const previousCampaigns = campaigns.filter((campaign) => {
-    const createdAt = new Date(campaign.createdAt)
-    return createdAt >= previousStart && createdAt < currentStart
-  })
-
-  const chart = Array.from({ length: period }, (_, index) => {
-    const date = new Date(currentStart)
-    date.setDate(date.getDate() + index)
-    const nextDate = new Date(date)
-    nextDate.setDate(nextDate.getDate() + 1)
-    const campaignsForDay = currentCampaigns.filter((campaign) => {
-      const createdAt = new Date(campaign.createdAt)
-      return createdAt >= date && createdAt < nextDate
-    })
-    const materials = currentCampaigns.reduce((total, campaign) => total + campaign.assets.filter((asset) => {
-      const createdAt = new Date(asset.createdAt)
-      return createdAt >= date && createdAt < nextDate
-    }).length, 0)
-
-    return {
-      label: new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" }).format(date),
-      campaigns: campaignsForDay.length,
-      materials,
-    }
-  })
-
-  return {
-    current: studioMetrics(currentCampaigns),
-    previous: studioMetrics(previousCampaigns),
-    chart,
-    hasActivity: chart.some((item) => item.campaigns > 0 || item.materials > 0),
-  }
-}
-
-function studioMetrics(campaigns: StudioCampaignRecord[]) {
-  return {
-    campaigns: campaigns.length,
-    projects: campaigns.filter((campaign) => campaign.kind === "CONSTRUCTION" || isProjectVisualization(campaign)).length,
-    videos: campaigns.reduce((total, campaign) => total + campaign.assets.filter((asset) => asset.type === "VIDEO").length, 0),
-    materials: campaigns.reduce((total, campaign) => total + campaign.assets.length, 0),
-  }
 }

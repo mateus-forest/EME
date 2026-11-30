@@ -97,12 +97,17 @@ export async function captureApi<T>(
     body: data === undefined ? undefined : JSON.stringify(data),
     cache: "no-store",
   })
-  const json = await res.json()
-  if (!res.ok)
-    throw new Error(json.error || "Não foi possível concluir a ação.")
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json)
+    throw new Error(json?.error || "Não foi possível concluir a ação.")
   return json as T
 }
 const base = "/api/brokers/captacao"
+// A tela inteira depende de items e metrics: resposta incompleta vira aviso, não queda da página.
+function assertSavedResult(value: SavedResult) {
+  if (!Array.isArray(value?.items) || !value.metrics) throw new Error("As captações vieram incompletas. Tente novamente em instantes.")
+  return value
+}
 const selectClass =
   "h-10 w-full rounded-lg border border-[var(--broker-border)] bg-white px-3 text-sm text-[var(--broker-ink)] focus-visible:outline-2 focus-visible:outline-green-700"
 export const captureDate = (v: string | null) =>
@@ -173,9 +178,9 @@ export function BrokerCaptacaoPage() {
   const { profile } = useBrokerProfile()
   async function reload(append = false) {
     try {
-      const data = await captureApi<SavedResult>(
+      const data = assertSavedResult(await captureApi<SavedResult>(
         `${base}${append && saved?.nextOffset ? `?offset=${saved.nextOffset}` : ""}`,
-      )
+      ))
       setSaved((old) =>
         append && old
           ? { ...data, items: [...old.items, ...data.items] }
@@ -190,7 +195,7 @@ export function BrokerCaptacaoPage() {
     let live = true
     captureApi<SavedResult>(base)
       .then((r) => {
-        if (live) setSaved(r)
+        if (live) setSaved(assertSavedResult(r))
       })
       .catch((e) => {
         if (live) setLoadError(e.message)

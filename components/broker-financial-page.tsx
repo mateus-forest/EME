@@ -265,6 +265,9 @@ export function BrokerFinancialPage() {
       })
       const body = (await response.json().catch(() => null)) as FinancialSnapshot & { error?: string }
       if (!response.ok) throw new Error(body?.error || "Não foi possível carregar o financeiro.")
+      if (!body?.summary || !body.references || !body.accounts || !body.upcoming || !Array.isArray(body.receipts)) {
+        throw new Error("O financeiro veio incompleto. Tente novamente em instantes.")
+      }
       if (dataRequestRef.current?.id !== request.id) return
       setData(body)
     } catch (caughtError) {

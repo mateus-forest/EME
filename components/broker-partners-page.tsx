@@ -37,6 +37,7 @@ export function BrokerPartnersPage() {
     setLoading(true); setError("")
     try {
       const data = await api<ReferralList>(`${base}?offset=${offset}`)
+      if (!Array.isArray(data?.items) || !data.metrics) throw new Error("As indicações vieram incompletas. Tente novamente em instantes.")
       setResult(current => offset && current ? { ...data, items: [...current.items, ...data.items.filter(item => !current.items.some(old => old.id === item.id))] } : data)
     } catch (e) { setError(e instanceof Error ? e.message : "Falha ao carregar indicações.") }
     finally { setLoading(false) }

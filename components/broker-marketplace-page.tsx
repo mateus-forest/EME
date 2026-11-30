@@ -96,6 +96,9 @@ export function BrokerMarketplacePage() {
       if (requestId !== pageLoadRequestRef.current) return
 
       const payload = dashboardPayload as Dashboard
+      if (!payload?.settings || !payload.counts || !Array.isArray(payload.settings.specialties) || !Array.isArray(payload.properties) || !Array.isArray(payload.leads)) {
+        throw new Error('O Marketplace veio incompleto. Tente novamente em instantes.')
+      }
       setData(payload)
       setDraft({ specialties: payload.settings.specialties.length ? payload.settings.specialties : [''], region: payload.settings.region, transactions: payload.settings.transactions, bio: payload.settings.bio })
       if (conversationResponse.ok) {
