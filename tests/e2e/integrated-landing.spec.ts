@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test"
 
 // Public presentation tests only. APIs are intercepted: no accounts, writes or analytics.
-const groups = [
-  ["Carteira", [["Clientes", "/corretor/clientes"], ["Imóveis", "/corretor/imoveis"], ["Captação", "/corretor/captacao"]]],
-  ["Vender", [["Marketplace", "/corretor/marketplace"], ["Catálogo", "/corretor/catalogo"], ["Studio IA", "/corretor/studio-ia"]]],
-  ["COS", [["COS", "/corretor"]]],
-  ["Documentos", [["Propostas", "/corretor/documentos"], ["Contratos", "/corretor/documentos/contratos"]]],
-  ["Operação", [["Compromissos", "/corretor/agenda"], ["Financeiro", "/corretor/financeiro"], ["Desempenho", "/corretor/analytics"], ["Parceiros EME", "/corretor/parceiros"]]],
+const rooms = [
+  ["Clientes", "Cada cliente com o que procura"],
+  ["Agenda", "Visitas e retornos do dia"],
+  ["Negócios", "Propostas e contratos"],
+  ["Imóveis", "Sua carteira com fotos"],
+  ["Catálogo", "Um link com seus imóveis"],
 ] as const
 
 test.beforeEach(async ({ page, baseURL }) => {
@@ -15,45 +15,29 @@ test.beforeEach(async ({ page, baseURL }) => {
 })
 
 for (const width of [320, 375, 390, 430, 768, 1440]) {
-  test(`office navigation, keyboard and layout at ${width}px`, async ({ page }) => {
+  test(`premium landing, navigation, floor plan and layout at ${width}px`, async ({ page }) => {
     const errors: string[] = []
     page.on("pageerror", error => errors.push(error.message))
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: "reduce" })
     await page.goto("/")
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("A estrutura de uma imobiliária.")
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Da visita à chave.")
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
-    expect(await page.locator('img[src*="office-ecosystem"]').evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-    await expect(page.getByRole("navigation").getByRole("link", { name: "Planos" })).toHaveCount(0)
-    await expect(page.getByRole("navigation").getByRole("link", { name: "Marketplace" })).toHaveAttribute("href", "/imoveis")
-    await expect(page.getByRole("navigation").getByRole("link", { name: "Entrar" })).toHaveAttribute("href", "/login")
-    await expect(page.getByRole("navigation").getByRole("link", { name: "Criar conta" })).toHaveAttribute("href", "/cadastro")
-    const markers = page.locator('[aria-label="Setores do escritório"] button')
-    await expect(markers).toHaveCount(5)
-    const boxes = await markers.evaluateAll(nodes => nodes.map(n => { const b=n.getBoundingClientRect();return {x:b.x,y:b.y,r:b.right,b:b.bottom,h:b.height} }))
-    for (const [i, a] of boxes.entries()) {
-      expect(a.x).toBeGreaterThanOrEqual(0); expect(a.r).toBeLessThanOrEqual(width); expect(a.h).toBeGreaterThanOrEqual(44)
-      for (const b of boxes.slice(i+1)) expect(a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y).toBe(false)
+    expect(await page.locator('img[src*="hero-b"]').first().evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    const nav = page.getByRole("navigation")
+    await expect(nav.getByRole("link", { name: "Planos" })).toHaveCount(0)
+    await expect(nav.getByRole("link", { name: "Entrar" })).toHaveAttribute("href", "/login")
+    await expect(nav.getByRole("link", { name: "Criar conta" })).toHaveAttribute("href", "/cadastro")
+    if (width >= 768) await expect(nav.getByRole("link", { name: "Marketplace" })).toHaveAttribute("href", "/imoveis")
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Conhecer o Marketplace" })).toHaveAttribute("href", "/imoveis")
+    for (const link of await nav.getByRole("link").all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+    for (const [name, text] of rooms) {
+      const room = page.getByRole("button", { name, exact: true })
+      await room.focus(); await page.keyboard.press("Enter")
+      await expect(room).toHaveAttribute("aria-pressed", "true")
+      await expect(page.locator('[aria-live="polite"]')).toContainText(text)
     }
-    for (const [group, items] of groups) {
-      const trigger = page.getByRole("button", { name: group, exact: true }).first()
-      await trigger.focus(); await page.keyboard.press("Enter")
-      const dialog = page.getByRole("dialog")
-      await expect(dialog).toBeVisible()
-      await expect(dialog.getByRole("heading", { name: group, exact: true, level: 2 })).toBeVisible()
-      for (const [name, route] of items) {
-        await dialog.getByRole("button", { name, exact: true }).click()
-        await expect(dialog.getByRole("heading", { name, exact: true, level: 3 })).toBeVisible()
-        await expect(dialog.getByRole("link", { name: `Acessar ${name}` })).toHaveAttribute("href", `/login?next=${encodeURIComponent(route)}`)
-      }
-      expect(await dialog.evaluate(n => n.scrollWidth <= n.clientWidth + 1)).toBe(true)
-      for (let i=0;i<12;i++) { await page.keyboard.press("Tab");expect(await dialog.evaluate(n => n.contains(document.activeElement))).toBe(true) }
-      await page.keyboard.press("Escape");await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused()
-    }
-    await page.screenshot({ path: `.qa-audit-tmp/office-landing-20261001/landing-${width}.png`, fullPage: true })
-    await page.getByRole("button", { name: "Operação", exact: true }).first().click()
-    await page.screenshot({ path: `.qa-audit-tmp/office-landing-20261001/dialog-${width}.png` })
-    await page.getByRole("button", { name: "Fechar", exact: true }).click()
+    await page.screenshot({ path: `.qa-audit-tmp/premium-landing-20261129/landing-${width}.png`, fullPage: true })
     expect(errors).toEqual([])
   })
 }
@@ -110,7 +94,7 @@ test("login e cadastro existentes abrem, alternam e fecham para a nova home", as
   await signup.getByRole("link", { name: "Voltar ao início", exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(root).toBeVisible()
-  await page.getByRole("link", { name: "Criar minha conta", exact: true }).click()
+  await page.getByRole("link", { name: "Criar conta grátis", exact: true }).first().click()
   await expect(signup).toBeVisible()
   await expect(signup).toHaveAttribute("data-auth-ready", "true")
   await page.keyboard.press("Escape")
