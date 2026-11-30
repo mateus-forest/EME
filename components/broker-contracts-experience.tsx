@@ -1255,9 +1255,9 @@ export function BrokerContractsExperience() {
 
   return (
     <>
-      <div className="mb-3 flex w-fit rounded-xl border border-[var(--broker-border)] bg-[var(--broker-surface)] p-1 shadow-[var(--broker-shadow)]">
-        <button type="button" onClick={() => setView("contracts")} className={`rounded-lg px-4 py-2 text-sm font-medium transition ${view === "contracts" ? "bg-[#edf8f1] text-[#17733a]" : "text-[#687386]"}`}>Contratos</button>
-        <button type="button" onClick={() => setView("templates")} className={`rounded-lg px-4 py-2 text-sm font-medium transition ${view === "templates" ? "bg-[#edf8f1] text-[#17733a]" : "text-[#687386]"}`}>Modelos</button>
+      <div className="mb-6 flex w-fit gap-2" role="group" aria-label="Contratos ou modelos">
+        <button type="button" aria-pressed={view === "contracts"} onClick={() => setView("contracts")} className={`h-11 rounded-full border px-5 text-[14px] font-medium transition-colors ${view === "contracts" ? "border-[#17201b] bg-[#17201b] text-[#f6f6f3]" : "border-[#c9cdc7] text-[#17201b] hover:border-[#17201b]"}`}>Contratos</button>
+        <button type="button" aria-pressed={view === "templates"} onClick={() => setView("templates")} className={`h-11 rounded-full border px-5 text-[14px] font-medium transition-colors ${view === "templates" ? "border-[#17201b] bg-[#17201b] text-[#f6f6f3]" : "border-[#c9cdc7] text-[#17201b] hover:border-[#17201b]"}`}>Modelos</button>
       </div>
 
       {view === "contracts" ? (

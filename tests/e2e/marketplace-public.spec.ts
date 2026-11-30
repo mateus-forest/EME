@@ -148,7 +148,7 @@ test.describe('Marketplace público', () => {
 
     await page.setViewportSize({ width: 1440, height: 960 })
     await page.reload()
-    const configuration = await page.getByRole('heading', { name: 'Identidade' }).boundingBox()
+    const configuration = await page.getByRole('heading', { name: 'Perfil' }).boundingBox()
     const preview = await page.getByRole('heading', { name: 'Preview do catálogo' }).boundingBox()
     expect(preview!.x).toBeGreaterThan(configuration!.x)
     await expectNoHorizontalOverflow(page)
