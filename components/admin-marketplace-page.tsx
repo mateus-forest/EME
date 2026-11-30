@@ -62,12 +62,12 @@ export function AdminMarketplacePage() {
     <AdminPageShell title="Marketplace" subtitle="Gestão operacional de anúncios, corretores, atendimento, qualidade e performance">
       <div className="grid min-w-0 gap-5">
         <div className="flex max-w-full gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {tabs.map((item) => <button key={item.id} type="button" onClick={() => setTab(item.id)} className={cn("shrink-0 rounded-full border px-3 py-2 text-xs font-semibold transition", tab === item.id ? "border-[#009b3a]/20 bg-[#eef9f1] text-[#087b32]" : "border-black/[0.06] bg-white text-[#667085] hover:text-[#111827]")}>{item.label}</button>)}
+          {tabs.map((item) => <button key={item.id} type="button" onClick={() => setTab(item.id)} className={cn("shrink-0 rounded-full border px-3 py-2 text-xs font-semibold transition", tab === item.id ? "border-[#138a3e]/20 bg-[#e3efe6] text-[#087b32]" : "border-black/[0.06] bg-white text-[#636963] hover:text-[#17201b]")}>{item.label}</button>)}
         </div>
 
         {isLoading && !report ? <EmeLoading message="Carregando operação do Marketplace..." /> : null}
         {error ? <div className="flex flex-col gap-3 rounded-[1.25rem] border border-[#f3d4d4] bg-[#fff3f3] px-4 py-3 text-sm text-[#b42318] sm:flex-row sm:items-center sm:justify-between"><span>{error}</span><Button variant="outline" onClick={() => void refresh()}>Tentar novamente</Button></div> : null}
-        {feedback ? <div role="status" className="rounded-[1.15rem] border border-[#d7ebdd] bg-[#eef9f1] px-4 py-3 text-sm text-[#087b32]">{feedback}</div> : null}
+        {feedback ? <div role="status" className="rounded-[1.15rem] border border-[#c9dccf] bg-[#e3efe6] px-4 py-3 text-sm text-[#087b32]">{feedback}</div> : null}
 
         {report && tab === "overview" ? (
           <>
@@ -92,7 +92,7 @@ export function AdminMarketplacePage() {
         {report && tab === "ads" ? (
           <AdminSurface title="Anúncios publicados" subtitle="Gestão dos imóveis disponíveis no Marketplace.">
             {report.ads.length ? <AdminDataTable columns={["Imóvel", "Corretor / região", "Status", "Performance", "Publicação", "Ações"]} rows={report.ads.map((ad) => [
-              <div key="property" className="min-w-52"><p className="font-semibold text-[#111827]">{ad.title}</p><p className="mt-1 text-xs text-[#7b8491]">Qualidade {ad.qualityScore}%</p></div>,
+              <div key="property" className="min-w-52"><p className="font-semibold text-[#17201b]">{ad.title}</p><p className="mt-1 text-xs text-[#7b8491]">Qualidade {ad.qualityScore}%</p></div>,
               <div key="broker" className="min-w-44"><p>{ad.brokerName}</p><p className="mt-1 text-xs text-[#7b8491]">{ad.region}</p></div>,
               <div key="status" className="flex flex-wrap gap-1.5"><AdminBadge tone="success">{ad.status}</AdminBadge><AdminBadge tone={ad.readiness === "Pronto" ? "success" : "warning"}>{ad.readiness}</AdminBadge></div>,
               <div key="performance" className="whitespace-nowrap">{ad.views} acessos<br />{ad.leads} leads</div>,
@@ -105,7 +105,7 @@ export function AdminMarketplacePage() {
         {report && tab === "brokers" ? (
           <AdminSurface title="Corretores do Marketplace" subtitle="Perfil, verificação e desempenho público.">
             {report.brokers.length ? <AdminDataTable columns={["Corretor", "CRECI", "Atuação", "Publicações", "Performance", "Ação"]} rows={report.brokers.map((broker) => [
-              <div key="broker" className="min-w-48"><p className="font-semibold text-[#111827]">{broker.name}</p><p className="mt-1 text-xs text-[#7b8491]">{broker.email}</p></div>,
+              <div key="broker" className="min-w-48"><p className="font-semibold text-[#17201b]">{broker.name}</p><p className="mt-1 text-xs text-[#7b8491]">{broker.email}</p></div>,
               <div key="creci" className="min-w-36"><p>{broker.creci || "Não informado"}</p><div className="mt-1"><AdminBadge tone={broker.creciStatus === "VERIFIED" ? "success" : "warning"}>{broker.creciStatus === "VERIFIED" ? "Verificado" : "Revisar"}</AdminBadge></div></div>,
               <div key="region" className="min-w-44"><p>{broker.region}</p><p className="mt-1 text-xs text-[#7b8491]">{broker.specialties.slice(0, 2).join(" · ") || "Sem especialidade"}</p></div>,
               <span key="properties">{broker.publishedProperties} imóveis<br />{broker.reviews} avaliações</span>,
@@ -115,9 +115,9 @@ export function AdminMarketplacePage() {
           </AdminSurface>
         ) : null}
 
-        {report && tab === "reviews" ? <AdminSurface title="Avaliações" subtitle="Moderação das avaliações reais do Marketplace."><AdminDefinitionGrid items={[{ label: "Total", value: String(report.reviewSummary.total) }, { label: "Pendentes", value: String(report.reviewSummary.pending) }]} /><Button asChild className="mt-4 bg-[#009b3a] text-white hover:bg-[#008633]"><Link href="/admin/avaliacoes-marketplace">Abrir gestão de avaliações</Link></Button></AdminSurface> : null}
+        {report && tab === "reviews" ? <AdminSurface title="Avaliações" subtitle="Moderação das avaliações reais do Marketplace."><AdminDefinitionGrid items={[{ label: "Total", value: String(report.reviewSummary.total) }, { label: "Pendentes", value: String(report.reviewSummary.pending) }]} /><Button asChild className="mt-4 bg-[#138a3e] text-white hover:bg-[#0f6e31]"><Link href="/admin/avaliacoes-marketplace">Abrir gestão de avaliações</Link></Button></AdminSurface> : null}
 
-        {report && tab === "regions" ? <AdminSurface title="Regiões" subtitle="Desempenho e gestão das regiões públicas."><AdminDefinitionGrid items={[{ label: "Regiões ativas", value: String(report.regionSummary.total) }, { label: "Região líder", value: report.regions[0]?.name || "Sem base" }]} /><div className="mt-4"><AdminKpiList rows={report.regions.map((region) => ({ label: region.name, value: region.views, detail: `${region.properties} anúncios · ${region.leads} leads` }))} /></div><Button asChild className="mt-4 bg-[#009b3a] text-white hover:bg-[#008633]"><Link href="/admin/regioes-marketplace"><MapPinned className="size-4" />Abrir gestão de regiões</Link></Button></AdminSurface> : null}
+        {report && tab === "regions" ? <AdminSurface title="Regiões" subtitle="Desempenho e gestão das regiões públicas."><AdminDefinitionGrid items={[{ label: "Regiões ativas", value: String(report.regionSummary.total) }, { label: "Região líder", value: report.regions[0]?.name || "Sem base" }]} /><div className="mt-4"><AdminKpiList rows={report.regions.map((region) => ({ label: region.name, value: region.views, detail: `${region.properties} anúncios · ${region.leads} leads` }))} /></div><Button asChild className="mt-4 bg-[#138a3e] text-white hover:bg-[#0f6e31]"><Link href="/admin/regioes-marketplace"><MapPinned className="size-4" />Abrir gestão de regiões</Link></Button></AdminSurface> : null}
 
         {report && tab === "conversations" ? <section className="grid gap-5 xl:grid-cols-2"><AdminSurface title="Conversas recentes" subtitle="Atendimentos iniciados no Marketplace.">{report.conversations.length ? <AdminDataTable columns={["Contato", "Corretor", "Imóvel", "Status", "Última mensagem"]} rows={report.conversations.slice(0, 50).map((item) => [item.customerName, item.brokerName, item.propertyTitle, item.status, formatDate(item.lastMessageAt)])} /> : <AdminEmpty title="Sem conversas" description="Nenhuma conversa foi registrada no Marketplace." />}</AdminSurface><AdminSurface title="Leads recentes" subtitle="Contatos registrados pelas superfícies públicas.">{report.leads.length ? <AdminDataTable columns={["Lead", "Corretor", "Imóvel", "Origem", "Data"]} rows={report.leads.slice(0, 50).map((item) => [item.name, item.brokerName, item.propertyTitle, item.source, formatDate(item.createdAt)])} /> : <AdminEmpty title="Sem leads" description="Nenhum lead do Marketplace foi registrado." />}</AdminSurface></section> : null}
 

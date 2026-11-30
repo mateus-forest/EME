@@ -422,11 +422,11 @@ export function BrokerFinancialPage() {
         <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as FinancialTab)} className="min-w-0 max-w-full gap-3 sm:gap-4">
           <div className="min-w-0 max-w-full pb-0.5">
             <TabsList className="grid h-auto w-full min-w-0 grid-cols-3 gap-1 rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-[var(--broker-surface)] p-1 shadow-[var(--broker-shadow-xs)] sm:inline-flex sm:h-10 sm:w-auto sm:gap-0">
-              <TabsTrigger value="summary" className="min-w-0 px-2 text-[11px] sm:px-3.5 sm:text-sm">Resumo</TabsTrigger>
-              <TabsTrigger value="receipts" className="min-w-0 px-2 text-[11px] sm:px-3.5 sm:text-sm">Recebimentos</TabsTrigger>
-              <TabsTrigger value="expenses" className="min-w-0 px-2 text-[11px] sm:px-3.5 sm:text-sm">Despesas</TabsTrigger>
-              <TabsTrigger value="commissions" className="min-w-0 px-2 text-[11px] sm:px-3.5 sm:text-sm">Comissões</TabsTrigger>
-              <TabsTrigger value="accounts" className="min-w-0 px-2 text-[11px] sm:px-3.5 sm:text-sm">Contas</TabsTrigger>
+              <TabsTrigger value="summary" className="min-w-0 px-2 text-[13px] sm:px-3.5 sm:text-sm">Resumo</TabsTrigger>
+              <TabsTrigger value="receipts" className="min-w-0 px-2 text-[13px] sm:px-3.5 sm:text-sm">Recebimentos</TabsTrigger>
+              <TabsTrigger value="expenses" className="min-w-0 px-2 text-[13px] sm:px-3.5 sm:text-sm">Despesas</TabsTrigger>
+              <TabsTrigger value="commissions" className="min-w-0 px-2 text-[13px] sm:px-3.5 sm:text-sm">Comissões</TabsTrigger>
+              <TabsTrigger value="accounts" className="min-w-0 px-2 text-[13px] sm:px-3.5 sm:text-sm">Contas</TabsTrigger>
             </TabsList>
           </div>
 
@@ -465,7 +465,7 @@ export function BrokerFinancialPage() {
               action="Nova comissão"
               onAction={() => openNew("commission")}
             />
-            <div className="min-w-0 max-w-full rounded-[var(--broker-radius-md)] border border-[var(--broker-accent-border)] bg-[var(--broker-accent-soft)] px-3 py-2.5 text-xs leading-5 text-[var(--broker-accent-strong)] sm:px-4 sm:py-3 sm:text-sm">
+            <div className="min-w-0 max-w-full rounded-[var(--broker-radius-md)] border border-[var(--broker-accent-border)] bg-[var(--broker-accent-soft)] px-3 py-2.5 text-[13px] leading-5 text-[var(--broker-accent-strong)] sm:px-4 sm:py-3 sm:text-sm">
               Exemplo: R$ 500.000,00 × 6% = R$ 30.000,00 de comissão.
             </div>
             {isLoading || !data ? <FinancialLoading /> : (
@@ -486,22 +486,22 @@ export function BrokerFinancialPage() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[calc(100dvh-1.5rem)] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[var(--broker-radius-lg)] border-[#d0d5dd] bg-white p-4 text-[#101828] sm:max-h-[90dvh] sm:max-w-2xl sm:p-6 [&_[data-slot=dialog-close]]:text-[#475467] [&_[data-slot=dialog-close]]:opacity-100 [&_[data-slot=dialog-close]:hover]:bg-[#f2f4f7] [&_[data-slot=dialog-close]:hover]:text-[#101828] [&_[data-slot=dialog-close]:focus-visible]:ring-[#08783e]/25">
+        <DialogContent className="max-h-[calc(100dvh-1.5rem)] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[var(--broker-radius-lg)] border-[#d0d5dd] bg-white p-4 text-[#101828] sm:max-h-[90dvh] sm:max-w-2xl sm:p-6 [&_[data-slot=dialog-close]]:text-[#475467] [&_[data-slot=dialog-close]]:opacity-100 [&_[data-slot=dialog-close]:hover]:bg-[#fafaf8] [&_[data-slot=dialog-close]:hover]:text-[#101828] [&_[data-slot=dialog-close]:focus-visible]:ring-[#08783e]/25">
           <DialogHeader className="gap-1.5 pr-8">
             <DialogTitle className="text-xl font-semibold leading-tight tracking-[-0.02em] text-[#101828]">Novo lançamento</DialogTitle>
             <DialogDescription className="text-sm leading-6 text-[#475467]">Registre somente a movimentação operacional do corretor.</DialogDescription>
           </DialogHeader>
           <form
             onSubmit={saveEntry}
-            className="grid min-w-0 max-w-full gap-3 text-[#101828] sm:gap-4 [&_[data-slot=input]]:min-w-0 [&_[data-slot=input]]:max-w-full [&_[data-slot=input]]:border-[#d0d5dd] [&_[data-slot=input]]:bg-white [&_[data-slot=input]]:text-[#101828] [&_[data-slot=input]]:placeholder:text-[#667085] [&_[data-slot=input]:disabled]:border-[#e4e7ec] [&_[data-slot=input]:disabled]:bg-[#f2f4f7] [&_[data-slot=input]:disabled]:text-[#667085] [&_[data-slot=input]:disabled]:opacity-100 [&_[data-slot=input]:focus-visible]:border-[#08783e] [&_[data-slot=input]:focus-visible]:ring-[#08783e]/15 [&_[data-slot=textarea]]:min-w-0 [&_[data-slot=textarea]]:max-w-full [&_[data-slot=textarea]]:border-[#d0d5dd] [&_[data-slot=textarea]]:bg-white [&_[data-slot=textarea]]:text-[#101828] [&_[data-slot=textarea]]:placeholder:text-[#667085] [&_[data-slot=textarea]:disabled]:border-[#e4e7ec] [&_[data-slot=textarea]:disabled]:bg-[#f2f4f7] [&_[data-slot=textarea]:disabled]:text-[#667085] [&_[data-slot=textarea]:disabled]:opacity-100 [&_[data-slot=textarea]:focus-visible]:border-[#08783e] [&_[data-slot=textarea]:focus-visible]:ring-[#08783e]/15"
+            className="grid min-w-0 max-w-full gap-3 text-[#101828] sm:gap-4 [&_[data-slot=input]]:min-w-0 [&_[data-slot=input]]:max-w-full [&_[data-slot=input]]:border-[#d0d5dd] [&_[data-slot=input]]:bg-white [&_[data-slot=input]]:text-[#101828] [&_[data-slot=input]]:placeholder:text-[#636963] [&_[data-slot=input]:disabled]:border-[#e4e7ec] [&_[data-slot=input]:disabled]:bg-[#fafaf8] [&_[data-slot=input]:disabled]:text-[#636963] [&_[data-slot=input]:disabled]:opacity-100 [&_[data-slot=input]:focus-visible]:border-[#08783e] [&_[data-slot=input]:focus-visible]:ring-[#08783e]/15 [&_[data-slot=textarea]]:min-w-0 [&_[data-slot=textarea]]:max-w-full [&_[data-slot=textarea]]:border-[#d0d5dd] [&_[data-slot=textarea]]:bg-white [&_[data-slot=textarea]]:text-[#101828] [&_[data-slot=textarea]]:placeholder:text-[#636963] [&_[data-slot=textarea]:disabled]:border-[#e4e7ec] [&_[data-slot=textarea]:disabled]:bg-[#fafaf8] [&_[data-slot=textarea]:disabled]:text-[#636963] [&_[data-slot=textarea]:disabled]:opacity-100 [&_[data-slot=textarea]:focus-visible]:border-[#08783e] [&_[data-slot=textarea]:focus-visible]:ring-[#08783e]/15"
           >
-            <div className="grid min-w-0 max-w-full grid-cols-3 gap-1 rounded-[var(--broker-radius-md)] border border-[#e4e7ec] bg-[#f2f4f7] p-1 sm:gap-2 sm:p-1.5">
+            <div className="grid min-w-0 max-w-full grid-cols-3 gap-1 rounded-[var(--broker-radius-md)] border border-[#e4e7ec] bg-[#fafaf8] p-1 sm:gap-2 sm:p-1.5">
               {(["income", "expense", "commission"] as EntryType[]).map((entryType) => (
                 <button
                   key={entryType}
                   type="button"
                   onClick={() => changeEntryType(entryType)}
-                  className={`min-w-0 rounded-xl px-1 py-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08783e]/25 sm:px-2 sm:text-sm ${draft.entryType === entryType ? "bg-white text-[#101828] shadow-sm ring-1 ring-black/[0.05]" : "text-[#475467] hover:bg-white/70 hover:text-[#101828]"}`}
+                  className={`min-w-0 rounded-xl px-1 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08783e]/25 sm:px-2 sm:text-sm ${draft.entryType === entryType ? "bg-white text-[#101828] ring-1 ring-black/[0.05]" : "text-[#475467] hover:bg-white hover:text-[#101828]"}`}
                 >
                   {entryType === "income" ? "Recebimento" : entryType === "expense" ? "Despesa" : "Comissão"}
                 </button>
@@ -545,10 +545,10 @@ export function BrokerFinancialPage() {
               <NativeSelect value={draft.sourceRef} onChange={changeSource}>
                 <option value="">Sem vínculo de origem</option>
                 {data?.references.documents.map((document) => (
-                  <option key={document.id} value={`document:${document.id}`}>{document.type === "proposal" ? "Proposta" : "Contrato"} · {document.title}</option>
+                  <option key={document.id} value={`document:${document.id}`}>{document.type === "proposal" ? "Proposta" : "Contrato"}, {document.title}</option>
                 ))}
                 {data?.references.rentals.map((rental) => (
-                  <option key={rental.id} value={`rental:${rental.id}`}>Locação · {rental.label}</option>
+                  <option key={rental.id} value={`rental:${rental.id}`}>Locação, {rental.label}</option>
                 ))}
               </NativeSelect>
             </FormField>
@@ -558,7 +558,7 @@ export function BrokerFinancialPage() {
                 <NativeSelect value={draft.accountId} onChange={(value) => updateDraft("accountId", value)}>
                   <option value="">Sem conta vinculada</option>
                   {data?.references.accounts.map((account) => (
-                    <option key={account.id} value={account.id}>{account.bank} · {account.name}</option>
+                    <option key={account.id} value={account.id}>{account.bank}, {account.name}</option>
                   ))}
                 </NativeSelect>
               </FormField>
@@ -576,7 +576,7 @@ export function BrokerFinancialPage() {
                 </div>
                 <div className="flex items-center justify-between gap-4 rounded-[var(--broker-radius-md)] border border-[#a6e3b8] bg-[#f0fdf4] p-4">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#08783e]">Comissão calculada</p>
+                    <p className="text-[13px] font-semibold text-[#08783e]">Comissão calculada</p>
                     <p className="mt-1 text-xl font-semibold text-[#101828]">{formatCurrencyBRLFromCents(calculatedCommission)}</p>
                   </div>
                   <HandCoins className="size-6 text-[#08783e]" />
@@ -611,8 +611,8 @@ export function BrokerFinancialPage() {
 
             {feedback ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-800">{feedback}</p> : null}
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="border-[#d0d5dd] bg-white font-semibold text-[#344054] shadow-sm hover:border-[#98a2b3] hover:bg-[#f9fafb] hover:text-[#101828] disabled:bg-[#f2f4f7] disabled:text-[#667085] disabled:opacity-100">Cancelar</Button>
-              <Button type="submit" disabled={isSaving} className="bg-[#08783e] font-semibold text-white shadow-sm hover:bg-[#056332] disabled:bg-[#d1fadf] disabled:text-[#667085] disabled:opacity-100">
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="border-[#d0d5dd] bg-white font-semibold text-[#344054] hover:border-[#636963] hover:bg-[#f9fafb] hover:text-[#101828] disabled:bg-[#fafaf8] disabled:text-[#636963] disabled:opacity-100">Cancelar</Button>
+              <Button type="submit" disabled={isSaving} className="bg-[#08783e] font-semibold text-white hover:bg-[#056332] disabled:bg-[#d1fadf] disabled:text-[#636963] disabled:opacity-100">
                 {isSaving ? "Salvando..." : "Registrar lançamento"}
               </Button>
             </DialogFooter>
@@ -621,12 +621,12 @@ export function BrokerFinancialPage() {
       </Dialog>
 
       <Dialog open={accountDialogOpen} onOpenChange={setAccountDialogOpen}>
-        <DialogContent className="max-h-[calc(100dvh-1.5rem)] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[var(--broker-radius-lg)] border-[#d0d5dd] bg-white p-4 text-[#101828] sm:max-w-lg sm:p-6 [&_[data-slot=dialog-close]]:text-[#475467] [&_[data-slot=dialog-close]]:opacity-100 [&_[data-slot=dialog-close]:hover]:bg-[#f2f4f7] [&_[data-slot=dialog-close]:hover]:text-[#101828]">
+        <DialogContent className="max-h-[calc(100dvh-1.5rem)] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[var(--broker-radius-lg)] border-[#d0d5dd] bg-white p-4 text-[#101828] sm:max-w-lg sm:p-6 [&_[data-slot=dialog-close]]:text-[#475467] [&_[data-slot=dialog-close]]:opacity-100 [&_[data-slot=dialog-close]:hover]:bg-[#fafaf8] [&_[data-slot=dialog-close]:hover]:text-[#101828]">
           <DialogHeader className="gap-1.5 pr-8">
             <DialogTitle className="text-xl font-semibold leading-tight tracking-[-0.02em] text-[#101828]">Nova conta</DialogTitle>
             <DialogDescription className="text-sm leading-6 text-[#475467]">Cadastre apenas uma referência operacional. Nenhum dado bancário será conectado.</DialogDescription>
           </DialogHeader>
-          <form onSubmit={saveAccount} className="grid gap-4 text-[#101828] [&_[data-slot=input]]:border-[#d0d5dd] [&_[data-slot=input]]:bg-white [&_[data-slot=input]]:text-[#101828] [&_[data-slot=input]]:placeholder:text-[#667085] [&_[data-slot=input]:focus-visible]:border-[#08783e] [&_[data-slot=input]:focus-visible]:ring-[#08783e]/15 [&_[data-slot=textarea]]:border-[#d0d5dd] [&_[data-slot=textarea]]:bg-white [&_[data-slot=textarea]]:text-[#101828] [&_[data-slot=textarea]]:placeholder:text-[#667085] [&_[data-slot=textarea]:focus-visible]:border-[#08783e] [&_[data-slot=textarea]:focus-visible]:ring-[#08783e]/15">
+          <form onSubmit={saveAccount} className="grid gap-4 text-[#101828] [&_[data-slot=input]]:border-[#d0d5dd] [&_[data-slot=input]]:bg-white [&_[data-slot=input]]:text-[#101828] [&_[data-slot=input]]:placeholder:text-[#636963] [&_[data-slot=input]:focus-visible]:border-[#08783e] [&_[data-slot=input]:focus-visible]:ring-[#08783e]/15 [&_[data-slot=textarea]]:border-[#d0d5dd] [&_[data-slot=textarea]]:bg-white [&_[data-slot=textarea]]:text-[#101828] [&_[data-slot=textarea]]:placeholder:text-[#636963] [&_[data-slot=textarea]:focus-visible]:border-[#08783e] [&_[data-slot=textarea]:focus-visible]:ring-[#08783e]/15">
             <div className="grid gap-4 sm:grid-cols-2">
               <FormField label="Banco" required>
                 <Input value={accountDraft.bank} onChange={(event) => updateAccountDraft("bank", event.target.value)} maxLength={80} placeholder="Ex.: Nubank" />
@@ -651,7 +651,7 @@ export function BrokerFinancialPage() {
             {accountFeedback ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-800">{accountFeedback}</p> : null}
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setAccountDialogOpen(false)} className="border-[#d0d5dd] bg-white font-semibold text-[#344054] hover:bg-[#f9fafb] hover:text-[#101828]">Cancelar</Button>
-              <Button type="submit" disabled={isSavingAccount} className="bg-[#08783e] font-semibold text-white hover:bg-[#056332] disabled:bg-[#d1fadf] disabled:text-[#667085] disabled:opacity-100">
+              <Button type="submit" disabled={isSavingAccount} className="bg-[#08783e] font-semibold text-white hover:bg-[#056332] disabled:bg-[#d1fadf] disabled:text-[#636963] disabled:opacity-100">
                 {isSavingAccount ? "Salvando..." : "Cadastrar conta"}
               </Button>
             </DialogFooter>
@@ -674,7 +674,7 @@ function SummaryView({ data }: { data: FinancialSnapshot }) {
 
   return (
     <>
-      <section className="grid min-w-0 max-w-full grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3 2xl:grid-cols-6">
+      <section className="grid min-w-0 max-w-full grid-cols-2 gap-px overflow-hidden rounded-[var(--broker-radius-lg)] border border-[var(--broker-border)] bg-[var(--broker-border)] xl:grid-cols-3 2xl:grid-cols-6" aria-label="Resumo do mês">
         {metrics.map((metric) => <MetricCard key={metric.label} {...metric} />)}
       </section>
       <section className="grid min-w-0 max-w-full gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
@@ -683,14 +683,14 @@ function SummaryView({ data }: { data: FinancialSnapshot }) {
       </section>
       <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
         <CardHeader className="px-3 py-3 sm:px-5 sm:py-4">
-          <CardTitle className="flex items-center gap-2 text-base"><ReceiptText className="size-4 text-[var(--broker-accent)]" />Últimos lançamentos</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-[17px] font-medium"><ReceiptText className="size-4 text-[var(--broker-muted)]" />Últimos lançamentos</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-2 px-3 pb-3 sm:px-5 sm:pb-4">
           {[...data.receipts].sort((left, right) => new Date(right.dueDate).getTime() - new Date(left.dueDate).getTime()).slice(0, 5).map((item) => (
             <div key={`${item.source}-${item.id}`} className="flex min-w-0 max-w-full flex-col gap-2 rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)] px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-3.5 sm:py-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium text-[var(--broker-ink)]">{item.description}</p>
-                <p className="mt-0.5 truncate text-xs text-[var(--broker-muted)]">{item.client?.name ?? "Sem cliente"} · {formatDate(item.dueDate)}</p>
+                <p className="mt-0.5 truncate text-[13px] text-[var(--broker-muted)]">{item.client?.name ?? "Sem cliente"}, {formatDate(item.dueDate)}</p>
               </div>
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 sm:justify-end sm:gap-3">
                 <StatusBadge status={item.status} />
@@ -711,8 +711,8 @@ function AccountsCard({ accounts }: { accounts: FinancialSnapshot["accounts"] })
       <CardHeader className="px-3 py-3 sm:px-5 sm:py-4">
         <div className="flex min-w-0 items-start justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
-            <CardTitle className="flex items-center gap-2 text-base"><WalletCards className="size-4 text-[var(--broker-accent)]" />Contas</CardTitle>
-            <p className="mt-1 text-xs leading-5 text-[var(--broker-muted)]">Saldo inicial + recebimentos recebidos − despesas pagas.</p>
+            <CardTitle className="flex items-center gap-2 text-[17px] font-medium"><WalletCards className="size-4 text-[var(--broker-muted)]" />Contas</CardTitle>
+            <p className="mt-1 text-[13px] leading-5 text-[var(--broker-muted)]">Saldo inicial + recebimentos recebidos − despesas pagas.</p>
           </div>
           <Badge variant="outline" className="border-[var(--broker-border)] bg-white text-[var(--broker-muted)]">{accounts.items.length}</Badge>
         </div>
@@ -722,7 +722,7 @@ function AccountsCard({ accounts }: { accounts: FinancialSnapshot["accounts"] })
           <div key={account.id} className="flex min-w-0 max-w-full items-center justify-between gap-3 rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)] px-3 py-2.5 sm:gap-4 sm:px-3.5 sm:py-3">
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-[var(--broker-ink)]">{account.bank}</p>
-              <p className="mt-0.5 truncate text-xs text-[var(--broker-muted)]">{account.name} · {accountTypeLabels[account.type]}</p>
+              <p className="mt-0.5 truncate text-[13px] text-[var(--broker-muted)]">{account.name}, {accountTypeLabels[account.type]}</p>
             </div>
             <span className={`shrink-0 text-sm font-semibold ${account.balance < 0 ? "text-rose-700" : "text-[var(--broker-ink)]"}`}>{formatCurrencyBRLFromCents(account.balance)}</span>
           </div>
@@ -737,24 +737,20 @@ function AccountsCard({ accounts }: { accounts: FinancialSnapshot["accounts"] })
   )
 }
 
-function MetricCard({ label, value, icon: Icon, tone }: { label: string; value: number; icon: LucideIcon; tone: "neutral" | "positive" | "negative" | "warning" | "danger" }) {
+function MetricCard({ label, value, tone }: { label: string; value: number; icon: LucideIcon; tone: "neutral" | "positive" | "negative" | "warning" | "danger" }) {
+  // O número é o assunto: sem ícone em quadrado colorido; só valores negativos e atrasos ganham cor.
   const tones = {
-    neutral: "bg-slate-100 text-slate-700",
-    positive: "bg-emerald-50 text-emerald-700",
-    negative: "bg-rose-50 text-rose-700",
-    warning: "bg-amber-50 text-amber-700",
-    danger: "bg-red-50 text-red-700",
+    neutral: "text-[var(--broker-ink)]",
+    positive: "text-[var(--broker-ink)]",
+    negative: "text-[#b42318]",
+    warning: "text-[#8a5a00]",
+    danger: "text-[#b42318]",
   }
   return (
-    <Card className="rounded-[var(--broker-radius-md)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
-      <CardContent className="flex min-w-0 items-start gap-2 p-2.5 sm:gap-3 sm:p-4">
-        <div className={`flex size-8 shrink-0 items-center justify-center rounded-lg sm:size-9 sm:rounded-xl ${tones[tone]}`}><Icon className="size-3.5 sm:size-4" /></div>
-        <div className="min-w-0">
-          <p className="text-[11px] leading-4 text-[var(--broker-muted)] sm:text-xs">{label}</p>
-          <p className="mt-0.5 break-words text-[13px] font-semibold leading-4 tracking-[-0.02em] text-[var(--broker-ink)] sm:mt-1 sm:text-base sm:leading-normal">{formatCurrencyBRLFromCents(value)}</p>
-        </div>
-      </CardContent>
-    </Card>
+    <div className="min-w-0 bg-[var(--broker-surface)] px-4 py-4 sm:px-5 sm:py-5">
+      <p className="text-[14px] leading-5 text-[var(--broker-muted)]">{label}</p>
+      <p className={`mt-1 break-words text-[1.35rem] font-light leading-tight tracking-[-0.02em] tabular-nums sm:text-[1.6rem] ${tones[tone]}`}>{formatCurrencyBRLFromCents(value)}</p>
+    </div>
   )
 }
 
@@ -769,8 +765,8 @@ function PortfolioCard({ portfolio }: { portfolio: FinancialSnapshot["portfolio"
       <CardHeader className="px-3 py-3 sm:px-5 sm:py-4">
         <div className="flex min-w-0 items-start justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
-            <CardTitle className="flex items-center gap-2 text-base"><Building2 className="size-4 text-[var(--broker-accent)]" />Carteira ativa</CardTitle>
-            <p className="mt-1 text-xs leading-5 text-[var(--broker-muted)]">Indicador operacional. Não compõe receita nem resultado.</p>
+            <CardTitle className="flex items-center gap-2 text-[17px] font-medium"><Building2 className="size-4 text-[var(--broker-muted)]" />Carteira ativa</CardTitle>
+            <p className="mt-1 text-[13px] leading-5 text-[var(--broker-muted)]">Indicador operacional. Não compõe receita nem resultado.</p>
           </div>
           <Badge variant="outline" className="border-[var(--broker-border)] bg-white text-[var(--broker-muted)]">{portfolio.totalProperties} {portfolio.totalProperties === 1 ? "imóvel" : "imóveis"}</Badge>
         </div>
@@ -778,15 +774,15 @@ function PortfolioCard({ portfolio }: { portfolio: FinancialSnapshot["portfolio"
       <CardContent className="grid gap-2.5 px-3 pb-3 sm:gap-3 sm:px-5 sm:pb-4">
         <div>
           <p className="break-words text-xl font-semibold tracking-[-0.035em] text-[var(--broker-ink)] sm:text-2xl">{formatCurrencyBRLFromCents(portfolio.totalValue)}</p>
-          <p className="mt-1 text-xs text-[var(--broker-muted)]">{portfolio.activeProperties} imóveis em carteira ativa</p>
-          {portfolio.unpricedProperties > 0 ? <p className="mt-1 text-xs text-amber-700">{portfolio.unpricedProperties} {portfolio.unpricedProperties === 1 ? "imóvel sem valor informado" : "imóveis sem valor informado"}; não incluído na soma.</p> : null}
+          <p className="mt-1 text-[13px] text-[var(--broker-muted)]">{portfolio.activeProperties} imóveis em carteira ativa</p>
+          {portfolio.unpricedProperties > 0 ? <p className="mt-1 text-[13px] text-amber-700">{portfolio.unpricedProperties} {portfolio.unpricedProperties === 1 ? "imóvel sem valor informado" : "imóveis sem valor informado"}; não incluído na soma.</p> : null}
         </div>
         <div className="grid min-w-0 grid-cols-3 gap-1.5 sm:gap-2">
           {groups.map(({ label, icon: Icon, data }) => (
             <div key={label} className="min-w-0 rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)] p-2 sm:p-3">
-              <div className="flex min-w-0 items-start gap-1 text-[10px] leading-4 text-[var(--broker-muted)] sm:items-center sm:gap-2 sm:text-xs"><Icon className="mt-0.5 size-3 shrink-0 sm:mt-0 sm:size-3.5" /><span>{label}</span></div>
-              <p className="mt-1.5 break-words text-[11px] font-semibold leading-4 text-[var(--broker-ink)] sm:mt-2 sm:text-sm sm:leading-normal">{formatCurrencyBRLFromCents(data.value)}</p>
-              <p className="mt-0.5 break-words text-[10px] leading-4 text-[var(--broker-muted-soft)] sm:text-xs">{data.count} {data.count === 1 ? "imóvel" : "imóveis"}{data.unpricedCount > 0 ? ` · ${data.unpricedCount} sem valor` : ""}</p>
+              <div className="flex min-w-0 items-start gap-1 text-[13px] leading-4 text-[var(--broker-muted)] sm:items-center sm:gap-2 sm:text-xs"><Icon className="mt-0.5 size-3 shrink-0 sm:mt-0 sm:size-3.5" /><span>{label}</span></div>
+              <p className="mt-1.5 break-words text-[13px] font-semibold leading-4 text-[var(--broker-ink)] sm:mt-2 sm:text-sm sm:leading-normal">{formatCurrencyBRLFromCents(data.value)}</p>
+              <p className="mt-0.5 break-words text-[13px] leading-4 text-[var(--broker-muted-soft)] sm:text-xs">{data.count} {data.count === 1 ? "imóvel" : "imóveis"}{data.unpricedCount > 0 ? `, ${data.unpricedCount} sem valor` : ""}</p>
             </div>
           ))}
         </div>
@@ -797,23 +793,23 @@ function PortfolioCard({ portfolio }: { portfolio: FinancialSnapshot["portfolio"
 
 function UpcomingCard({ upcoming }: { upcoming: FinancialSnapshot["upcoming"] }) {
   const groups = [
-    { label: "Próximos 7 dias", items: upcoming.next7Days, tone: "text-emerald-700 bg-emerald-50" },
+    { label: "Próximos 7 dias", items: upcoming.next7Days, tone: "text-[#0f6e31] bg-[#e3efe6]" },
     { label: "Próximos 30 dias", items: upcoming.next30Days, tone: "text-blue-700 bg-blue-50" },
     { label: "Atrasados", items: upcoming.overdue, tone: "text-red-700 bg-red-50" },
   ]
   return (
     <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
       <CardHeader className="px-3 py-3 sm:px-5 sm:py-4">
-        <CardTitle className="flex items-center gap-2 text-base"><CalendarClock className="size-4 text-[var(--broker-accent)]" />Próximos recebimentos</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-[17px] font-medium"><CalendarClock className="size-4 text-[var(--broker-muted)]" />Próximos recebimentos</CardTitle>
       </CardHeader>
       <CardContent className="grid gap-2 px-3 pb-3 sm:px-5 sm:pb-4">
         {groups.map((group) => (
           <div key={group.label} className="flex min-w-0 max-w-full items-center justify-between gap-2 rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)] p-2.5 sm:gap-3 sm:p-3">
             <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
               <span className={`flex size-7 shrink-0 items-center justify-center rounded-lg sm:size-8 ${group.tone}`}><Clock3 className="size-3.5" /></span>
-              <div className="min-w-0"><p className="text-xs font-medium leading-4 text-[var(--broker-ink)] sm:text-sm">{group.label}</p><p className="text-[10px] text-[var(--broker-muted)] sm:text-xs">{group.items.length} lançamento(s)</p></div>
+              <div className="min-w-0"><p className="text-[13px] font-medium leading-4 text-[var(--broker-ink)] sm:text-sm">{group.label}</p><p className="text-[13px] text-[var(--broker-muted)] sm:text-xs">{group.items.length} lançamento(s)</p></div>
             </div>
-            <span className="shrink-0 text-xs font-semibold text-[var(--broker-ink)] sm:text-sm">{formatCurrencyBRLFromCents(total(group.items))}</span>
+            <span className="shrink-0 text-[13px] font-semibold text-[var(--broker-ink)] sm:text-sm">{formatCurrencyBRLFromCents(total(group.items))}</span>
           </div>
         ))}
       </CardContent>
@@ -830,13 +826,13 @@ function ReceiptList({ items, updatingId, onReceive }: { items: ReceiptItem[]; u
           <CardContent className="grid min-w-0 max-w-full gap-2.5 p-3 sm:gap-3 sm:p-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto_auto] lg:items-center">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold text-[var(--broker-ink)]">{item.description}</p><StatusBadge status={item.status} /></div>
-              <p className="mt-1 break-words text-xs text-[var(--broker-muted)]">{categoryLabels[item.category] ?? item.category}{item.source === "RENTAL_PAYMENT" ? " · Integrado da locação" : ""}{item.account ? ` · Conta: ${item.account.bank} · ${item.account.name}` : ""}</p>
+              <p className="mt-1 break-words text-[13px] text-[var(--broker-muted)]">{categoryLabels[item.category] ?? item.category}{item.source === "RENTAL_PAYMENT" ? ", Integrado da locação" : ""}{item.account ? `, Conta: ${item.account.bank}, ${item.account.name}` : ""}</p>
             </div>
-            <div className="min-w-0 text-xs text-[var(--broker-muted)]"><p className="truncate">{item.client?.name ?? "Sem cliente"}</p><p className="mt-1 truncate">{item.property?.title ?? "Sem imóvel"}</p></div>
-            <div className="text-left lg:text-right"><p className="text-sm font-semibold text-[var(--broker-ink)]">{formatCurrencyBRLFromCents(item.amount)}</p><p className="mt-1 text-xs text-[var(--broker-muted)]">Previsto {formatDate(item.dueDate)}</p></div>
+            <div className="min-w-0 text-[13px] text-[var(--broker-muted)]"><p className="truncate">{item.client?.name ?? "Sem cliente"}</p><p className="mt-1 truncate">{item.property?.title ?? "Sem imóvel"}</p></div>
+            <div className="text-left lg:text-right"><p className="text-sm font-semibold text-[var(--broker-ink)]">{formatCurrencyBRLFromCents(item.amount)}</p><p className="mt-1 text-[13px] text-[var(--broker-muted)]">Previsto {formatDate(item.dueDate)}</p></div>
             {item.editable && item.status !== "RECEIVED" ? (
               <Button type="button" size="sm" variant="outline" disabled={updatingId === item.id} onClick={() => onReceive(item)} className="justify-self-start lg:justify-self-end"><Check className="size-3.5" />{updatingId === item.id ? "Atualizando..." : "Marcar recebido"}</Button>
-            ) : <span className="text-xs text-[var(--broker-muted-soft)] lg:text-right">{item.status === "RECEIVED" ? `Recebido ${formatDate(item.occurredAt)}` : "Somente leitura"}</span>}
+            ) : <span className="text-[13px] text-[var(--broker-muted-soft)] lg:text-right">{item.status === "RECEIVED" ? `Recebido ${formatDate(item.occurredAt)}` : "Somente leitura"}</span>}
           </CardContent>
         </Card>
       ))}
@@ -851,12 +847,12 @@ function ExpenseList({ items, updatingId, onPay }: { items: ExpenseItem[]; updat
       {items.map((item) => (
         <Card key={item.id} className="rounded-[var(--broker-radius-md)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
           <CardContent className="grid min-w-0 max-w-full gap-2.5 p-3 sm:gap-3 sm:p-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto_auto] lg:items-center">
-            <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold text-[var(--broker-ink)]">{item.description}</p><StatusBadge status={item.status} /></div><p className="mt-1 break-words text-xs text-[var(--broker-muted)]">{categoryLabels[item.category] ?? item.category}{item.account ? ` · Conta: ${item.account.bank} · ${item.account.name}` : ""}</p></div>
-            <div className="min-w-0 text-xs text-[var(--broker-muted)]"><p className="truncate">{item.client?.name ?? "Sem cliente vinculado"}</p><p className="mt-1 truncate">{item.property?.title ?? "Sem imóvel vinculado"}</p></div>
-            <div className="text-left lg:text-right"><p className="text-sm font-semibold text-rose-700">{formatCurrencyBRLFromCents(item.amount)}</p><p className="mt-1 text-xs text-[var(--broker-muted)]">{formatDate(item.date)}</p></div>
+            <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold text-[var(--broker-ink)]">{item.description}</p><StatusBadge status={item.status} /></div><p className="mt-1 break-words text-[13px] text-[var(--broker-muted)]">{categoryLabels[item.category] ?? item.category}{item.account ? `, Conta: ${item.account.bank}, ${item.account.name}` : ""}</p></div>
+            <div className="min-w-0 text-[13px] text-[var(--broker-muted)]"><p className="truncate">{item.client?.name ?? "Sem cliente vinculado"}</p><p className="mt-1 truncate">{item.property?.title ?? "Sem imóvel vinculado"}</p></div>
+            <div className="text-left lg:text-right"><p className="text-sm font-semibold text-rose-700">{formatCurrencyBRLFromCents(item.amount)}</p><p className="mt-1 text-[13px] text-[var(--broker-muted)]">{formatDate(item.date)}</p></div>
             {item.status !== "PAID" ? (
               <Button type="button" size="sm" variant="outline" disabled={updatingId === item.id} onClick={() => onPay(item)} className="justify-self-start lg:justify-self-end"><Check className="size-3.5" />{updatingId === item.id ? "Atualizando..." : "Marcar paga"}</Button>
-            ) : <span className="text-xs text-[var(--broker-muted-soft)] lg:text-right">Paga {formatDate(item.occurredAt)}</span>}
+            ) : <span className="text-[13px] text-[var(--broker-muted-soft)] lg:text-right">Paga {formatDate(item.occurredAt)}</span>}
           </CardContent>
         </Card>
       ))}
@@ -871,12 +867,12 @@ function CommissionList({ items, updatingId, onReceive }: { items: CommissionIte
       {items.map((item) => (
         <Card key={item.id} className="rounded-[var(--broker-radius-md)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
           <CardContent className="grid min-w-0 max-w-full gap-2.5 p-3 sm:gap-3 sm:p-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)_auto] xl:items-center">
-            <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold text-[var(--broker-ink)]">{item.property?.title ?? "Imóvel não disponível"}</p><StatusBadge status={item.status} /></div><p className="mt-1 truncate text-xs text-[var(--broker-muted)]">{item.client?.name ?? "Cliente não disponível"}</p></div>
-            <div className="text-xs text-[var(--broker-muted)]"><p>Operação: <span className="font-medium text-[var(--broker-ink)]">{formatCurrencyBRLFromCents(item.operationAmount)}</span></p><p className="mt-1">Percentual: <span className="font-medium text-[var(--broker-ink)]">{item.commissionPercent.toLocaleString("pt-BR")}%</span></p></div>
-            <div><p className="text-base font-semibold text-emerald-700">{formatCurrencyBRLFromCents(item.commissionAmount)}</p><p className="mt-1 text-xs text-[var(--broker-muted)]">Previsão {formatDate(item.dueDate)}</p></div>
+            <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold text-[var(--broker-ink)]">{item.property?.title ?? "Imóvel não disponível"}</p><StatusBadge status={item.status} /></div><p className="mt-1 truncate text-[13px] text-[var(--broker-muted)]">{item.client?.name ?? "Cliente não disponível"}</p></div>
+            <div className="text-[13px] text-[var(--broker-muted)]"><p>Operação: <span className="font-medium text-[var(--broker-ink)]">{formatCurrencyBRLFromCents(item.operationAmount)}</span></p><p className="mt-1">Percentual: <span className="font-medium text-[var(--broker-ink)]">{item.commissionPercent.toLocaleString("pt-BR")}%</span></p></div>
+            <div><p className="text-base font-semibold text-[#0f6e31]">{formatCurrencyBRLFromCents(item.commissionAmount)}</p><p className="mt-1 text-[13px] text-[var(--broker-muted)]">Previsão {formatDate(item.dueDate)}</p></div>
             {item.status !== "RECEIVED" ? (
               <Button type="button" size="sm" variant="outline" disabled={updatingId === item.id} onClick={() => onReceive(item)} className="justify-self-start xl:justify-self-end"><Check className="size-3.5" />{updatingId === item.id ? "Atualizando..." : "Marcar recebida"}</Button>
-            ) : <span className="text-xs text-[var(--broker-muted-soft)] xl:text-right">Recebida {formatDate(item.receivedAt)}</span>}
+            ) : <span className="text-[13px] text-[var(--broker-muted-soft)] xl:text-right">Recebida {formatDate(item.receivedAt)}</span>}
           </CardContent>
         </Card>
       ))}
@@ -887,10 +883,10 @@ function CommissionList({ items, updatingId, onReceive }: { items: CommissionIte
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     EXPECTED: "border-blue-200 bg-blue-50 text-blue-700",
-    RECEIVED: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    RECEIVED: "border-[#c9cdc7] bg-[#e3efe6] text-[#0f6e31]",
     OVERDUE: "border-red-200 bg-red-50 text-red-700",
     PENDING: "border-amber-200 bg-amber-50 text-amber-700",
-    PAID: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    PAID: "border-[#c9cdc7] bg-[#e3efe6] text-[#0f6e31]",
   }
   return <Badge variant="outline" className={styles[status] ?? ""}>{statusLabels[status] ?? status}</Badge>
 }
@@ -898,8 +894,8 @@ function StatusBadge({ status }: { status: string }) {
 function SectionHeader({ title, description, action, onAction }: { title: string; description: string; action: string; onAction: () => void }) {
   return (
     <div className="flex min-w-0 max-w-full flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-      <div className="min-w-0"><h2 className="text-base font-semibold text-[var(--broker-ink)] sm:text-lg">{title}</h2><p className="mt-1 break-words text-xs leading-5 text-[var(--broker-muted)] sm:text-sm">{description}</p></div>
-      <Button type="button" onClick={onAction} className="h-9 self-start px-3 text-xs bg-[var(--broker-accent)] text-white hover:bg-[#008633] sm:text-sm"><Plus className="size-4" />{action}</Button>
+      <div className="min-w-0"><h2 className="text-base font-semibold text-[var(--broker-ink)] sm:text-lg">{title}</h2><p className="mt-1 break-words text-[13px] leading-5 text-[var(--broker-muted)] sm:text-sm">{description}</p></div>
+      <Button type="button" onClick={onAction} className="h-9 self-start px-3 text-[13px] bg-[var(--broker-accent)] text-white hover:bg-[#0f6e31] sm:text-sm"><Plus className="size-4" />{action}</Button>
     </div>
   )
 }
@@ -910,14 +906,14 @@ function FormField({ label, required, children }: { label: string; required?: bo
 
 function NativeSelect({ value, onChange, required, children }: { value: string; onChange: (value: string) => void; required?: boolean; children: React.ReactNode }) {
   return (
-    <select value={value} onChange={(event) => onChange(event.target.value)} required={required} className={`h-9 w-full rounded-xl border border-[#d0d5dd] bg-white px-3 text-sm font-medium shadow-[0_1px_2px_rgba(15,23,42,0.04)] outline-none [color-scheme:light] focus:border-[#08783e] focus:ring-[3px] focus:ring-[#08783e]/15 disabled:border-[#e4e7ec] disabled:bg-[#f2f4f7] disabled:text-[#667085] disabled:opacity-100 ${value ? "text-[#101828]" : "text-[#667085]"}`}>
+    <select value={value} onChange={(event) => onChange(event.target.value)} required={required} className={`h-9 w-full rounded-xl border border-[#d0d5dd] bg-white px-3 text-sm font-medium outline-none [color-scheme:light] focus:border-[#08783e] focus:ring-[3px] focus:ring-[#08783e]/15 disabled:border-[#e4e7ec] disabled:bg-[#fafaf8] disabled:text-[#636963] disabled:opacity-100 ${value ? "text-[#101828]" : "text-[#636963]"}`}>
       {children}
     </select>
   )
 }
 
 function EmptyState({ message }: { message: string }) {
-  return <div className="min-w-0 max-w-full rounded-[var(--broker-radius-sm)] border border-dashed border-[var(--broker-border-strong)] bg-[var(--broker-surface-subtle)] p-4 text-center text-xs leading-5 text-[var(--broker-muted)] sm:p-5 sm:text-sm">{message}</div>
+  return <div className="min-w-0 max-w-full rounded-[var(--broker-radius-sm)] border border-dashed border-[var(--broker-border-strong)] bg-[var(--broker-surface-subtle)] p-4 text-center text-[13px] leading-5 text-[var(--broker-muted)] sm:p-5 sm:text-sm">{message}</div>
 }
 
 function EmptyCard({ message }: { message: string }) {

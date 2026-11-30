@@ -610,7 +610,7 @@ export function BrokerPlanPage() {
     >
       <div className="grid gap-3">
         {hasReachedPropertyLimit ? (
-          <div className="rounded-[1.2rem] border border-[#009b3a]/20 bg-[#009b3a]/10 px-4 py-3 text-sm text-[#009b3a]">
+          <div className="rounded-[14px] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#138a3e]">
             Você atingiu o limite de imóveis do seu plano. Faça upgrade ou solicite um pacote adicional para continuar publicando.
           </div>
         ) : null}
@@ -620,20 +620,20 @@ export function BrokerPlanPage() {
             <CardContent className="p-4 sm:p-5">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div className="max-w-[34rem]">
-                  <div className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] ${
+                  <div className={`inline-flex rounded-full border px-3 py-1 text-[13px] font-medium ${
                     isCancellationScheduled
                       ? "border-amber-300/60 bg-amber-50 text-amber-800"
-                      : "border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]"
+                      : "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#138a3e]"
                   }`}>
                     {isCancellationScheduled ? "Cancelamento agendado" : "Plano ativo"}
                   </div>
                   <div className="mt-2 flex flex-wrap items-end gap-2">
-                    <h2 className="text-[1.65rem] font-semibold tracking-tight text-[#050505]">{planDisplayName}</h2>
-                    <span className="rounded-full border border-[#009b3a]/16 bg-[#eef9f1] px-3 py-1 text-sm font-medium text-[#009b3a]">
+                    <h2 className="text-[1.65rem] font-semibold tracking-tight text-[#17201b]">{planDisplayName}</h2>
+                    <span className="rounded-full border border-[#138a3e]/16 bg-[#eef9f1] px-3 py-1 text-sm font-medium text-[#138a3e]">
                       {planStatus}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm leading-5 text-[#6B7280]">{planDescription}</p>
+                  <p className="mt-1.5 text-sm leading-5 text-[#636963]">{planDescription}</p>
                   {isCancellationScheduled && cancellationDate ? (
                     <p className="mt-2 text-sm font-medium text-amber-800">
                       Seu plano permanecerá ativo até {formatPlanDate(cancellationDate)}.
@@ -643,14 +643,14 @@ export function BrokerPlanPage() {
 
                 <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
                   <div className="rounded-[var(--broker-radius-md)] border border-[var(--broker-border)] bg-[var(--broker-surface-muted)] px-3.5 py-2.5 text-left lg:min-w-[170px]">
-                    <p className="text-xs uppercase tracking-[0.18em] text-[#7B8491]">Plano</p>
-                    <p className="mt-2 text-2xl font-semibold text-[#050505]">{planPrice}</p>
+                    <p className="text-[13px] text-[#636963]">Plano</p>
+                    <p className="mt-2 text-2xl font-semibold text-[#17201b]">{planPrice}</p>
                   </div>
                   <Button
                     type="button"
                     disabled={!currentPlan || !nextPlanKey}
                     onClick={nextPlanKey ? () => void handlePlanCheckout(nextPlanKey) : undefined}
-                    className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30 disabled:bg-[#e7e9e5] disabled:text-[#667085] disabled:shadow-none"
+                    className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e] disabled:bg-[#e7e9e5] disabled:text-[#636963] disabled:shadow-none"
                   >
                     {currentPlan?.key === "scale" ? "Plano máximo ativo" : "Fazer upgrade"}
                   </Button>
@@ -662,17 +662,17 @@ export function BrokerPlanPage() {
 
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[linear-gradient(180deg,#ffffff_0%,#f8fbf8_100%)] py-0 shadow-[var(--broker-shadow)]">
             <CardContent className="p-3.5">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#009b3a]">Upgrade EME</p>
-              <h3 className="mt-1.5 text-base font-semibold leading-5 tracking-tight text-[#050505]">
+              <p className="text-[13px] font-medium text-[#138a3e]">Upgrade EME</p>
+              <h3 className="mt-1.5 text-base font-semibold leading-5 tracking-tight text-[#17201b]">
                 Mais velocidade para vender, publicar e analisar.
               </h3>
-              <p className="mt-2 text-xs leading-5 text-[#667085]">
+              <p className="mt-2 text-[13px] leading-5 text-[#636963]">
                 Amplie Créditos IA e capacidade de carteira sem interromper sua operação.
               </p>
               <Button
                 type="button"
                 onClick={handleEvolvePlan}
-                className="mt-3 h-9 w-full rounded-xl bg-[#009b3a] text-xs font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30"
+                className="mt-3 h-9 w-full rounded-xl bg-[#17201b] text-[13px] font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]"
               >
                 Quero evoluir meu plano
               </Button>
@@ -683,14 +683,14 @@ export function BrokerPlanPage() {
         <section className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
             <CardHeader className="border-b border-[var(--broker-border)] px-4 py-3">
-              <CardTitle className="text-lg text-[#050505]">Uso atual</CardTitle>
+              <CardTitle className="text-lg text-[#17201b]">Uso atual</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2.5 p-3 md:grid-cols-2">
               <UsageCard
                 label="Limite de imóveis"
                 value={propertyLimitLabel}
                 progressWidth={propertyUsageWidth}
-                progressTone="bg-[#009b3a]"
+                progressTone="bg-[#138a3e]"
                 helper={propertyLimitMessage || expansionStatusMessage}
                 alert={Boolean(propertyLimitMessage)}
               />
@@ -698,7 +698,7 @@ export function BrokerPlanPage() {
                 label="Créditos IA"
                 value={creditLimitLabel}
                 progressWidth={creditUsageWidth}
-                progressTone="bg-[#009b3a]"
+                progressTone="bg-[#138a3e]"
                 helper={creditLimitMessage || "Acompanhe o consumo mensal dos Créditos IA do seu plano atual."}
                 alert={Boolean(creditLimitMessage)}
               />
@@ -707,7 +707,7 @@ export function BrokerPlanPage() {
 
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
             <CardHeader className="border-b border-[var(--broker-border)] px-4 py-3">
-              <CardTitle className="text-lg text-[#050505]">O que está incluso</CardTitle>
+              <CardTitle className="text-lg text-[#17201b]">O que está incluso</CardTitle>
             </CardHeader>
             <CardContent data-testid="included-plan-features" className="grid gap-1.5 p-3 sm:grid-cols-2">
               {includedFeatures.map((feature) => {
@@ -717,27 +717,27 @@ export function BrokerPlanPage() {
                     key={feature}
                     className="flex items-center gap-2 rounded-[var(--broker-radius-md)] border border-[var(--broker-border)] bg-[var(--broker-surface-muted)] px-2.5 py-2"
                   >
-                    <div className="flex size-8 items-center justify-center rounded-xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+                    <div className="flex size-8 items-center justify-center rounded-xl border border-transparent bg-[#eef0ec] text-[#17201b]">
                       <Icon className="size-4" />
                     </div>
-                    <p className="text-sm text-[#4B5563]">{featureLabels[feature] ?? feature}</p>
+                    <p className="text-sm text-[#636963]">{featureLabels[feature] ?? feature}</p>
                   </div>
                 )
               })}
               {currentPlan?.key === "free" ? (
                 <div className="flex items-center gap-2 rounded-[var(--broker-radius-md)] border border-black/[0.06] bg-[#f6f6f3] px-2.5 py-2">
-                  <div className="flex size-8 items-center justify-center rounded-xl border border-black/[0.08] bg-white text-[#7B8491]">
+                  <div className="flex size-8 items-center justify-center rounded-xl border border-black/[0.08] bg-white text-[#636963]">
                     <XCircle className="size-4" />
                   </div>
-                  <p className="text-sm text-[#667085]">Marketplace não incluso no plano Free</p>
+                  <p className="text-sm text-[#636963]">Marketplace não incluso no plano Free</p>
                 </div>
               ) : null}
               {currentPlan ? (
                 <div className="flex items-center gap-2 rounded-[var(--broker-radius-md)] border border-[var(--broker-border)] bg-[var(--broker-surface-muted)] px-2.5 py-2">
-                  <div className="flex size-8 items-center justify-center rounded-xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+                  <div className="flex size-8 items-center justify-center rounded-xl border border-transparent bg-[#eef0ec] text-[#17201b]">
                     <Sparkles className="size-4" />
                   </div>
-                  <p className="text-sm text-[#4B5563]">{currentPlan.monthlyAiCredits} Créditos IA por mês</p>
+                  <p className="text-sm text-[#636963]">{currentPlan.monthlyAiCredits} Créditos IA por mês</p>
                 </div>
               ) : null}
             </CardContent>
@@ -747,8 +747,8 @@ export function BrokerPlanPage() {
         <ResponsiveCollapsibleSection title="Planos disponíveis" defaultMobileOpen variant="broker">
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
             <CardHeader id="planos-disponiveis" className="border-b border-[var(--broker-border)] px-4 py-3">
-              <CardTitle className="text-lg text-[#050505]">Planos disponíveis</CardTitle>
-              <p className="text-sm text-[#6B7280]">Escolha a capacidade operacional ideal para o ritmo da sua carteira.</p>
+              <CardTitle className="text-lg text-[#17201b]">Planos disponíveis</CardTitle>
+              <p className="text-sm text-[#636963]">Escolha a capacidade operacional ideal para o ritmo da sua carteira.</p>
             </CardHeader>
             <CardContent className="grid gap-2.5 p-3 lg:grid-cols-3">
               {visiblePlans.map((plan) => {
@@ -762,32 +762,32 @@ export function BrokerPlanPage() {
                     key={plan.key}
                     className={`flex min-h-[230px] flex-col justify-between rounded-[var(--broker-radius-md)] border p-3.5 transition-all ${
                       isRecommended
-                        ? "border-[#009b3a]/24 bg-[linear-gradient(180deg,#f7fbf8_0%,#ffffff_100%)] shadow-[0_18px_36px_rgba(0,155,58,0.08)]"
-                        : "border-black/[0.06] bg-[#fbfbf8]"
+                        ? "border-[#138a3e]/24 bg-[linear-gradient(180deg,#f7fbf8_0%,#ffffff_100%)]"
+                        : "border-black/[0.06] bg-[#fafaf8]"
                     }`}
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full border border-[#009b3a]/20 bg-[#009b3a]/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[#009b3a]">
+                        <span className="rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1 text-[13px] font-medium text-[#138a3e]">
                           {isCurrent ? "Plano atual" : "Plano"}
                         </span>
                         {isRecommended ? (
-                          <span className="rounded-full bg-[#009b3a] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                          <span className="rounded-full bg-[#17201b] px-3 py-1 text-[13px] font-semibold text-[#f6f6f3]">
                             Mais escolhido
                           </span>
                         ) : null}
                       </div>
-                      <h3 className="mt-2.5 text-base font-semibold text-[#050505]">{commercialCopy?.name ?? plan.name}</h3>
-                      <p className="mt-1.5 text-[1.6rem] font-semibold text-[#009b3a]">{commercialCopy?.price ?? plan.price}</p>
-                      <p className="mt-1.5 text-xs leading-[1.15rem] text-[#5F6B7A]">{getPlanAudience(plan.key)}</p>
+                      <h3 className="mt-2.5 text-base font-semibold text-[#17201b]">{commercialCopy?.name ?? plan.name}</h3>
+                      <p className="mt-1.5 text-[1.6rem] font-semibold text-[#138a3e]">{commercialCopy?.price ?? plan.price}</p>
+                      <p className="mt-1.5 text-[13px] leading-[1.15rem] text-[#636963]">{getPlanAudience(plan.key)}</p>
 
                       <div className="mt-3 grid gap-1.5">
                         {buildPlanHighlights(plan).map((highlight) => {
                           const isExcluded = highlight === "Marketplace não incluso"
                           const HighlightIcon = isExcluded ? XCircle : CheckCircle2
                           return (
-                          <div key={highlight} className={`flex items-start gap-2 text-xs leading-[1.15rem] ${isExcluded ? "text-[#7B8491]" : "text-[#5F6B7A]"}`}>
-                            <HighlightIcon className={`mt-0.5 size-4 shrink-0 ${isExcluded ? "text-[#98A2B3]" : "text-[#009b3a]"}`} />
+                          <div key={highlight} className={`flex items-start gap-2 text-[13px] leading-[1.15rem] ${isExcluded ? "text-[#636963]" : "text-[#636963]"}`}>
+                            <HighlightIcon className={`mt-0.5 size-4 shrink-0 ${isExcluded ? "text-[#636963]" : "text-[#138a3e]"}`} />
                             <span>{highlight}</span>
                           </div>
                           )
@@ -802,8 +802,8 @@ export function BrokerPlanPage() {
                       onClick={canSelectPlan ? () => void handlePlanCheckout(plan.key === "scale" ? "scale" : "pro") : undefined}
                       className={
                         isCurrent || !canSelectPlan
-                          ? "mt-4 h-9 w-full rounded-xl border border-black/[0.06] bg-white/80 text-xs text-[#4B5563] hover:bg-white hover:text-[#050505]"
-                          : "mt-4 h-9 w-full rounded-xl bg-[#009b3a] text-xs font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30"
+                          ? "mt-4 h-9 w-full rounded-xl border border-black/[0.06] bg-white text-[13px] text-[#636963] hover:bg-white hover:text-[#17201b]"
+                          : "mt-4 h-9 w-full rounded-xl bg-[#17201b] text-[13px] font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]"
                       }
                     >
                       {isCurrent ? "Plano atual" : !canSelectPlan ? "Plano inferior" : plan.key === "pro" ? "Assinar Pro" : "Assinar Scale"}
@@ -812,7 +812,7 @@ export function BrokerPlanPage() {
                 )
               })}
               {!isPlanLoading && !planSnapshot ? (
-                <p className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm text-[#6B7280] lg:col-span-3">
+                <p className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm text-[#636963] lg:col-span-3">
                   Não foi possível carregar os planos agora.
                 </p>
               ) : null}
@@ -822,8 +822,8 @@ export function BrokerPlanPage() {
 
         <Card className="rounded-[var(--broker-radius-md)] border-[var(--broker-border)] bg-[var(--broker-surface-muted)] py-0 shadow-[var(--broker-shadow)]">
           <CardContent className="p-3">
-            <p className="text-xs leading-5 text-[#4B5563]">
-              <span className="font-semibold text-[#050505]">Todos os planos incluem:</span>{" "}
+            <p className="text-[13px] leading-5 text-[#636963]">
+              <span className="font-semibold text-[#17201b]">Todos os planos incluem:</span>{" "}
               COS, Cadastro Inteligente, Carteira, Catálogo Público, Studio IA, Propostas, Contratos, Agenda, Financeiro,
               Desempenho, Histórico e Login com PIN e Face ID. Marketplace está disponível nos planos Pro e Scale.
             </p>
@@ -834,8 +834,8 @@ export function BrokerPlanPage() {
         <ResponsiveCollapsibleSection title="Pacotes extras" defaultMobileOpen variant="broker">
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
             <CardHeader className="border-b border-[var(--broker-border)] px-4 py-3">
-              <CardTitle className="text-lg text-[#050505]">Pacotes extras</CardTitle>
-              <p className="text-sm text-[#6B7280]">
+              <CardTitle className="text-lg text-[#17201b]">Pacotes extras</CardTitle>
+              <p className="text-sm text-[#636963]">
                 Amplie a operação sem trocar de plano quando precisar de mais capacidade.
               </p>
             </CardHeader>
@@ -874,11 +874,11 @@ export function BrokerPlanPage() {
         <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[linear-gradient(180deg,#ffffff_0%,#f8fbf8_100%)] py-0 shadow-[var(--broker-shadow)]">
           <CardContent className="flex flex-col gap-3 p-3.5 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-[40rem]">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#009b3a]">Subir de nível</p>
-              <h3 className="mt-1.5 text-[1.15rem] font-semibold text-[#050505]">
+              <p className="text-[13px] font-medium text-[#138a3e]">Subir de nível</p>
+              <h3 className="mt-1.5 text-[1.15rem] font-semibold text-[#17201b]">
                 Destrave mais capacidade operacional para publicar, atender e executar sem interrupção.
               </h3>
-              <p className="mt-1.5 text-xs leading-5 text-[#5F6B7A]">
+              <p className="mt-1.5 text-[13px] leading-5 text-[#636963]">
                 Se sua carteira está crescendo ou o limite está próximo, o upgrade ajuda a manter publicação, atendimento e geração de conteúdo no mesmo ritmo da operação.
               </p>
             </div>
@@ -886,7 +886,7 @@ export function BrokerPlanPage() {
               <Button
                 type="button"
                 onClick={handleEvolvePlan}
-                className="h-10 rounded-xl bg-[#009b3a] px-5 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30"
+                className="h-10 rounded-xl bg-[#17201b] px-5 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]"
               >
                 {currentPlan?.key === "scale" ? "Ver pacotes extras" : "Fazer upgrade do plano"}
               </Button>
@@ -894,7 +894,7 @@ export function BrokerPlanPage() {
                 type="button"
                 variant="ghost"
                 onClick={() => void registerCommercialRequest("Contato com suporte", "Corretor solicitou atendimento de suporte pela página Plano.")}
-                className="h-10 rounded-xl border border-black/[0.06] bg-white/80 px-4 text-sm text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-sm text-[#636963] hover:bg-white hover:text-[#17201b]"
               >
                 <Headphones className="size-4" />
                 Falar com suporte
@@ -903,33 +903,33 @@ export function BrokerPlanPage() {
           </CardContent>
         </Card>
 
-        {upgradeFeedback ? <p className="text-sm text-[#009b3a]">{upgradeFeedback}</p> : null}
+        {upgradeFeedback ? <p className="text-sm text-[#138a3e]">{upgradeFeedback}</p> : null}
 
         <section className="grid items-start gap-3 xl:grid-cols-2">
         <ResponsiveCollapsibleSection title="Histórico de Créditos IA" variant="broker">
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
             <CardHeader className="border-b border-[var(--broker-border)] px-4 py-3">
-              <CardTitle className="text-lg text-[#050505]">Histórico de Créditos IA</CardTitle>
+              <CardTitle className="text-lg text-[#17201b]">Histórico de Créditos IA</CardTitle>
             </CardHeader>
             <CardContent className="divide-y divide-[var(--broker-border)] p-3">
               {creditHistory.length ? (
                 visibleCreditHistory.map((item) => (
                   <div key={item.id} data-testid="credit-history-item" className="py-3 first:pt-0 last:pb-0">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-sm font-medium text-[#050505]">{item.description || item.actionType || "Movimento de Créditos IA"}</p>
-                      <span className={item.amount >= 0 ? "text-sm font-semibold text-[#009b3a]" : "text-sm font-semibold text-[#4B5563]"}>
+                      <p className="text-sm font-medium text-[#17201b]">{item.description || item.actionType || "Movimento de Créditos IA"}</p>
+                      <span className={item.amount >= 0 ? "text-sm font-semibold text-[#138a3e]" : "text-sm font-semibold text-[#636963]"}>
                         {item.amount > 0 ? "+" : ""}
                         {item.amount} crédito{Math.abs(item.amount) === 1 ? "" : "s"} IA
                       </span>
                     </div>
-                    <p className="mt-1 text-xs leading-5 text-[#6B7280]">
-                      {formatHistoryDate(item.createdAt)} · Saldo após movimento: {item.balanceAfter}
+                    <p className="mt-1 text-[13px] leading-5 text-[#636963]">
+                      {formatHistoryDate(item.createdAt)}, Saldo após movimento: {item.balanceAfter}
                     </p>
                   </div>
                 ))
               ) : (
-                <div className="rounded-[var(--broker-radius-md)] border border-black/[0.06] bg-[#fbfbf8] p-3">
-                  <p className="text-sm text-[#6B7280]">Nenhuma movimentação de Créditos IA registrada ainda.</p>
+                <div className="rounded-[var(--broker-radius-md)] border border-black/[0.06] bg-[#fafaf8] p-3">
+                  <p className="text-sm text-[#636963]">Nenhuma movimentação de Créditos IA registrada ainda.</p>
                 </div>
               )}
               {creditHistory.length > 3 ? (
@@ -939,7 +939,7 @@ export function BrokerPlanPage() {
                   data-testid="credit-history-toggle"
                   aria-expanded={isCreditHistoryExpanded}
                   onClick={() => setIsCreditHistoryExpanded((expanded) => !expanded)}
-                  className="mt-2 h-9 w-full rounded-xl text-xs font-semibold text-[#4B5563] hover:bg-[#f5f6f3] hover:text-[#050505]"
+                  className="mt-2 h-9 w-full rounded-xl text-[13px] font-semibold text-[#636963] hover:bg-[#f5f6f3] hover:text-[#17201b]"
                 >
                   {isCreditHistoryExpanded ? "Recolher histórico" : "Mostrar mais"}
                 </Button>
@@ -951,29 +951,29 @@ export function BrokerPlanPage() {
         <ResponsiveCollapsibleSection title="Histórico de Capacidade de Carteira" variant="broker">
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
             <CardHeader className="border-b border-[var(--broker-border)] px-4 py-3">
-              <CardTitle className="text-lg text-[#050505]">Histórico de Capacidade de Carteira</CardTitle>
-              <p className="text-xs text-[#6B7280]">Complemento mensal ativo e registros históricos da sua carteira.</p>
+              <CardTitle className="text-lg text-[#17201b]">Histórico de Capacidade de Carteira</CardTitle>
+              <p className="text-[13px] text-[#636963]">Complemento mensal ativo e registros históricos da sua carteira.</p>
             </CardHeader>
             <CardContent className="p-3">
               {planSnapshot?.capacityAddon ? (
-                <div className="mb-3 rounded-[var(--broker-radius-md)] border border-[#009b3a]/15 bg-[#f2fbf5] p-3">
+                <div className="mb-3 rounded-[var(--broker-radius-md)] border border-[#138a3e]/15 bg-[#f2fbf5] p-3">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#008832]">Capacidade adicional ativa</p>
-                      <p className="mt-1 text-base font-semibold text-[#050505]">
+                      <p className="text-[13px] font-semibold text-[#008832]">Capacidade adicional ativa</p>
+                      <p className="mt-1 text-base font-semibold text-[#17201b]">
                         +{planSnapshot.capacityAddon.quantity} imóveis
                       </p>
                     </div>
                     <div className="sm:text-right">
-                      <p className="text-sm font-semibold text-[#009b3a]">
+                      <p className="text-sm font-semibold text-[#138a3e]">
                         {planSnapshot.capacityAddon.price ?? "Mensal"}
                       </p>
-                      <p className="mt-1 text-xs text-[#55705f]">Ativa</p>
+                      <p className="mt-1 text-[13px] text-[#55705f]">Ativa</p>
                       <Button
                         type="button"
                         variant="ghost"
                         onClick={() => void openCapacityConfirmation({ action: "remove" })}
-                        className="mt-2 h-8 rounded-lg px-2 text-xs font-semibold text-[#55705f] hover:bg-white hover:text-[#111111]"
+                        className="mt-2 h-8 rounded-lg px-2 text-[13px] font-semibold text-[#55705f] hover:bg-white hover:text-[#17201b]"
                       >
                         Remover capacidade
                       </Button>
@@ -983,7 +983,7 @@ export function BrokerPlanPage() {
               ) : null}
               {capacityHistory.length ? (
                 <div className="mb-3">
-                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#8A94A6]">
+                  <p className="mb-1 text-[13px] font-semibold text-[#8A94A6]">
                     Histórico do complemento mensal
                   </p>
                   <div className="divide-y divide-[var(--broker-border)]">
@@ -1003,14 +1003,14 @@ export function BrokerPlanPage() {
                       return (
                         <div key={item.id} data-testid="capacity-history-item" className="py-3 first:pt-0 last:pb-0">
                           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                            <p className="text-sm font-medium text-[#050505]">
+                            <p className="text-sm font-medium text-[#17201b]">
                               {item.action === "CHANGED" ? "Alterada para " : ""}
                               {quantity ? `+${quantity} imóveis` : "Capacidade adicional"}
                             </p>
-                            {item.price ? <span className="text-sm font-semibold text-[#009b3a]">{item.price}</span> : null}
+                            {item.price ? <span className="text-sm font-semibold text-[#138a3e]">{item.price}</span> : null}
                           </div>
-                          <p className="mt-1 text-xs leading-5 text-[#6B7280]">
-                            {formatHistoryDate(item.effectiveAt)} · Status: {actionLabel}
+                          <p className="mt-1 text-[13px] leading-5 text-[#636963]">
+                            {formatHistoryDate(item.effectiveAt)}, Status: {actionLabel}
                           </p>
                         </div>
                       )
@@ -1019,7 +1019,7 @@ export function BrokerPlanPage() {
                 </div>
               ) : null}
               {propertyPackageHistory.length ? (
-                <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#8A94A6]">
+                <p className="mb-1 text-[13px] font-semibold text-[#8A94A6]">
                   Histórico legado de compras únicas
                 </p>
               ) : null}
@@ -1028,17 +1028,17 @@ export function BrokerPlanPage() {
                 visiblePropertyHistory.map((item) => (
                   <div key={item.id} data-testid="property-history-item" className="py-3 first:pt-0 last:pb-0">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-sm font-medium text-[#050505]">{getPackagePurchaseLabel(item)}</p>
-                      <span className="text-sm font-semibold text-[#009b3a]">{item.price}</span>
+                      <p className="text-sm font-medium text-[#17201b]">{getPackagePurchaseLabel(item)}</p>
+                      <span className="text-sm font-semibold text-[#138a3e]">{item.price}</span>
                     </div>
-                    <p className="mt-1 text-xs leading-5 text-[#6B7280]">
-                      {formatHistoryDate(item.createdAt)} · Status: {item.status === "completed" ? "Concluída" : item.status}
+                    <p className="mt-1 text-[13px] leading-5 text-[#636963]">
+                      {formatHistoryDate(item.createdAt)}, Status: {item.status === "completed" ? "Concluída" : item.status}
                     </p>
                   </div>
                 ))
               ) : (
-                <div className="rounded-[var(--broker-radius-md)] border border-black/[0.06] bg-[#fbfbf8] p-3">
-                  <p className="text-sm text-[#6B7280]">
+                <div className="rounded-[var(--broker-radius-md)] border border-black/[0.06] bg-[#fafaf8] p-3">
+                  <p className="text-sm text-[#636963]">
                     {planSnapshot?.capacityAddon || capacityHistory.length
                       ? "Nenhuma compra antiga de capacidade registrada."
                       : "Nenhuma capacidade adicional ativa ou compra antiga registrada."}
@@ -1052,7 +1052,7 @@ export function BrokerPlanPage() {
                   data-testid="property-history-toggle"
                   aria-expanded={isPropertyHistoryExpanded}
                   onClick={() => setIsPropertyHistoryExpanded((expanded) => !expanded)}
-                  className="mt-2 h-9 w-full rounded-xl text-xs font-semibold text-[#4B5563] hover:bg-[#f5f6f3] hover:text-[#050505]"
+                  className="mt-2 h-9 w-full rounded-xl text-[13px] font-semibold text-[#636963] hover:bg-[#f5f6f3] hover:text-[#17201b]"
                 >
                   {isPropertyHistoryExpanded ? "Recolher histórico" : "Mostrar mais"}
                 </Button>
@@ -1081,10 +1081,10 @@ export function BrokerPlanPage() {
         />
 
         <Dialog open={isCapacityRequestOpen} onOpenChange={setIsCapacityRequestOpen}>
-          <DialogContent className="max-w-[calc(100%-1.5rem)] rounded-[1.75rem] border-black/[0.06] bg-white/95 p-0 text-[#050505] shadow-[0_30px_80px_rgba(15,23,42,0.14)] backdrop-blur-xl sm:max-w-lg">
+          <DialogContent className="max-w-[calc(100%-1.5rem)] rounded-[14px] border-black/[0.06] bg-white/95 p-0 text-[#17201b] sm:max-w-lg">
             <DialogHeader className="border-b border-black/[0.06] px-6 py-5 text-left">
               <DialogTitle className="text-xl font-semibold tracking-tight">Solicitar capacidade personalizada</DialogTitle>
-              <DialogDescription className="mt-1.5 text-sm leading-6 text-[#6B7280]">
+              <DialogDescription className="mt-1.5 text-sm leading-6 text-[#636963]">
                 Conte o volume necessário para sua operação e fale diretamente com a equipe EME.
               </DialogDescription>
             </DialogHeader>
@@ -1095,7 +1095,7 @@ export function BrokerPlanPage() {
                 <select
                   value={capacityPreset}
                   onChange={(event) => handleCapacityPresetChange(event.target.value)}
-                  className="h-11 w-full rounded-xl border border-black/[0.08] bg-white px-3 text-sm text-[#050505] outline-none transition focus:border-[#009b3a]/45 focus:ring-2 focus:ring-[#009b3a]/10"
+                  className="h-11 w-full rounded-xl border border-black/[0.08] bg-white px-3 text-sm text-[#17201b] outline-none transition focus:border-[#138a3e]/45 focus:ring-2 focus:ring-[#138a3e]/10"
                 >
                   <option value="750">+750 imóveis</option>
                   <option value="1000">+1.000 imóveis</option>
@@ -1115,18 +1115,18 @@ export function BrokerPlanPage() {
                     setCapacityPreset("other")
                   }}
                   placeholder="Ex.: 1500"
-                  className="h-11 w-full rounded-xl border border-black/[0.08] bg-white px-3 text-sm text-[#050505] outline-none transition placeholder:text-[#98A2B3] focus:border-[#009b3a]/45 focus:ring-2 focus:ring-[#009b3a]/10"
+                  className="h-11 w-full rounded-xl border border-black/[0.08] bg-white px-3 text-sm text-[#17201b] outline-none transition placeholder:text-[#636963] focus:border-[#138a3e]/45 focus:ring-2 focus:ring-[#138a3e]/10"
                 />
               </label>
 
               <label className="grid gap-2 text-sm font-medium text-[#374151]">
-                Conte um pouco sobre sua operação <span className="font-normal text-[#98A2B3]">(opcional)</span>
+                Conte um pouco sobre sua operação <span className="font-normal text-[#636963]">(opcional)</span>
                 <textarea
                   value={capacityNotes}
                   onChange={(event) => setCapacityNotes(event.target.value)}
                   rows={4}
                   placeholder="Ex.: equipe, volume atual e previsão de crescimento."
-                  className="w-full resize-none rounded-xl border border-black/[0.08] bg-white px-3 py-2.5 text-sm leading-6 text-[#050505] outline-none transition placeholder:text-[#98A2B3] focus:border-[#009b3a]/45 focus:ring-2 focus:ring-[#009b3a]/10"
+                  className="w-full resize-none rounded-xl border border-black/[0.08] bg-white px-3 py-2.5 text-sm leading-6 text-[#17201b] outline-none transition placeholder:text-[#636963] focus:border-[#138a3e]/45 focus:ring-2 focus:ring-[#138a3e]/10"
                 />
               </label>
 
@@ -1134,7 +1134,7 @@ export function BrokerPlanPage() {
                 type="button"
                 onClick={openCapacityWhatsApp}
                 disabled={!capacityAmount || Number(capacityAmount) <= 0}
-                className="mt-1 h-11 w-full rounded-xl bg-[#009b3a] text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 hover:bg-[#008633] disabled:bg-[#e7e9e5] disabled:text-[#98A2B3] disabled:shadow-none"
+                className="mt-1 h-11 w-full rounded-xl bg-[#17201b] text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e] disabled:bg-[#e7e9e5] disabled:text-[#636963] disabled:shadow-none"
               >
                 Falar com a EME
               </Button>
@@ -1162,16 +1162,16 @@ function UsageCard({
   alert?: boolean
 }) {
   return (
-    <div className="rounded-[var(--broker-radius-md)] border border-black/[0.06] bg-[#fbfbf8] p-3">
+    <div className="rounded-[var(--broker-radius-md)] border border-black/[0.06] bg-[#fafaf8] p-3">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-medium text-[#5F6B7A]">{label}</p>
+        <p className="text-sm font-medium text-[#636963]">{label}</p>
         {alert ? <TriangleAlert className="size-4 text-[#d97706]" /> : null}
       </div>
-      <p className="mt-1.5 text-xl font-semibold text-[#050505]">{value}</p>
+      <p className="mt-1.5 text-xl font-semibold text-[#17201b]">{value}</p>
       <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-[#eef1ec]">
         <div className={`h-full rounded-full ${progressTone}`} style={{ width: progressWidth }} />
       </div>
-      <p className={`mt-2 text-xs leading-5 ${alert ? "text-[#b45309]" : "text-[#6B7280]"}`}>{helper}</p>
+      <p className={`mt-2 text-[13px] leading-5 ${alert ? "text-[#b45309]" : "text-[#636963]"}`}>{helper}</p>
     </div>
   )
 }
@@ -1199,31 +1199,31 @@ function PackageCategory({
 }) {
   return (
     <div
-      className={`rounded-[1.25rem] border p-3 transition-opacity ${
-        isLocked ? "border-black/[0.08] bg-[#f7f7f4] opacity-85" : "border-black/[0.06] bg-[#fbfbf8]"
+      className={`rounded-[14px] border p-3 transition-opacity ${
+        isLocked ? "border-black/[0.08] bg-[#f7f7f4] opacity-85" : "border-black/[0.06] bg-[#fafaf8]"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-base font-semibold text-[#050505]">{title}</h3>
+        <h3 className="text-base font-semibold text-[#17201b]">{title}</h3>
         {isLocked ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#009b3a]/16 bg-[#eef9f1] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#009b3a]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#138a3e]/16 bg-[#eef9f1] px-2.5 py-1 text-[13px] font-semibold text-[#138a3e]">
             <Crown className="size-3.5" />
             Pro+
           </span>
         ) : null}
       </div>
-      <p className="mt-1.5 text-xs leading-5 text-[#6B7280]">{description}</p>
+      <p className="mt-1.5 text-[13px] leading-5 text-[#636963]">{description}</p>
       {isLocked ? (
-        <div className="mt-3 rounded-[1rem] border border-[#009b3a]/14 bg-white/85 px-3 py-2.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#009b3a]">
+        <div className="mt-3 rounded-[12px] border border-[#138a3e]/14 bg-white/85 px-3 py-2.5">
+          <p className="text-[13px] font-semibold text-[#138a3e]">
             Disponível a partir do plano Pro
           </p>
-          <p className="mt-1.5 text-xs leading-5 text-[#5F6B7A]">{lockedMessage}</p>
+          <p className="mt-1.5 text-[13px] leading-5 text-[#636963]">{lockedMessage}</p>
           <Button
             asChild
             type="button"
             variant="ghost"
-            className="mt-2.5 h-8 rounded-xl border border-black/[0.06] bg-white/90 px-3 text-xs text-[#4B5563] hover:bg-white hover:text-[#050505]"
+            className="mt-2.5 h-8 rounded-xl border border-black/[0.06] bg-white px-3 text-[13px] text-[#636963] hover:bg-white hover:text-[#17201b]"
           >
             <Link href="/corretor/plano#planos-disponiveis">Conhecer planos</Link>
           </Button>
@@ -1236,17 +1236,17 @@ function PackageCategory({
           return (
             <div
               key={item.key}
-              className={`rounded-[1.1rem] border p-3 ${
-                isLocked ? "border-black/[0.05] bg-white/75" : "border-black/[0.06] bg-white/90"
+              className={`rounded-[12px] border p-3 ${
+                isLocked ? "border-black/[0.05] bg-white" : "border-black/[0.06] bg-white"
               }`}
             >
               <div className="flex items-start gap-3">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-transparent bg-[#eef0ec] text-[#17201b]">
                   <Icon className="size-4" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-sm font-semibold text-[#050505]">{item.label}</h4>
-                  <p className="mt-1 text-sm font-medium text-[#009b3a]">{item.price}</p>
+                  <h4 className="text-sm font-semibold text-[#17201b]">{item.label}</h4>
+                  <p className="mt-1 text-sm font-medium text-[#138a3e]">{item.price}</p>
                 </div>
               </div>
               <Button
@@ -1254,7 +1254,7 @@ function PackageCategory({
                 variant="ghost"
                 onClick={() => void onRequest(item.key)}
                 disabled={isLocked}
-                className="mt-2.5 h-8 w-full rounded-xl border border-black/[0.06] bg-white/80 text-xs text-[#4B5563] hover:bg-white hover:text-[#050505] disabled:cursor-not-allowed disabled:border-black/[0.05] disabled:bg-[#f3f4f1] disabled:text-[#9CA3AF]"
+                className="mt-2.5 h-8 w-full rounded-xl border border-black/[0.06] bg-white text-[13px] text-[#636963] hover:bg-white hover:text-[#17201b] disabled:cursor-not-allowed disabled:border-black/[0.05] disabled:bg-[#f3f4f1] disabled:text-[#9CA3AF]"
               >
                 {isLocked ? "Disponível no Pro+" : actionLabel}
               </Button>
@@ -1262,27 +1262,27 @@ function PackageCategory({
           )
         })}
         {customCard ? (
-          <div className={`flex flex-col justify-between rounded-[1.1rem] border p-3 ${isLocked ? "border-black/[0.05] bg-white/75" : "border-black/[0.06] bg-white/90"}`}>
+          <div className={`flex flex-col justify-between rounded-[12px] border p-3 ${isLocked ? "border-black/[0.05] bg-white" : "border-black/[0.06] bg-white"}`}>
             <div>
-              <div className="flex size-8 items-center justify-center rounded-xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+              <div className="flex size-8 items-center justify-center rounded-xl border border-transparent bg-[#eef0ec] text-[#17201b]">
                 <Headphones className="size-4" />
               </div>
-              <h4 className="mt-3 text-sm font-semibold text-[#050505]">{customCard.title}</h4>
-              <p className="mt-1 text-xs leading-5 text-[#6B7280]">{customCard.description}</p>
+              <h4 className="mt-3 text-sm font-semibold text-[#17201b]">{customCard.title}</h4>
+              <p className="mt-1 text-[13px] leading-5 text-[#636963]">{customCard.description}</p>
             </div>
             <Button
               type="button"
               variant="ghost"
               onClick={customCard.onRequest}
               disabled={isLocked}
-              className="mt-2.5 h-8 w-full rounded-xl border border-black/[0.06] bg-white/80 text-xs text-[#4B5563] hover:bg-white hover:text-[#050505] disabled:cursor-not-allowed disabled:border-black/[0.05] disabled:bg-[#f3f4f1] disabled:text-[#9CA3AF]"
+              className="mt-2.5 h-8 w-full rounded-xl border border-black/[0.06] bg-white text-[13px] text-[#636963] hover:bg-white hover:text-[#17201b] disabled:cursor-not-allowed disabled:border-black/[0.05] disabled:bg-[#f3f4f1] disabled:text-[#9CA3AF]"
             >
               {isLocked ? "Disponível no Pro+" : customCard.actionLabel}
             </Button>
           </div>
         ) : null}
       </div>
-      {note ? <p className="mt-3 text-[11px] leading-5 text-[#7B8491]">{note}</p> : null}
+      {note ? <p className="mt-3 text-[13px] leading-5 text-[#636963]">{note}</p> : null}
     </div>
   )
 }

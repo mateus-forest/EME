@@ -93,7 +93,7 @@ export function AdminBonusesPage() {
     >
       {isLoading && !insights ? <EmeLoading message="Carregando bonificações..." /> : null}
       {error ? <div className="mb-5 rounded-[1.25rem] border border-[#f3d4d4] bg-[#fff3f3] px-4 py-3 text-sm text-[#b42318]">{error}</div> : null}
-      {feedback ? <div className="mb-5 rounded-[1.1rem] border border-[#d7ebdd] bg-[#eef9f1] px-4 py-3 text-sm text-[#0f7a35]">{feedback}</div> : null}
+      {feedback ? <div className="mb-5 rounded-[1.1rem] border border-[#c9dccf] bg-[#e3efe6] px-4 py-3 text-sm text-[#0f6e31]">{feedback}</div> : null}
 
       {insights ? (
         <div className="grid gap-5">
@@ -143,10 +143,10 @@ export function AdminBonusesPage() {
       ) : null}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-xl border-black/[0.06] bg-white text-[#050505]">
+        <DialogContent className="max-w-xl border-black/[0.06] bg-white text-[#17201b]">
           <DialogHeader>
             <DialogTitle>Nova Bonificação</DialogTitle>
-            <DialogDescription className="text-[#6B7280]">
+            <DialogDescription className="text-[#636963]">
               A bonificação é aplicada imediatamente e registrada no histórico administrativo.
             </DialogDescription>
           </DialogHeader>
@@ -156,7 +156,7 @@ export function AdminBonusesPage() {
               <select
                 value={form.userId}
                 onChange={(event) => setForm((current) => ({ ...current, userId: event.target.value }))}
-                className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-sm text-[#111827] outline-none focus:ring-2 focus:ring-[#009b3a]/20"
+                className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-sm text-[#17201b] outline-none focus:ring-2 focus:ring-[#138a3e]/20"
               >
                 <option value="">Selecione um usuário</option>
                 {eligibleUsers.map((user) => (
@@ -176,8 +176,8 @@ export function AdminBonusesPage() {
                     onClick={() => setForm((current) => ({ ...current, bonusType: option.value }))}
                     className={`rounded-[1rem] border px-4 py-3 text-sm text-left transition-colors ${
                       form.bonusType === option.value
-                        ? "border-[#d7ebdd] bg-[#eef9f1] text-[#0f7a35]"
-                        : "border-black/[0.06] bg-white text-[#4B5563] hover:border-black/[0.12] hover:text-[#111827]"
+                        ? "border-[#c9dccf] bg-[#e3efe6] text-[#0f6e31]"
+                        : "border-black/[0.06] bg-white text-[#636963] hover:border-black/[0.12] hover:text-[#17201b]"
                     }`}
                   >
                     {option.label}
@@ -201,16 +201,16 @@ export function AdminBonusesPage() {
                 value={form.reason}
                 onChange={(event) => setForm((current) => ({ ...current, reason: event.target.value }))}
                 placeholder="Descreva por que esta bonificação está sendo aplicada."
-                className="min-h-[112px] rounded-xl border border-black/[0.08] bg-white px-3 py-3 text-sm text-[#111827] outline-none focus:ring-2 focus:ring-[#009b3a]/20"
+                className="min-h-[112px] rounded-xl border border-black/[0.08] bg-white px-3 py-3 text-sm text-[#17201b] outline-none focus:ring-2 focus:ring-[#138a3e]/20"
               />
             </Field>
           </div>
 
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={() => setOpen(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#111827]">
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]">
               Cancelar
             </Button>
-            <Button type="button" onClick={() => void handleSubmit()} disabled={submitting} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633]">
+            <Button type="button" onClick={() => void handleSubmit()} disabled={submitting} className="h-10 rounded-xl bg-[#138a3e] px-4 text-sm font-semibold text-white hover:bg-[#0f6e31]">
               {submitting ? "Aplicando..." : "Confirmar bonificação"}
             </Button>
           </DialogFooter>
@@ -223,7 +223,7 @@ export function AdminBonusesPage() {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid gap-2">
-      <Label className="text-sm font-medium text-[#4B5563]">{label}</Label>
+      <Label className="text-sm font-medium text-[#636963]">{label}</Label>
       {children}
     </div>
   )

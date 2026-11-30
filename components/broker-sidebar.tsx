@@ -52,14 +52,14 @@ type MenuItem = {
 
 const menuSections: Array<{ label: string; items: MenuItem[] }> = [
   {
-    label: "PRINCIPAL",
+    label: "Principal",
     items: [
       { label: "Início", icon: LayoutDashboard, href: "/corretor" },
       { label: "Assistente EME", icon: Bot, href: "/corretor/cos" },
     ],
   },
   {
-    label: "CARTEIRA",
+    label: "Carteira",
     items: [
       { label: "Clientes", icon: UserRound, href: "/corretor/clientes" },
       { label: "Imóveis", icon: Building2, href: "/corretor/imoveis" },
@@ -67,7 +67,7 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
     ],
   },
   {
-    label: "VENDER",
+    label: "Vender",
     items: [
       { label: "Marketplace", icon: Store, href: "/corretor/marketplace" },
       { label: "Catálogo", icon: BookOpenText, href: "/corretor/catalogo" },
@@ -75,7 +75,7 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
     ],
   },
   {
-    label: "DOCUMENTOS",
+    label: "Documentos",
     items: [
       { label: "Negócios", icon: BriefcaseBusiness, href: "/corretor/negocios" },
       { label: "Propostas", icon: FileSignature, href: "/corretor/documentos" },
@@ -83,7 +83,7 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
     ],
   },
   {
-    label: "OPERAÇÃO",
+    label: "Operação",
     items: [
       { label: "Compromissos", icon: CalendarDays, href: "/corretor/agenda" },
       { label: "Financeiro", icon: CircleDollarSign, href: "/corretor/financeiro" },
@@ -92,7 +92,7 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
     ],
   },
   {
-    label: "CONFIGURAÇÕES",
+    label: "Configurações",
     items: [
       { label: "Plano", icon: CreditCard, href: "/corretor/plano" },
       { label: "Conta", icon: UserRound, href: "/corretor/conta" },
@@ -173,7 +173,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
 
   const sidebarInner = (
     <div
-      className={`flex h-full min-w-0 max-w-full flex-col overflow-hidden border border-[var(--broker-border)] bg-[var(--broker-surface)] shadow-[var(--broker-shadow-sm)] backdrop-blur-xl ${
+      className={`flex h-full min-w-0 max-w-full flex-col overflow-hidden border border-[var(--broker-border)] bg-[var(--broker-surface)] shadow-[var(--broker-shadow-sm)] ${
         variant === "cos"
           ? "rounded-[var(--broker-radius-lg)] md:rounded-l-none md:rounded-r-[var(--broker-radius-lg)]"
           : "rounded-[var(--broker-radius-lg)]"
@@ -216,7 +216,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
                   <button
                     type="button"
                     onClick={() => toggleSection(section.label)}
-                    className="flex h-11 items-center justify-between rounded-lg px-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--broker-muted-soft)] transition-colors hover:bg-[var(--broker-surface-inset)] hover:text-[var(--broker-ink)] md:h-5.5 md:text-[9px]"
+                    className="flex h-11 items-center justify-between rounded-lg px-2.5 text-left text-[13px] font-medium text-[var(--broker-muted)] transition-colors hover:bg-[var(--broker-surface-inset)] hover:text-[var(--broker-ink)] md:h-8"
                     aria-expanded={sectionOpen}
                   >
                     <span>{section.label}</span>
@@ -267,7 +267,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
           <div className={`flex items-center gap-2.5 ${collapsed && !isMobile ? "justify-center" : ""}`}>
             <Avatar className={`${collapsed && !isMobile ? "size-7" : "size-9"} shrink-0 border border-[var(--broker-border-strong)] transition-all`}>
               <AvatarImage src={profile.photoUrl} alt={profile.fullName} />
-              <AvatarFallback className="bg-[#009b3a]/10 font-semibold text-[#009b3a]">
+              <AvatarFallback className="bg-[#138a3e]/10 font-semibold text-[#138a3e]">
                 {initials || "EM"}
               </AvatarFallback>
             </Avatar>

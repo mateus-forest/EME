@@ -697,30 +697,30 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
     <BrokerPageShell title="Novo imóvel">
       <div className="grid gap-6">
         {billingBypassEnabled ? (
-          <div className="rounded-[1.25rem] border border-[#009b3a]/20 bg-[#009b3a]/10 px-4 py-3 text-sm text-[#009b3a]">
+          <div className="rounded-[14px] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#138a3e]">
             Ambiente local com billing em modo de teste. Os bloqueios de plano estão temporariamente desativados.
           </div>
         ) : null}
 
         {isPlanBlocked ? (
-          <div className="flex flex-col gap-3 rounded-[1.25rem] border border-[#ffb74d]/20 bg-[#ffb74d]/10 px-4 py-4 text-sm text-[#ffd180]">
+          <div className="flex flex-col gap-3 rounded-[14px] border border-[#ffb74d]/20 bg-[#ffb74d]/10 px-4 py-4 text-sm text-[#ffd180]">
             <p>Seu plano Corretor não está ativo para criar novos imóveis. Regularize sua assinatura para continuar.</p>
             <div>
               <Button
                 asChild
-                className="h-9 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30"
+                className="h-9 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]"
               >
                 <Link href="/corretor/plano">Regularizar plano</Link>
               </Button>
             </div>
           </div>
         ) : hasReachedLimit ? (
-          <div className="flex flex-col gap-3 rounded-[1.25rem] border border-[#009b3a]/20 bg-[#009b3a]/10 px-4 py-4 text-sm text-[#009b3a]">
+          <div className="flex flex-col gap-3 rounded-[14px] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-4 text-sm text-[#138a3e]">
             <p>Seu plano atual atingiu o limite permitido de 3 imóveis. Faça upgrade para continuar.</p>
             <div>
               <Button
                 asChild
-                className="h-9 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30"
+                className="h-9 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]"
               >
                 <Link href="/corretor/plano">Assinar plano</Link>
               </Button>
@@ -752,12 +752,12 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
         ) : (
           <>
 
-        <section className="rounded-[1.75rem] border border-black/[0.06] bg-white/90 px-6 py-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#7B8491]">Novo imóvel</p>{captureContext && <p className="mt-3 rounded-xl bg-green-50 p-3 text-sm text-green-900">Origem: Captação. Revise todos os dados, inclusive os campos não informados no anúncio. Nenhuma foto ou descrição foi importada. Este cadastro será salvo como rascunho.</p>}
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#050505]">
+        <section className="rounded-[14px] border border-black/[0.06] bg-white px-6 py-6">
+          <p className="text-[13px] text-[#636963]">Novo imóvel</p>{captureContext && <p className="mt-3 rounded-xl bg-green-50 p-3 text-sm text-green-900">Origem: Captação. Revise todos os dados, inclusive os campos não informados no anúncio. Nenhuma foto ou descrição foi importada. Este cadastro será salvo como rascunho.</p>}
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#17201b]">
             {creationMode === "ai" ? "Use fotos, áudio ou texto para gerar o anúncio" : "Preencha os dados do imóvel com controle total"}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6B7280]">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#636963]">
             {creationMode === "ai"
               ? "A IA monta a primeira versão do anúncio e você revisa tudo antes de publicar."
               : "Cadastre cada detalhe do imóvel com calma, sem depender da geração automática."}
@@ -766,23 +766,23 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
             type="button"
             variant="ghost"
             onClick={() => { if (captureContext) window.location.assign("/corretor/captacao"); else setCreationMode(null) }}
-            className="mt-5 h-10 rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+            className="mt-5 h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
           >
             Voltar
           </Button>
         </section>
 
-        <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="text-xl text-[#050505]">{creationMode === "ai" ? "Fotos para acelerar a IA" : "Fotos do imóvel"}</CardTitle>
-            <p className="text-sm text-[#6B7280]">
+            <CardTitle className="text-xl text-[#17201b]">{creationMode === "ai" ? "Fotos para acelerar a IA" : "Fotos do imóvel"}</CardTitle>
+            <p className="text-sm text-[#636963]">
               {creationMode === "ai"
                 ? "Envie fotos reais para apoiar a criação do anúncio. Você revisa o resultado antes de publicar."
                 : "Adicione fotos reais do imóvel para compor o anúncio manual."}
             </p>
           </CardHeader>
           <CardContent className="grid gap-4 p-5 pt-0">
-            <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-[1.5rem] border border-dashed border-[#009b3a]/28 bg-[#009b3a]/[0.05] px-6 py-5 text-center transition-colors hover:bg-[#009b3a]/[0.08]">
+            <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-[14px] border border-dashed border-[#138a3e]/28 bg-[#138a3e]/[0.05] px-6 py-5 text-center transition-colors hover:bg-[#138a3e]/[0.08]">
               <input
                 type="file"
                 multiple
@@ -793,18 +793,18 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                   event.currentTarget.value = ""
                 }}
               />
-              <div className="flex size-14 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+              <div className="flex size-14 items-center justify-center rounded-[14px] border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#138a3e]">
                 <ImagePlus className="size-6" />
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-[#050505]">
+              <h3 className="mt-5 text-lg font-semibold text-[#17201b]">
                 Arraste imagens aqui ou selecione do dispositivo
               </h3>
-              <p className="mt-2 max-w-lg text-sm leading-6 text-[#6B7280]">
+              <p className="mt-2 max-w-lg text-sm leading-6 text-[#636963]">
                 {creationMode === "ai"
                   ? "Use fotos, áudio ou texto para a IA montar uma primeira versão do anúncio."
                   : "Selecione imagens reais para o cadastro tradicional do imóvel."}
               </p>
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white/80 px-4 py-2 text-sm text-[#4B5563]">
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-4 py-2 text-sm text-[#636963]">
                 <Upload className="size-4" />
                 Selecionar imagens
               </div>
@@ -815,16 +815,16 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                 {previewImages.map((image, index) => (
                   <div
                     key={`${image}-${index}`}
-                    className="relative aspect-[4/3] max-h-32 overflow-hidden rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8]"
+                    className="relative aspect-[4/3] max-h-32 overflow-hidden rounded-[14px] border border-black/[0.06] bg-[#fafaf8]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={image} alt={`Preview ${index + 1}`} className="h-full w-full object-cover" />
                     {index === 0 ? (
-                      <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#009b3a] px-2 py-1 text-[10px] font-semibold text-white shadow-sm">
+                      <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#17201b] px-2 py-1 text-[13px] font-semibold text-[#f6f6f3]">
                         <Star className="size-3 fill-current" />Capa
                       </span>
                     ) : null}
-                    <div className="absolute inset-x-2 bottom-2 flex items-center justify-end gap-1 rounded-lg bg-black/55 p-1 backdrop-blur-sm">
+                    <div className="absolute inset-x-2 bottom-2 flex items-center justify-end gap-1 rounded-lg bg-black/55 p-1">
                       <button type="button" onClick={() => moveSelectedImage(index, 0)} disabled={index === 0} aria-label={`Definir imagem ${index + 1} como capa`} title="Definir como capa" className="flex size-7 items-center justify-center rounded-md text-white hover:bg-white/15 disabled:opacity-35">
                         <Star className="size-3.5" />
                       </button>
@@ -842,10 +842,10 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-5 text-center">
-                <Images className="size-8 text-[#8B95A1]" />
-                <p className="mt-3 text-sm font-medium text-[#4B5563]">Nenhuma foto selecionada</p>
-                <p className="mt-1 text-sm text-[#7B8491]">As imagens reais aparecerão aqui antes da publicação.</p>
+              <div className="flex flex-col items-center justify-center rounded-[14px] border border-black/[0.06] bg-[#fafaf8] px-4 py-5 text-center">
+                <Images className="size-8 text-[#636963]" />
+                <p className="mt-3 text-sm font-medium text-[#636963]">Nenhuma foto selecionada</p>
+                <p className="mt-1 text-sm text-[#636963]">As imagens reais aparecerão aqui antes da publicação.</p>
               </div>
             )}
           </CardContent>
@@ -854,10 +854,10 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
         <div className="grid gap-5">
           <div className="grid gap-6">
             {creationMode === "ai" ? (
-            <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+            <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
               <CardHeader className="px-6 py-5">
-                <CardTitle className="text-xl text-[#050505]">{creationMode === "ai" ? "Descrição, áudio e IA" : "Descrição do imóvel"}</CardTitle>
-                <p className="text-sm text-[#6B7280]">
+                <CardTitle className="text-xl text-[#17201b]">{creationMode === "ai" ? "Descrição, áudio e IA" : "Descrição do imóvel"}</CardTitle>
+                <p className="text-sm text-[#636963]">
                   {creationMode === "ai"
                     ? "Descreva ou grave os pontos principais. A IA transforma isso em um anúncio revisável."
                     : "Escreva a descrição do imóvel diretamente, com os detalhes que deseja publicar."}
@@ -868,7 +868,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                   value={aiContext}
                   onChange={(event) => setAiContext(event.target.value)}
                   placeholder="Descreva o imóvel em texto livre. Cada nova informação melhora a mesma prévia."
-                  className="min-h-40 rounded-[1.25rem] border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]"
+                  className="min-h-40 rounded-[14px] border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]"
                 />
 
                 {creationMode === "ai" ? (
@@ -877,13 +877,13 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                     type="button"
                     variant="ghost"
                     onClick={handleAudioDescription}
-                    className="h-10 rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] hover:bg-white hover:text-[#050505] disabled:opacity-60"
+                    className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b] disabled:opacity-60"
                   >
                     <AudioLines className="size-4" />
                     {isRecordingAudio ? "Parar" : "Áudio"}
                   </Button>
 
-                  <label className="inline-flex h-10 cursor-pointer items-center justify-start gap-2 rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] transition-colors hover:bg-white hover:text-[#050505]">
+                  <label className="inline-flex h-10 cursor-pointer items-center justify-start gap-2 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] transition-colors hover:bg-white hover:text-[#17201b]">
                     <input
                       type="file"
                       accept="audio/*"
@@ -900,7 +900,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                   <Button
                     onClick={handleGenerateAd}
                     disabled={isGenerating || hasReachedLimit || isPlanBlocked}
-                    className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30 disabled:opacity-60"
+                    className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e] disabled:opacity-60"
                   >
                     {isGenerating ? <Spinner className="size-4 text-white" /> : <Sparkles className="size-4" />}
                     {isGenerating ? "Atualizando..." : hasGenerated ? "Atualizar agora" : "Gerar primeira prévia"}
@@ -909,7 +909,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                 ) : null}
 
                 {creationMode === "ai" && audioFile ? (
-                  <div className="grid gap-3 rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3 text-sm text-[#5F6B7A]">
+                  <div className="grid gap-3 rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3 text-sm text-[#636963]">
                     <p>{audioFile.name}</p>
                     {audioPreviewUrl ? (
                       <audio controls src={audioPreviewUrl} className="w-full">
@@ -923,9 +923,9 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
             ) : null}
 
             {(creationMode === "manual" || hasGenerated) ? (
-            <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+            <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
               <CardHeader className="px-6 py-5">
-                <CardTitle className="text-xl text-[#050505]">{creationMode === "manual" ? "Dados do imóvel" : "Revisão do imóvel"}</CardTitle>
+                <CardTitle className="text-xl text-[#17201b]">{creationMode === "manual" ? "Dados do imóvel" : "Revisão do imóvel"}</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-4 p-5 pt-0">
                 <div className="grid gap-4 md:grid-cols-2">
@@ -934,7 +934,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                       value={title}
                       onChange={(event) => setTitle(event.target.value)}
                       placeholder="Ex.: Apartamento com varanda no Jardins"
-                      className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]"
+                      className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]"
                     />
                   </Field>
                   <Field label="Valor">
@@ -944,15 +944,15 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                       onValueChange={(value) => setPrice(value)}
                       placeholder="R$ 500.000,00"
                       aria-label="Valor"
-                      className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]"
+                      className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]"
                     />
                   </Field>
                   <Field label="Tipo">
                     <Select value={propertyType} onValueChange={(value) => setPropertyType(value as PropertyType)}>
-                      <SelectTrigger className="h-10 w-full rounded-xl border-black/[0.06] bg-white/80 text-[#050505]">
+                      <SelectTrigger className="h-10 w-full rounded-xl border-black/[0.06] bg-white text-[#17201b]">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="border-black/[0.06] bg-white text-[#111111]">
+                      <SelectContent className="border-black/[0.06] bg-white text-[#17201b]">
                         <SelectItem value="Apartamento">Apartamento</SelectItem>
                         <SelectItem value="Casa">Casa</SelectItem>
                         <SelectItem value="Comercial">Comercial</SelectItem>
@@ -965,10 +965,10 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                   </Field>
                   <Field label="Finalidade">
                     <Select value={propertyPurpose} onValueChange={(value) => setPropertyPurpose(value as PropertyPurpose)}>
-                      <SelectTrigger className="h-10 w-full rounded-xl border-black/[0.06] bg-white/80 text-[#050505]">
+                      <SelectTrigger className="h-10 w-full rounded-xl border-black/[0.06] bg-white text-[#17201b]">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="border-black/[0.06] bg-white text-[#111111]">
+                      <SelectContent className="border-black/[0.06] bg-white text-[#17201b]">
                         <SelectItem value="Venda">Venda</SelectItem>
                         <SelectItem value="Locação">Locação</SelectItem>
                       </SelectContent>
@@ -976,10 +976,10 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                   </Field>
                   <Field label="Status">
                     <Select disabled={Boolean(captureContext)} value={publishStatus} onValueChange={(value) => setPublishStatus(value as PublishStatus)}>
-                      <SelectTrigger className="h-10 w-full rounded-xl border-black/[0.06] bg-white/80 text-[#050505]">
+                      <SelectTrigger className="h-10 w-full rounded-xl border-black/[0.06] bg-white text-[#17201b]">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="border-black/[0.06] bg-white text-[#111111]">
+                      <SelectContent className="border-black/[0.06] bg-white text-[#17201b]">
                         <SelectItem value="Publicado">Publicado</SelectItem>
                         <SelectItem value="Rascunho">Rascunho</SelectItem>
                       </SelectContent>
@@ -993,9 +993,9 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                         onValueChange={setCep}
                         placeholder="00000-000"
                         aria-label="CEP do imóvel"
-                        className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]"
+                        className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]"
                       />
-                      <Button type="button" variant="ghost" onClick={() => void applyNewPropertyCep()} disabled={isLoadingCep} className="h-10 shrink-0 rounded-xl border border-black/[0.06] bg-white/80 px-3 text-[#4B5563]">
+                      <Button type="button" variant="ghost" onClick={() => void applyNewPropertyCep()} disabled={isLoadingCep} className="h-10 shrink-0 rounded-xl border border-black/[0.06] bg-white px-3 text-[#636963]">
                         {isLoadingCep ? "Buscando..." : "Buscar CEP"}
                       </Button>
                     </div>
@@ -1005,7 +1005,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                       value={city}
                       onChange={(event) => setCity(event.target.value)}
                       placeholder="São Paulo"
-                      className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]"
+                      className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]"
                     />
                   </Field>
                   <Field label="Bairro">
@@ -1013,26 +1013,26 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                       value={neighborhood}
                       onChange={(event) => setNeighborhood(event.target.value)}
                       placeholder="Jardins"
-                      className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]"
+                      className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]"
                     />
                   </Field>
                   <Field label="Rua / endereço">
-                    <Input value={street} onChange={(event) => setStreet(event.target.value)} placeholder="Rua e logradouro" className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+                    <Input value={street} onChange={(event) => setStreet(event.target.value)} placeholder="Rua e logradouro" className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
                   </Field>
                   <Field label="Número">
-                    <Input value={addressNumber} onChange={(event) => setAddressNumber(event.target.value)} placeholder="Número" className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+                    <Input value={addressNumber} onChange={(event) => setAddressNumber(event.target.value)} placeholder="Número" className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
                   </Field>
                   <Field label="Complemento">
-                    <Input value={addressComplement} onChange={(event) => setAddressComplement(event.target.value)} placeholder="Apartamento, bloco..." className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+                    <Input value={addressComplement} onChange={(event) => setAddressComplement(event.target.value)} placeholder="Apartamento, bloco..." className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
                   </Field>
                   <Field label="Estado / UF">
-                    <Input value={state} onChange={(event) => setState(event.target.value.toUpperCase().slice(0, 2))} placeholder="RS" className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+                    <Input value={state} onChange={(event) => setState(event.target.value.toUpperCase().slice(0, 2))} placeholder="RS" className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
                   </Field>
                   <Field label="Área privativa (m²)">
-                    <StructuredInput kind="decimal" value={privateArea} onValueChange={setPrivateArea} aria-label="Área privativa em metros quadrados" className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505]" />
+                    <StructuredInput kind="decimal" value={privateArea} onValueChange={setPrivateArea} aria-label="Área privativa em metros quadrados" className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
                   </Field>
                   <Field label="Proprietário">
-                    <Input value={ownerName} onChange={(event) => setOwnerName(event.target.value)} placeholder="Nome do proprietário" className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+                    <Input value={ownerName} onChange={(event) => setOwnerName(event.target.value)} placeholder="Nome do proprietário" className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
                   </Field>
                 </div>
 
@@ -1045,7 +1045,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                         ? "Descreva os principais diferenciais do imóvel..."
                         : "Revise a descrição gerada pela IA antes de publicar."
                     }
-                    className="min-h-32 rounded-[1.25rem] border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]"
+                    className="min-h-32 rounded-[14px] border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]"
                   />
                 </Field>
 
@@ -1055,46 +1055,46 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                   <CounterCard label="Vagas" value={parking} onChange={setParking} />
                 </div>
 
-                <div className="grid gap-3 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm text-[#5F6B7A]" data-testid="property-publication-field-guide">
-                  <p><span className="font-semibold text-[#050505]">Cadastro:</span> você pode salvar um rascunho apenas com título e tipo e completar os demais dados depois.</p>
-                  <p><span className="font-semibold text-[#050505]">Catálogo:</span> exige título, valor e cidade; a publicação também valida o CRECI da conta.</p>
-                  <p><span className="font-semibold text-[#050505]">Marketplace:</span> adicionalmente exige bairro, área, finalidade, tipo, características compatíveis, descrição com pelo menos {PROPERTY_PUBLICATION_STANDARDS.marketplace.minimumDescriptionCharacters} caracteres e de {PROPERTY_PUBLICATION_STANDARDS.marketplace.minimumPhotos} a {PROPERTY_PUBLICATION_STANDARDS.marketplace.maximumPhotos} fotos válidas.</p>
+                <div className="grid gap-3 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm text-[#636963]" data-testid="property-publication-field-guide">
+                  <p><span className="font-semibold text-[#17201b]">Cadastro:</span> você pode salvar um rascunho apenas com título e tipo e completar os demais dados depois.</p>
+                  <p><span className="font-semibold text-[#17201b]">Catálogo:</span> exige título, valor e cidade; a publicação também valida o CRECI da conta.</p>
+                  <p><span className="font-semibold text-[#17201b]">Marketplace:</span> adicionalmente exige bairro, área, finalidade, tipo, características compatíveis, descrição com pelo menos {PROPERTY_PUBLICATION_STANDARDS.marketplace.minimumDescriptionCharacters} caracteres e de {PROPERTY_PUBLICATION_STANDARDS.marketplace.minimumPhotos} a {PROPERTY_PUBLICATION_STANDARDS.marketplace.maximumPhotos} fotos válidas.</p>
                 </div>
               </CardContent>
             </Card>
             ) : null}
 
             {publishFeedback && !hasGenerated ? (
-              <p className="rounded-xl border border-[#009b3a]/15 bg-[#eef9f1] px-4 py-3 text-sm text-[#08752f]">
+              <p className="rounded-xl border border-[#138a3e]/15 bg-[#eef9f1] px-4 py-3 text-sm text-[#08752f]">
                 {publishFeedback}
               </p>
             ) : null}
           </div>
         </div>
 
-        <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="text-xl text-[#050505]">
+              <CardTitle className="text-xl text-[#17201b]">
                 {isGenerating ? "Gerando seu anúncio..." : "Preview do anúncio"}
               </CardTitle>
             </CardHeader>
             <CardContent className="p-5 pt-0">
               {isGenerating && !hasGenerated ? (
-                <div className="flex min-h-56 flex-col items-center justify-center rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] text-center">
-                  <Spinner className="size-6 text-[#009b3a]" />
-                  <p className="mt-4 text-base font-medium text-[#050505]">Gerando sua prévia...</p>
-                  <p className="mt-2 text-sm text-[#6B7280]">
+                <div className="flex min-h-56 flex-col items-center justify-center rounded-[14px] border border-black/[0.06] bg-[#fafaf8] text-center">
+                  <Spinner className="size-6 text-[#138a3e]" />
+                  <p className="mt-4 text-base font-medium text-[#17201b]">Gerando sua prévia...</p>
+                  <p className="mt-2 text-sm text-[#636963]">
                     A IA está usando tudo o que você já enviou para enriquecer o mesmo draft.
                   </p>
                 </div>
               ) : !hasPreviewData ? (
-                <div className="flex min-h-56 flex-col items-center justify-center rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] px-4 text-center">
-                  <Images className="size-9 text-[#8B95A1]" />
-                  <p className="mt-3 text-sm font-medium text-[#4B5563]">Envie qualquer contexto para visualizar a prévia do imóvel.</p>
+                <div className="flex min-h-56 flex-col items-center justify-center rounded-[14px] border border-black/[0.06] bg-[#fafaf8] px-4 text-center">
+                  <Images className="size-9 text-[#636963]" />
+                  <p className="mt-3 text-sm font-medium text-[#636963]">Envie qualquer contexto para visualizar a prévia do imóvel.</p>
                 </div>
               ) : (
                 <div className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
-                  <div className="relative aspect-[4/3] max-h-80 overflow-hidden rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8]">
+                  <div className="relative aspect-[4/3] max-h-80 overflow-hidden rounded-[14px] border border-black/[0.06] bg-[#fafaf8]">
                     {previewImages[0] ? (
                       <>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1102,28 +1102,28 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                       </>
                     ) : (
                       <div className="flex h-full flex-col items-center justify-center px-4 text-center">
-                        <Images className="size-9 text-[#8B95A1]" />
-                        <p className="mt-3 text-sm font-medium text-[#4B5563]">Preview sem foto</p>
-                        <p className="mt-1 text-sm text-[#7B8491]">Selecione imagens para visualizar o anúncio.</p>
+                        <Images className="size-9 text-[#636963]" />
+                        <p className="mt-3 text-sm font-medium text-[#636963]">Preview sem foto</p>
+                        <p className="mt-1 text-sm text-[#636963]">Selecione imagens para visualizar o anúncio.</p>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex flex-col justify-between gap-5 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <div className="flex flex-col justify-between gap-5 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <div>
-                      <p className="text-[11px] uppercase tracking-[0.24em] text-[#009b3a]">{hasGenerated ? "Anúncio gerado com IA" : "Anúncio manual"}</p>
+                      <p className="text-[13px] text-[#138a3e]">{hasGenerated ? "Anúncio gerado com IA" : "Anúncio manual"}</p>
                       {isGenerating ? (
-                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#009b3a]/20 bg-[#009b3a]/10 px-3 py-1 text-xs text-[#009b3a]">
+                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1 text-[13px] text-[#138a3e]">
                           <Spinner className="size-3" />
                           Atualizando prévia
                         </div>
                       ) : null}
-                      <h3 className="mt-3 text-2xl font-semibold text-[#050505]">{previewTitle}</h3>
-                      <p className="mt-2 text-sm text-[#6B7280]">
+                      <h3 className="mt-3 text-2xl font-semibold text-[#17201b]">{previewTitle}</h3>
+                      <p className="mt-2 text-sm text-[#636963]">
                         {previewLocation}
                       </p>
-                      <p className="mt-4 text-2xl font-semibold text-[#050505]">{previewPrice}</p>
-                      <p className="mt-5 text-sm leading-7 text-[#5F6B7A]">
+                      <p className="mt-4 text-2xl font-semibold text-[#17201b]">{previewPrice}</p>
+                      <p className="mt-5 text-sm leading-7 text-[#636963]">
                         {previewDescription}
                       </p>
                     </div>
@@ -1140,7 +1140,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                         {aiHighlights.map((highlight) => (
                           <span
                             key={highlight}
-                            className="rounded-full border border-[#009b3a]/20 bg-[#009b3a]/10 px-3 py-1 text-xs text-[#009b3a]"
+                            className="rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1 text-[13px] text-[#138a3e]"
                           >
                             {highlight}
                           </span>
@@ -1152,7 +1152,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                       <Button
                         onClick={handlePublishToCatalog}
                         disabled={isPublished || hasReachedLimit || isPlanBlocked || isSubmitting}
-                        className="h-11 w-full rounded-xl bg-[#009b3a] text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30 disabled:opacity-70"
+                        className="h-11 w-full rounded-xl bg-[#17201b] text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e] disabled:opacity-70"
                       >
                         <ArrowUpFromLine className="size-4" />
                         {isPublished
@@ -1161,7 +1161,7 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
                             ? publishStatus === "Publicado" ? "Publicando..." : "Salvando..."
                             : publishStatus === "Publicado" ? "Publicar no catálogo" : "Salvar rascunho"}
                       </Button>
-                      {publishFeedback && <p className="mt-3 text-sm text-[#009b3a]">{publishFeedback}</p>}
+                      {publishFeedback && <p className="mt-3 text-sm text-[#138a3e]">{publishFeedback}</p>}
                     </div>
                   </div>
                 </div>
@@ -1178,10 +1178,10 @@ export function BrokerNewPropertyPage({ captureContext }: { captureContext?: Cap
 
 function PropertyCreationChoice({ onChoose }: { onChoose: (mode: CreationMode) => void }) {
   return (
-    <section className="rounded-[1.75rem] border border-black/[0.06] bg-white/90 p-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
-      <p className="text-[11px] uppercase tracking-[0.24em] text-[#7B8491]">Novo imóvel</p>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#050505]">Como você quer criar este imóvel?</h2>
-      <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6B7280]">
+    <section className="rounded-[14px] border border-black/[0.06] bg-white p-6">
+      <p className="text-[13px] text-[#636963]">Novo imóvel</p>
+      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#17201b]">Como você quer criar este imóvel?</h2>
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-[#636963]">
         Escolha o melhor ponto de partida. Você sempre poderá revisar antes de publicar.
       </p>
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -1223,13 +1223,13 @@ function CreationOption({
     <button
       type="button"
       onClick={onClick}
-      className="group min-h-52 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5 text-left transition-colors hover:border-[#009b3a]/30 hover:bg-[#009b3a]/[0.06]"
+      className="group min-h-52 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5 text-left transition-colors hover:border-[#138a3e]/30 hover:bg-[#138a3e]/[0.06]"
     >
-      <div className="flex size-12 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+      <div className="flex size-12 items-center justify-center rounded-[14px] border border-transparent bg-[#eef0ec] text-[#17201b]">
         <Icon className="size-5" />
       </div>
-      <h3 className="mt-5 text-xl font-semibold text-[#050505]">{title}</h3>
-      <p className="mt-3 text-sm leading-6 text-[#6B7280]">{description}</p>
+      <h3 className="mt-5 text-xl font-semibold text-[#17201b]">{title}</h3>
+      <p className="mt-3 text-sm leading-6 text-[#636963]">{description}</p>
     </button>
   )
 }
@@ -1278,16 +1278,16 @@ function ImportPropertyPanel({
   void ImportStatusBadge
 
   return (
-    <section className="rounded-[1.75rem] border border-black/[0.06] bg-white/90 p-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+    <section className="rounded-[14px] border border-black/[0.06] bg-white p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#7B8491]">Importar imóveis</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#050505]">Escolha uma origem</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6B7280]">
+          <p className="text-[13px] text-[#636963]">Importar imóveis</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#17201b]">Escolha uma origem</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#636963]">
             Use XML, URL de XML, link do anúncio ou imagem para chegar sempre na mesma prévia revisável.
           </p>
         </div>
-        <Button type="button" variant="ghost" onClick={onBack} className="h-10 rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]">
+        <Button type="button" variant="ghost" onClick={onBack} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]">
           Voltar
         </Button>
       </div>
@@ -1312,35 +1312,35 @@ function XmlImportPreview({
   onConfirmImport: () => void | Promise<void>
 }) {
   return (
-    <div className="mt-6 grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+    <div className="mt-6 grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold text-[#050505]">Preview da importação</h3>
-          <p className="mt-1 text-sm text-[#6B7280]">
-            {summary.total} encontrados · {summary.ready} prontos · {summary.needsReview} para revisar · {summary.invalid} inválidos
+          <h3 className="text-lg font-semibold text-[#17201b]">Preview da importação</h3>
+          <p className="mt-1 text-sm text-[#636963]">
+            {summary.total} encontrados, {summary.ready} prontos, {summary.needsReview} para revisar, {summary.invalid} inválidos
           </p>
         </div>
-        <Button type="button" onClick={() => void onConfirmImport()} disabled={isImporting || summary.ready + summary.needsReview === 0} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633] disabled:opacity-60">
+        <Button type="button" onClick={() => void onConfirmImport()} disabled={isImporting || summary.ready + summary.needsReview === 0} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e] disabled:opacity-60">
           {isImporting ? "Importando..." : "Confirmar importação"}
         </Button>
       </div>
       <div className="grid gap-3">
         {preview.slice(0, 12).map((property, index) => (
-          <div key={`${property.title}-${index}`} className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] p-3">
+          <div key={`${property.title}-${index}`} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-3">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-medium text-[#050505]">{property.title || "Imóvel sem título"}</p>
-                <p className="mt-1 text-sm text-[#6B7280]">{[property.neighborhood, property.city].filter(Boolean).join(", ") || "Localização pendente"}</p>
+                <p className="font-medium text-[#17201b]">{property.title || "Imóvel sem título"}</p>
+                <p className="mt-1 text-sm text-[#636963]">{[property.neighborhood, property.city].filter(Boolean).join(", ") || "Localização pendente"}</p>
               </div>
               <ImportStatusBadge status={property.status} />
             </div>
-            <p className="mt-2 text-sm text-[#5F6B7A]">{property.price || "Preço pendente"}</p>
-            {property.issues.length > 0 ? <p className="mt-2 text-xs text-[#7B8491]">Revisar: {property.issues.join(", ")}</p> : null}
+            <p className="mt-2 text-sm text-[#636963]">{property.price || "Preço pendente"}</p>
+            {property.issues.length > 0 ? <p className="mt-2 text-[13px] text-[#636963]">Revisar: {property.issues.join(", ")}</p> : null}
           </div>
         ))}
       </div>
       {report ? (
-        <div className="rounded-[1rem] border border-[#009b3a]/20 bg-[#009b3a]/10 px-4 py-3 text-sm text-[#009b3a]">
+        <div className="rounded-[12px] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#138a3e]">
           Importados: {report.imported}. Duplicados ignorados: {report.duplicates}. Com erro: {report.errors}.
         </div>
       ) : null}
@@ -1353,7 +1353,7 @@ function ImportStatusBadge({ status }: { status: ParsedXmlProperty["status"] }) 
     status === "ready" ? "Pronto para importar" : status === "needs_review" ? "Precisa revisar" : "Inválido"
 
   return (
-    <span className="rounded-full border border-black/[0.06] bg-white/80 px-3 py-1 text-xs text-[#5F6B7A]">
+    <span className="rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] text-[#636963]">
       {label}
     </span>
   )
@@ -1368,7 +1368,7 @@ function Field({
 }) {
   return (
     <label className="grid gap-2">
-      <span className="text-sm font-medium text-[#5F6B7A]">{label}</span>
+      <span className="text-sm font-medium text-[#636963]">{label}</span>
       {children}
     </label>
   )
@@ -1384,25 +1384,25 @@ function CounterCard({
   onChange: (value: number) => void
 }) {
   return (
-    <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-      <p className="text-sm font-medium text-[#5F6B7A]">{label}</p>
+    <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+      <p className="text-sm font-medium text-[#636963]">{label}</p>
       <div className="mt-4 flex items-center justify-between gap-3">
         <Button
           type="button"
           variant="ghost"
           size="icon"
           onClick={() => onChange(Math.max(0, value - 1))}
-          className="h-9 w-9 rounded-xl border border-black/[0.06] bg-white/80 text-[#5F6B7A] hover:bg-white hover:text-[#050505]"
+          className="h-9 w-9 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white hover:text-[#17201b]"
         >
           -
         </Button>
-        <span className="text-2xl font-semibold text-[#050505]">{value}</span>
+        <span className="text-2xl font-semibold text-[#17201b]">{value}</span>
         <Button
           type="button"
           variant="ghost"
           size="icon"
           onClick={() => onChange(value + 1)}
-          className="h-9 w-9 rounded-xl border border-black/[0.06] bg-white/80 text-[#5F6B7A] hover:bg-white hover:text-[#050505]"
+          className="h-9 w-9 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white hover:text-[#17201b]"
         >
           +
         </Button>
@@ -1413,7 +1413,7 @@ function CounterCard({
 
 function InfoPill({ label }: { label: string }) {
   return (
-    <div className="rounded-full border border-black/[0.06] bg-[#fbfbf8] px-3 py-1.5 text-sm text-[#5F6B7A]">
+    <div className="rounded-full border border-black/[0.06] bg-[#fafaf8] px-3 py-1.5 text-sm text-[#636963]">
       {label}
     </div>
   )

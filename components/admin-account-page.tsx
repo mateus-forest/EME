@@ -120,7 +120,7 @@ function AccountForm() {
         <div
           className={`flex items-center gap-3 rounded-[1.25rem] border px-4 py-3 text-sm ${
             feedbackTone === "success"
-              ? "border-[#cfe8d7] bg-[#eef9f1] text-[#0f7a35]"
+              ? "border-[#cfe8d7] bg-[#e3efe6] text-[#0f6e31]"
               : "border-[#f1c9c9] bg-[#fff5f5] text-[#b42318]"
           }`}
         >
@@ -132,8 +132,8 @@ function AccountForm() {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)]">
         <Card className="rounded-[1.75rem] border-black/[0.06] bg-white py-0 shadow-[0_18px_40px_rgba(15,23,42,0.08)]">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="flex items-center gap-3 text-xl text-[#111111]">
-              <span className="flex size-10 items-center justify-center rounded-2xl border border-[#009b3a]/16 bg-[#eef9f1] text-[#009b3a]">
+            <CardTitle className="flex items-center gap-3 text-xl text-[#17201b]">
+              <span className="flex size-10 items-center justify-center rounded-2xl border border-[#138a3e]/16 bg-[#e3efe6] text-[#138a3e]">
                 <UserRound className="size-4.5" />
               </span>
               Dados da conta
@@ -161,8 +161,8 @@ function AccountForm() {
 
         <Card className="rounded-[1.75rem] border-black/[0.06] bg-white py-0 shadow-[0_18px_40px_rgba(15,23,42,0.08)]">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="flex items-center gap-3 text-xl text-[#111111]">
-              <span className="flex size-10 items-center justify-center rounded-2xl border border-[#009b3a]/16 bg-[#eef9f1] text-[#009b3a]">
+            <CardTitle className="flex items-center gap-3 text-xl text-[#17201b]">
+              <span className="flex size-10 items-center justify-center rounded-2xl border border-[#138a3e]/16 bg-[#e3efe6] text-[#138a3e]">
                 <ShieldCheck className="size-4.5" />
               </span>
               Alterar senha
@@ -178,9 +178,9 @@ function AccountForm() {
 
       <AccountSecuritySection />
 
-      <div className="flex flex-col gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3 text-sm text-[#6B7280]">
-          <span className="flex size-10 items-center justify-center rounded-2xl border border-black/[0.06] bg-white text-[#5F6B7A]">
+      <div className="flex flex-col gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#f6f6f3] p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3 text-sm text-[#636963]">
+          <span className="flex size-10 items-center justify-center rounded-2xl border border-black/[0.06] bg-white text-[#636963]">
             <LockKeyhole className="size-4" />
           </span>
           <p>Mantenha a conta administrativa atualizada para garantir segurança e comunicação operacional.</p>
@@ -189,7 +189,7 @@ function AccountForm() {
         <Button
           type="submit"
           disabled={isSaving || isLoading}
-          className="h-11 rounded-xl bg-[#009b3a] px-5 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/18 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/24"
+          className="h-11 rounded-xl bg-[#138a3e] px-5 text-sm font-semibold text-white shadow-lg shadow-[#138a3e]/18 transition-all hover:bg-[#0f6e31] hover:shadow-[#138a3e]/24"
         >
           {isSaving ? "Salvando..." : "Salvar alterações"}
         </Button>
@@ -211,7 +211,7 @@ type FieldProps = {
 function Field({ id, label, value, onChange, error, placeholder, type = "text" }: FieldProps) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor={id} className="text-sm font-medium text-[#4B5563]">
+      <Label htmlFor={id} className="text-sm font-medium text-[#636963]">
         {label}
       </Label>
       <Input
@@ -220,7 +220,7 @@ function Field({ id, label, value, onChange, error, placeholder, type = "text" }
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-11 rounded-xl border-black/[0.08] bg-white text-[#111111] placeholder:text-[#9AA4B2] focus-visible:ring-[#009b3a]/25"
+        className="h-11 rounded-xl border-black/[0.08] bg-white text-[#17201b] placeholder:text-[#9AA4B2] focus-visible:ring-[#138a3e]/25"
       />
       {error ? <p className="text-xs text-[#b42318]">{error}</p> : null}
     </div>

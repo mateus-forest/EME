@@ -118,20 +118,20 @@ export function AgencyInviteBrokerModal({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         showCloseButton
-        className="max-w-[calc(100%-1.5rem)] rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.98),rgba(11,11,11,0.96))] p-0 text-white shadow-[0_30px_80px_rgba(0,0,0,0.4)] sm:max-w-2xl"
+        className="max-w-[calc(100%-1.5rem)] rounded-[1.75rem] border-[#dfe2dc] bg-white p-0 text-[#17201b] shadow-none sm:max-w-2xl"
       >
         <div className="p-5 sm:p-6">
-          <DialogTitle className="text-2xl font-semibold text-white">Convidar corretor</DialogTitle>
-          <DialogDescription className="mt-2 text-sm leading-6 text-white/55">
+          <DialogTitle className="text-2xl font-semibold text-[#17201b]">Convidar corretor</DialogTitle>
+          <DialogDescription className="mt-2 text-sm leading-6 text-[#636963]">
             Adicione um novo corretor à sua equipe.
           </DialogDescription>
 
           {invitedBrokerName ? (
             <div className="mt-6 grid gap-5">
-              <div className="rounded-[1.5rem] border border-[#00C853]/20 bg-[#00C853]/10 p-5">
-                <p className="text-lg font-semibold text-white">Convite enviado com sucesso</p>
-                <p className="mt-3 text-sm text-white/65">{invitedBrokerName}</p>
-                <div className="mt-4 inline-flex rounded-full border border-[#00C853]/20 bg-[#00C853]/10 px-3 py-1.5 text-sm text-[#69F0AE]">
+              <div className="rounded-[1.5rem] border border-[#138a3e]/20 bg-[#138a3e]/10 p-5">
+                <p className="text-lg font-semibold text-[#17201b]">Convite enviado com sucesso</p>
+                <p className="mt-3 text-sm text-[#636963]">{invitedBrokerName}</p>
+                <div className="mt-4 inline-flex rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1.5 text-sm text-[#0f6e31]">
                   Convite pendente
                 </div>
               </div>
@@ -140,7 +140,7 @@ export function AgencyInviteBrokerModal({
                 <Button
                   type="button"
                   onClick={resetState}
-                  className="h-10 rounded-xl bg-[#00C853] px-5 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30"
+                  className="h-10 rounded-xl bg-[#17201b] px-5 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30"
                 >
                   Convidar outro corretor
                 </Button>
@@ -148,7 +148,7 @@ export function AgencyInviteBrokerModal({
                   type="button"
                   variant="ghost"
                   onClick={() => handleOpenChange(false)}
-                  className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-5 text-white/75 hover:bg-white/[0.08] hover:text-white"
+                  className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-5 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
                 >
                   Fechar
                 </Button>
@@ -194,7 +194,7 @@ export function AgencyInviteBrokerModal({
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="note" className="text-sm font-medium text-white/70">
+                <Label htmlFor="note" className="text-sm font-medium text-[#636963]">
                   Observação interna
                 </Label>
                 <Textarea
@@ -202,11 +202,11 @@ export function AgencyInviteBrokerModal({
                   value={form.note}
                   onChange={(event) => updateField("note", event.target.value)}
                   placeholder="Observações opcionais sobre esse convite"
-                  className="min-h-24 rounded-[1rem] border-white/[0.08] bg-white/[0.04] text-white placeholder:text-white/25 focus-visible:ring-[#00C853]/35"
+                  className="min-h-24 rounded-[1rem] border-[#dfe2dc] bg-[#fafaf8] text-[#17201b] placeholder:text-[#636963] focus-visible:ring-[#138a3e]/35"
                 />
               </div>
 
-              <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4 text-sm leading-6 text-white/60">
+              <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4 text-sm leading-6 text-[#636963]">
                 <p>Após o envio, o corretor ficará vinculado à sua imobiliária com status pendente.</p>
                 <p className="mt-2">Você poderá ativar, desativar ou excluir esse corretor depois.</p>
               </div>
@@ -222,14 +222,14 @@ export function AgencyInviteBrokerModal({
                   type="button"
                   variant="ghost"
                   onClick={() => handleOpenChange(false)}
-                  className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-5 text-white/75 hover:bg-white/[0.08] hover:text-white"
+                  className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-5 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
                 >
                   Cancelar
                 </Button>
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="h-10 rounded-xl bg-[#00C853] px-5 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30 disabled:opacity-70"
+                  className="h-10 rounded-xl bg-[#17201b] px-5 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30 disabled:opacity-70"
                 >
                   {isSubmitting ? "Enviando convite..." : "Enviar convite"}
                 </Button>
@@ -263,7 +263,7 @@ function Field({
 }: FieldProps) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor={id} className="text-sm font-medium text-white/70">
+      <Label htmlFor={id} className="text-sm font-medium text-[#636963]">
         {label}
       </Label>
       <Input
@@ -272,7 +272,7 @@ function Field({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-11 rounded-xl border-white/[0.08] bg-white/[0.04] text-white placeholder:text-white/25 focus-visible:ring-[#00C853]/35"
+        className="h-11 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b] placeholder:text-[#636963] focus-visible:ring-[#138a3e]/35"
       />
       {error ? <p className="text-xs text-[#ff8a80]">{error}</p> : null}
     </div>

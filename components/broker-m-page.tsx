@@ -137,7 +137,7 @@ export function BrokerMPage() {
         },
         ...current,
       ].slice(0, 5))
-      setFeedback(data?.creditsUsed ? `${formatAssistantAction(data?.action || actionType)} · -${data.creditsUsed} crédito IA` : "")
+      setFeedback(data?.creditsUsed ? `${formatAssistantAction(data?.action || actionType)}, -${data.creditsUsed} crédito IA` : "")
     } catch (caughtError) {
       setFeedback(caughtError instanceof Error ? caughtError.message : "Não foi possível acionar o Assessor EME.")
     } finally {
@@ -203,14 +203,14 @@ export function BrokerMPage() {
   return (
     <BrokerPageShell title="Assessor EME">
       <div className="grid min-w-0 gap-5">
-        <section className="min-w-0 rounded-[1.75rem] border border-black/[0.06] bg-white/90 p-5 shadow-[0_18px_60px_rgba(15,23,42,0.06)] sm:p-6">
+        <section className="min-w-0 rounded-[14px] border border-black/[0.06] bg-white p-5 sm:p-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
-              <div className="flex size-12 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+              <div className="flex size-12 items-center justify-center rounded-[14px] border border-transparent bg-[#eef0ec] text-[#17201b]">
                 <Bot className="size-6" />
               </div>
-              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-[#050505] sm:text-3xl">Assistente do corretor</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#6B7280]">
+              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-[#17201b] sm:text-3xl">Assistente do corretor</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#636963]">
                 Use o Assessor EME para criar anúncios, analisar leads, melhorar seu catálogo e pedir tarefas operacionais.
               </p>
             </div>
@@ -219,7 +219,7 @@ export function BrokerMPage() {
                 type="button"
                 variant="ghost"
                 onClick={toggleAssistantEnabled}
-                className="h-10 w-full rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] hover:bg-white hover:text-[#050505] sm:w-auto"
+                className="h-10 w-full rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b] sm:w-auto"
               >
                 {isActive ? "Desativar" : "Ativar"} Assessor EME
               </Button>
@@ -227,7 +227,7 @@ export function BrokerMPage() {
                 type="button"
                 variant="ghost"
                 onClick={requestMoreCredits}
-                className="h-10 w-full rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] hover:bg-white hover:text-[#050505] sm:w-auto"
+                className="h-10 w-full rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b] sm:w-auto"
               >
                 <CreditCard className="size-4" />
                 Solicitar mais créditos
@@ -236,13 +236,13 @@ export function BrokerMPage() {
           </div>
         </section>
 
-        <section className="rounded-[1.5rem] border border-[#009b3a]/16 bg-[#009b3a]/10 p-5">
+        <section className="rounded-[14px] border border-[#138a3e]/16 bg-[#138a3e]/10 p-5">
           <div className="flex items-start gap-3">
-            <Lightbulb className="mt-1 size-5 shrink-0 text-[#009b3a]" />
-            <div className="min-w-0 text-sm leading-7 text-[#5F6B7A]">
-              <p className="font-semibold text-[#050505]">O que posso fazer:</p>
+            <Lightbulb className="mt-1 size-5 shrink-0 text-[#138a3e]" />
+            <div className="min-w-0 text-sm leading-7 text-[#636963]">
+              <p className="font-semibold text-[#17201b]">O que posso fazer:</p>
               <p className="mt-1">• cadastrar leads • cadastrar imóveis em rascunho • buscar imóveis • agendar compromissos • gerar propostas • analisar leads, analytics e financeiro</p>
-              <p className="mt-3 font-semibold text-[#050505]">Exemplos:</p>
+              <p className="mt-3 font-semibold text-[#17201b]">Exemplos:</p>
               <p className="mt-1 break-words">Cadastrar imóvel: apartamento 3 quartos, Centro, Vacaria, R$ 790 mil, venda<br />Buscar imóvel: apartamento até 790 mil<br />Criar proposta: João imóvel 2<br />Minhas notificações</p>
             </div>
           </div>
@@ -250,36 +250,36 @@ export function BrokerMPage() {
 
         <section className="grid min-w-0 gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
           <ResponsiveCollapsibleSection title="Créditos disponíveis" defaultMobileOpen variant="broker">
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-lg text-[#050505]">Créditos disponíveis</CardTitle>
+              <CardTitle className="text-lg text-[#17201b]">Créditos disponíveis</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4 p-5 pt-0">
-              <div className="rounded-[1rem] border border-[#009b3a]/20 bg-[#009b3a]/10 px-4 py-3">
-                <p className="text-sm text-[#009b3a]">Status</p>
-                <p className="mt-1 text-xl font-semibold text-[#050505]">{isActive ? "Ativo" : "Pausado"}</p>
+              <div className="rounded-[12px] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3">
+                <p className="text-sm text-[#138a3e]">Status</p>
+                <p className="mt-1 text-xl font-semibold text-[#17201b]">{isActive ? "Ativo" : "Pausado"}</p>
               </div>
               <div>
-                <p className="break-words text-3xl font-semibold text-[#050505] sm:text-4xl">{credits.balance}</p>
-                <p className="mt-2 text-sm text-[#6B7280]">créditos atuais</p>
-                {credits.balance <= 3 ? <p className="mt-2 text-sm text-[#009b3a]">Créditos baixos. Solicite mais créditos para continuar testando o Assessor EME.</p> : null}
+                <p className="break-words text-3xl font-semibold text-[#17201b] sm:text-4xl">{credits.balance}</p>
+                <p className="mt-2 text-sm text-[#636963]">créditos atuais</p>
+                {credits.balance <= 3 ? <p className="mt-2 text-sm text-[#138a3e]">Créditos baixos. Solicite mais créditos para continuar testando o Assessor EME.</p> : null}
               </div>
-              <div className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3">
-                <p className="text-sm text-[#7B8491]">Usados no mês</p>
-                <p className="mt-1 text-xl font-semibold text-[#050505]">{credits.usedThisMonth}</p>
+              <div className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3">
+                <p className="text-sm text-[#636963]">Usados no mês</p>
+                <p className="mt-1 text-xl font-semibold text-[#17201b]">{credits.usedThisMonth}</p>
               </div>
-              <div className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3">
-                <p className="text-sm text-[#7B8491]">Pacote/plano atual</p>
-                <p className="mt-1 text-xl font-semibold text-[#050505]">{subscription.isUpgraded ? subscription.planName : "Modo avaliação"}</p>
+              <div className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3">
+                <p className="text-sm text-[#636963]">Pacote/plano atual</p>
+                <p className="mt-1 text-xl font-semibold text-[#17201b]">{subscription.isUpgraded ? subscription.planName : "Modo avaliação"}</p>
               </div>
             </CardContent>
           </Card>
           </ResponsiveCollapsibleSection>
 
           <ResponsiveCollapsibleSection title="Ações rápidas" variant="broker">
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-lg text-[#050505]">Ações rápidas</CardTitle>
+              <CardTitle className="text-lg text-[#17201b]">Ações rápidas</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 p-5 pt-0 sm:grid-cols-2 xl:grid-cols-3">
               {quickActions.map((action) => (
@@ -288,7 +288,7 @@ export function BrokerMPage() {
                   type="button"
                   variant="ghost"
                   onClick={() => selectAction(action)}
-                  className={`min-h-12 justify-start rounded-xl border px-4 text-left text-sm ${actionType === action.actionType ? "border-[#009b3a]/25 bg-[#009b3a]/10 text-[#009b3a]" : "border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white hover:text-[#050505]"}`}
+                  className={`min-h-12 justify-start rounded-xl border px-4 text-left text-sm ${actionType === action.actionType ? "border-[#138a3e]/25 bg-[#138a3e]/10 text-[#138a3e]" : "border-black/[0.06] bg-white text-[#636963] hover:bg-white hover:text-[#17201b]"}`}
                 >
                   <Sparkles className="size-4 shrink-0" />
                   {action.label}
@@ -300,10 +300,10 @@ export function BrokerMPage() {
         </section>
 
         <ResponsiveCollapsibleSection title="Comando rápido" variant="broker">
-        <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardHeader className="px-5 py-5">
-            <CardTitle className="text-lg text-[#050505]">Enviar comando</CardTitle>
-            <p className="text-sm text-[#6B7280]">
+            <CardTitle className="text-lg text-[#17201b]">Enviar comando</CardTitle>
+            <p className="text-sm text-[#636963]">
               {selectedAction ? `Ação selecionada: ${selectedAction.label}` : "Faça um pedido livre ao assistente."}
             </p>
           </CardHeader>
@@ -312,22 +312,22 @@ export function BrokerMPage() {
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
               placeholder="Ex: Me ajude a responder um cliente procurando apartamento até 700 mil..."
-              className="min-h-32 resize-none rounded-[1.25rem] border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]"
+              className="min-h-32 resize-none rounded-[14px] border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]"
             />
             <div className="flex flex-wrap items-center gap-3">
               <Button
                 type="button"
                 onClick={sendPrompt}
                 disabled={isSending}
-                className="h-10 w-full rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30 disabled:opacity-60 sm:w-auto"
+                className="h-10 w-full rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e] disabled:opacity-60 sm:w-auto"
               >
                 <Send className="size-4" />
                 {isSending ? "Enviando..." : "Enviar para o Assessor EME"}
               </Button>
-              {feedback ? <p className="text-sm text-[#009b3a]">{feedback}</p> : null}
+              {feedback ? <p className="text-sm text-[#138a3e]">{feedback}</p> : null}
             </div>
             {response ? (
-              <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm leading-7 text-[#5F6B7A]">
+              <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm leading-7 text-[#636963]">
                 {response}
               </div>
             ) : null}
@@ -336,25 +336,25 @@ export function BrokerMPage() {
         </ResponsiveCollapsibleSection>
 
         <ResponsiveCollapsibleSection title="Histórico operacional" variant="broker">
-        <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardContent className="grid gap-3 p-5">
             {history.length > 0 ? (
               history.map((item) => (
-                <div key={item.id} className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+                <div key={item.id} className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
                   <div className="flex min-w-0 items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#050505]">{formatAssistantAction(item.actionType || item.detectedIntent)}</p>
-                      <p className="mt-1 text-xs text-[#7B8491]">{formatAssistantTime(item.createdAt)}</p>
+                      <p className="truncate text-sm font-semibold text-[#17201b]">{formatAssistantAction(item.actionType || item.detectedIntent)}</p>
+                      <p className="mt-1 text-[13px] text-[#636963]">{formatAssistantTime(item.createdAt)}</p>
                     </div>
-                    <span className={item.actionStatus === "error" ? "rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-[10px] text-red-700" : item.actionStatus === "processing" ? "rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] text-amber-700" : "rounded-full border border-[#009b3a]/16 bg-[#009b3a]/10 px-2 py-0.5 text-[10px] text-[#009b3a]"}>
+                    <span className={item.actionStatus === "error" ? "rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-[13px] text-red-700" : item.actionStatus === "processing" ? "rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[13px] text-amber-700" : "rounded-full border border-[#138a3e]/16 bg-[#138a3e]/10 px-2 py-0.5 text-[13px] text-[#138a3e]"}>
                       {item.actionStatus === "error" ? "Atenção" : item.actionStatus === "processing" ? "Em andamento" : "Concluído"}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs text-[#009b3a]">-{item.creditsUsed ?? 1} crédito IA</p>
+                  <p className="mt-2 text-[13px] text-[#138a3e]">-{item.creditsUsed ?? 1} crédito IA</p>
                 </div>
               ))
             ) : (
-              <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm text-[#6B7280]">
+              <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm text-[#636963]">
                 Nenhuma ação operacional registrada ainda.
               </div>
             )}
@@ -362,30 +362,30 @@ export function BrokerMPage() {
         </Card>
         </ResponsiveCollapsibleSection>
 
-        <section className="rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+        <section className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
           <div className="flex items-start gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-[14px] border border-transparent bg-[#eef0ec] text-[#17201b]">
               <MessageCircle className="size-5" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-[#050505]">Assessor EME no WhatsApp</h3>
-              <p className="mt-2 text-xl font-semibold text-[#050505]">
+              <h3 className="text-lg font-semibold text-[#17201b]">Assessor EME no WhatsApp</h3>
+              <p className="mt-2 text-xl font-semibold text-[#17201b]">
                 {hasOfficialAssessorNumber ? assessorConfig?.officialNumber : "Canal em preparação"}
               </p>
-              <p className="mt-1 text-sm text-[#009b3a]">
+              <p className="mt-1 text-sm text-[#138a3e]">
                 {hasOfficialAssessorNumber ? `${assessorDisplayName} - ${assessorStatus}` : assessorStatus}
               </p>
-              <p className="mt-2 text-sm leading-7 text-[#6B7280]">
+              <p className="mt-2 text-sm leading-7 text-[#636963]">
                 Use o Assessor EME para pedir tarefas ao sistema, como cadastrar imóvel, procurar imóvel, cadastrar lead, gerar resumo e criar anúncio. O número oficial será exibido quando a configuração administrativa estiver disponível.
               </p>
               {assessorConfig?.internalInstructions ? (
-                <p className="mt-2 text-sm leading-7 text-[#7B8491]">{assessorConfig.internalInstructions}</p>
+                <p className="mt-2 text-sm leading-7 text-[#636963]">{assessorConfig.internalInstructions}</p>
               ) : null}
               {hasOfficialAssessorNumber ? (
                 <Button
                   type="button"
                   asChild
-                  className="mt-4 h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633]"
+                  className="mt-4 h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]"
                 >
                   <a href={`https://wa.me/${assessorConfig?.officialNumber.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">
                     <MessageCircle className="size-4" />
@@ -397,10 +397,10 @@ export function BrokerMPage() {
           </div>
         </section>
 
-        <section className="rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+        <section className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
           <div className="flex items-start gap-3">
-            <Lightbulb className="mt-1 size-5 shrink-0 text-[#009b3a]" />
-            <p className="text-sm leading-7 text-[#6B7280]">
+            <Lightbulb className="mt-1 size-5 shrink-0 text-[#138a3e]" />
+            <p className="text-sm leading-7 text-[#636963]">
               O Assessor EME usa créditos por ação. A compra de créditos ficará conectada ao billing em uma etapa futura.
             </p>
           </div>

@@ -22,15 +22,15 @@ type PaymentNotificationPanelProps = {
 const statusStyles = {
   "em-dia": {
     label: "Pagamento em dia",
-    chip: "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]",
+    chip: "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#138a3e]",
     icon: CheckCircle2,
-    accent: "text-[#69F0AE]",
+    accent: "text-[#138a3e]",
   },
   "vencimento-proximo": {
     label: "Vencimento próximo",
-    chip: "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]",
+    chip: "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#138a3e]",
     icon: Clock3,
-    accent: "text-[#69F0AE]",
+    accent: "text-[#138a3e]",
   },
   "atraso-leve": {
     label: "Atraso leve",
@@ -115,7 +115,7 @@ export function PaymentNotificationPanel({
   return (
     <div className="mb-6 grid gap-4">
       {feedback && (
-        <div className="rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+        <div className="rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#138a3e]">
           {feedback}
         </div>
       )}
@@ -134,7 +134,7 @@ export function PaymentNotificationPanel({
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm uppercase tracking-[0.2em] text-white/40">
+                  <p className="text-sm text-white/40">
                     {isFinancialNotification(primaryNotification) ? entityLabel : "Notificações"}
                   </p>
                   <span
@@ -168,7 +168,7 @@ export function PaymentNotificationPanel({
                 <Button
                   type="button"
                   onClick={() => handleRegularize(primaryNotification.id)}
-                  className="h-9 rounded-xl bg-[#00C853] px-3 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30"
+                  className="h-9 rounded-xl bg-[#138a3e] px-3 text-sm font-semibold text-black shadow-lg shadow-[#138a3e]/20 transition-all hover:bg-[#0f6e31] hover:shadow-[#138a3e]/30"
                 >
                   Regularizar pagamento
                 </Button>
@@ -202,7 +202,7 @@ export function PaymentNotificationPanel({
                 className={`rounded-[1.25rem] border p-4 transition-colors ${
                   notification.lida
                     ? "border-white/[0.08] bg-white/[0.03]"
-                    : "border-[#00C853]/14 bg-[#00C853]/[0.05]"
+                    : "border-[#138a3e]/14 bg-[#138a3e]/[0.05]"
                 }`}
               >
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
@@ -213,7 +213,7 @@ export function PaymentNotificationPanel({
                         {status.label}
                       </span>
                       {!notification.lida && (
-                        <span className="rounded-full border border-[#00C853]/20 bg-[#00C853]/10 px-2.5 py-1 text-[11px] text-[#69F0AE]">
+                        <span className="rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-2.5 py-1 text-[11px] text-[#138a3e]">
                           Não lida
                         </span>
                       )}
@@ -236,7 +236,7 @@ export function PaymentNotificationPanel({
                         type="button"
                         variant="ghost"
                         onClick={() => handleRegularize(notification.id)}
-                        className="h-8.5 rounded-xl border border-[#00C853]/20 bg-[#00C853]/10 px-3 text-xs text-[#69F0AE] hover:bg-[#00C853]/14"
+                        className="h-8.5 rounded-xl border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 text-xs text-[#138a3e] hover:bg-[#138a3e]/14"
                       >
                         Regularizar pagamento
                       </Button>

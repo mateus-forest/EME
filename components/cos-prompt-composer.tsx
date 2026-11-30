@@ -314,14 +314,14 @@ export function CosPromptComposer({
             {attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-black/[0.06] bg-white/92 px-3 py-2 text-sm text-[#273444] shadow-[0_8px_18px_rgba(15,23,42,0.05)]"
+                className="inline-flex max-w-full items-center gap-2 rounded-[14px] border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#273444]"
               >
                 <AttachmentIcon category={attachment.category} className="size-4 shrink-0 text-[#6f7f97]" />
                 <span className="min-w-0 truncate">{attachment.name}</span>
                 <button
                   type="button"
                   onClick={() => setAttachments((current) => current.filter((item) => item.id !== attachment.id))}
-                  className="rounded-full p-0.5 text-[#7a8798] transition-colors hover:bg-black/[0.04] hover:text-[#111111]"
+                  className="rounded-full p-0.5 text-[#7a8798] transition-colors hover:bg-black/[0.04] hover:text-[#17201b]"
                   aria-label={`Remover ${attachment.name}`}
                 >
                   <X className="size-3.5" />
@@ -331,7 +331,7 @@ export function CosPromptComposer({
           </div>
         ) : null}
 
-        <div className="flex min-w-0 items-end gap-2 rounded-[1.05rem] border border-black/[0.06] bg-white/94 px-2 py-1.5 shadow-[0_8px_18px_rgba(15,23,42,0.05)] sm:rounded-[1.2rem] sm:border-black/[0.07] sm:bg-white sm:shadow-[0_10px_22px_rgba(15,23,42,0.06)] sm:gap-2 sm:px-2.5">
+        <div className="flex min-w-0 items-end gap-2 rounded-[1.05rem] border border-black/[0.06] bg-white/94 px-2 py-1.5 sm:rounded-[14px] sm:border-black/[0.07] sm:bg-white sm:shadow-[0_10px_22px_rgba(15,23,42,0.06)] sm:gap-2 sm:px-2.5">
           <DropdownMenu
             open={isMenuOpen}
             onOpenChange={(nextOpen) => {
@@ -345,7 +345,7 @@ export function CosPromptComposer({
                 size="icon"
                 variant="ghost"
                 disabled={disabled || isPreparingAttachments}
-                className="size-9 shrink-0 rounded-full border border-black/[0.05] bg-[#f7f4ef] text-[#5F6B7A] hover:bg-white hover:text-[#050505] disabled:opacity-60 sm:border-black/[0.06] sm:bg-[#fbfbf8]"
+                className="size-9 shrink-0 rounded-full border border-black/[0.05] bg-[#f7f4ef] text-[#636963] hover:bg-white hover:text-[#17201b] disabled:opacity-60 sm:border-black/[0.06] sm:bg-[#fafaf8]"
                 aria-label="Abrir menu de ações do COS"
               >
                 <Paperclip className="size-4" />
@@ -359,15 +359,15 @@ export function CosPromptComposer({
                 setIsMenuOpen(false)
                 setExpandedMenuGroup(null)
               }}
-              className="max-h-[min(24rem,calc(100dvh-6rem))] w-[min(16rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border-black/[0.06] bg-white/95 p-1.5 text-[#050505] shadow-[0_18px_60px_rgba(15,23,42,0.10)] backdrop-blur-xl [scrollbar-color:rgba(100,116,139,0.28)_transparent] [scrollbar-width:thin]"
+              className="max-h-[min(24rem,calc(100dvh-6rem))] w-[min(16rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-[14px] border-black/[0.06] bg-white/95 p-1.5 text-[#17201b] [scrollbar-color:rgba(100,116,139,0.28)_transparent] [scrollbar-width:thin]"
             >
               {onNewConversation ? (
                 <>
                   <DropdownMenuItem
                     onSelect={() => void handleNewConversation()}
-                    className="min-h-8 rounded-lg px-2 py-1.5 text-[13px] text-[#050505] focus:bg-[#f6f7f4]"
+                    className="min-h-8 rounded-lg px-2 py-1.5 text-[13px] text-[#17201b] focus:bg-[#fafaf8]"
                   >
-                    <MessageSquarePlus className="mr-2 size-4 text-[#7B8491]" />
+                    <MessageSquarePlus className="mr-2 size-4 text-[#636963]" />
                     Nova conversa
                   </DropdownMenuItem>
                   <DropdownMenuSeparator className="my-1 bg-black/[0.06]" />
@@ -375,7 +375,7 @@ export function CosPromptComposer({
               ) : null}
               {attachmentOptions.length > 0 ? (
                 <MenuGroup
-                  icon={<Paperclip className="size-4 text-[#7B8491]" />}
+                  icon={<Paperclip className="size-4 text-[#636963]" />}
                   label="Anexar"
                   isExpanded={expandedMenuGroup === "attach"}
                   onToggle={() => toggleMenuGroup("attach")}
@@ -383,7 +383,7 @@ export function CosPromptComposer({
                   {attachmentOptions.map((option) => (
                     <MenuLeaf
                       key={option.id}
-                      icon={<FileText className="size-4 text-[#7B8491]" />}
+                      icon={<FileText className="size-4 text-[#636963]" />}
                       label={option.label}
                       onSelect={() => void handlePickerSelection(option.id)}
                     />
@@ -395,9 +395,9 @@ export function CosPromptComposer({
                 <MenuGroup
                   key={group.id}
                   icon={
-                    group.id === "skills" ? <Sparkles className="size-4 text-[#7B8491]" /> :
-                    group.id === "queries" ? <Search className="size-4 text-[#7B8491]" /> :
-                    <HelpCircle className="size-4 text-[#7B8491]" />
+                    group.id === "skills" ? <Sparkles className="size-4 text-[#636963]" /> :
+                    group.id === "queries" ? <Search className="size-4 text-[#636963]" /> :
+                    <HelpCircle className="size-4 text-[#636963]" />
                   }
                   label={group.label}
                   isExpanded={expandedMenuGroup === group.id}
@@ -426,7 +426,7 @@ export function CosPromptComposer({
               }, 120)
             }}
             placeholder="Fale com o COS..."
-            className="min-h-0 max-h-28 flex-1 resize-none overflow-y-auto border-0 bg-transparent px-1 py-1 text-[15px] leading-6 text-[#111111] shadow-none outline-none placeholder:text-[#7a8798] focus-visible:ring-0"
+            className="min-h-0 max-h-28 flex-1 resize-none overflow-y-auto border-0 bg-transparent px-1 py-1 text-[15px] leading-6 text-[#17201b] shadow-none outline-none placeholder:text-[#7a8798] focus-visible:ring-0"
           />
 
           <Button
@@ -435,8 +435,8 @@ export function CosPromptComposer({
             variant="ghost"
             onClick={() => void handleMicToggle()}
             disabled={disabled || isPreparingAttachments}
-            className={`size-9 shrink-0 rounded-full border border-black/[0.05] bg-[#f7f4ef] text-[#5F6B7A] hover:bg-white hover:text-[#050505] disabled:opacity-60 sm:border-black/[0.06] sm:bg-[#fbfbf8] ${
-              micState === "recording" ? "border-[#009b3a]/30 bg-[#effaf3] text-[#009b3a]" : ""
+            className={`size-9 shrink-0 rounded-full border border-black/[0.05] bg-[#f7f4ef] text-[#636963] hover:bg-white hover:text-[#17201b] disabled:opacity-60 sm:border-black/[0.06] sm:bg-[#fafaf8] ${
+              micState === "recording" ? "border-[#138a3e]/30 bg-[#effaf3] text-[#138a3e]" : ""
             }`}
             aria-label="Gravar áudio para o COS"
           >
@@ -447,7 +447,7 @@ export function CosPromptComposer({
             type="submit"
             size="icon"
             disabled={disabled || isPreparingAttachments}
-            className="size-9 shrink-0 rounded-full bg-[#111111] text-white shadow-none hover:bg-[#050505] disabled:opacity-60"
+            className="size-9 shrink-0 rounded-full bg-[#17201b] text-white shadow-none hover:bg-[#17201b] disabled:opacity-60"
             aria-label="Enviar mensagem ao COS"
           >
             <Send className="size-4" />
@@ -455,7 +455,7 @@ export function CosPromptComposer({
         </div>
 
         <div className="hidden min-h-5 items-center justify-between gap-3 px-1 sm:flex">
-          <p className={`text-xs leading-5 ${micState === "error" ? "text-[#b42318]" : "text-[#6f7f97]"}`}>
+          <p className={`text-[13px] leading-5 ${micState === "error" ? "text-[#b42318]" : "text-[#6f7f97]"}`}>
             {isPreparingAttachments
               ? "Preparando anexos..."
               : micState === "recording"
@@ -497,12 +497,12 @@ function MenuGroup({
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[13px] text-[#050505] transition-colors hover:bg-[#f6f7f4]"
+        className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[13px] text-[#17201b] transition-colors hover:bg-[#fafaf8]"
         aria-expanded={isExpanded}
       >
         {icon}
         <span className="flex-1">{label}</span>
-        {isExpanded ? <ChevronDown className="size-4 text-[#7B8491]" /> : <ChevronRight className="size-4 text-[#7B8491]" />}
+        {isExpanded ? <ChevronDown className="size-4 text-[#636963]" /> : <ChevronRight className="size-4 text-[#636963]" />}
       </button>
       {isExpanded ? <div className="mt-0.5 grid gap-0.5 pl-2.5">{children}</div> : null}
     </div>
@@ -522,7 +522,7 @@ function MenuLeaf({
     <button
       type="button"
       onClick={onSelect}
-      className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[13px] text-[#273444] transition-colors hover:bg-[#f6f7f4]"
+      className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[13px] text-[#273444] transition-colors hover:bg-[#fafaf8]"
     >
       {icon ? icon : <span className="size-4" />}
       <span>{label}</span>

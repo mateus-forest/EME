@@ -171,17 +171,17 @@ function AccountForm() {
       )}
 
       {feedback && (
-        <div className={`flex items-center gap-3 rounded-[1.25rem] border px-4 py-3 text-sm ${feedbackTone === "success" ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]" : "border-[#ff6b6b]/20 bg-[#ff6b6b]/10 text-[#ffb3b3]"}`}>
+        <div className={`flex items-center gap-3 rounded-[1.25rem] border px-4 py-3 text-sm ${feedbackTone === "success" ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]" : "border-[#ff6b6b]/20 bg-[#ff6b6b]/10 text-[#ffb3b3]"}`}>
           <CheckCircle2 className="size-4 shrink-0" />
           <span>{feedback}</span>
         </div>
       )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)]">
-        <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+        <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="flex items-center gap-3 text-xl text-white">
-              <span className="flex size-10 items-center justify-center rounded-2xl border border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]">
+            <CardTitle className="flex items-center gap-3 text-xl text-[#17201b]">
+              <span className="flex size-10 items-center justify-center rounded-2xl border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]">
                 <UserRound className="size-4.5" />
               </span>
               Dados da imobiliária
@@ -189,8 +189,8 @@ function AccountForm() {
           </CardHeader>
           <CardContent className="grid gap-4 p-6 pt-0">
             <div className="grid gap-3">
-              <Label className="text-sm font-medium text-white/70">Logo</Label>
-              <p className="-mt-1 text-xs leading-5 text-white/45">
+              <Label className="text-sm font-medium text-[#636963]">Logo</Label>
+              <p className="-mt-1 text-xs leading-5 text-[#636963]">
                 JPG, PNG ou SVG, até {formatMegabytes(MAX_LOGO_SOURCE_BYTES)} — usado no rodapé das imagens geradas pelo Studio IA.
               </p>
               <div className="flex items-center gap-4">
@@ -201,7 +201,7 @@ function AccountForm() {
                   className="sr-only"
                   onChange={(event) => handleLogoChange(event.target.files?.[0] ?? null)}
                 />
-                <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-white/[0.08] bg-white/[0.04] text-sm text-white/60">
+                <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-[#dfe2dc] bg-[#fafaf8] text-sm text-[#636963]">
                   {logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={logoUrl} alt={companyName} className="h-full w-full object-cover" />
@@ -213,7 +213,7 @@ function AccountForm() {
                   type="button"
                   variant="ghost"
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white"
+                  className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
                 >
                   <Camera className="size-4" />
                   Trocar logo
@@ -229,17 +229,17 @@ function AccountForm() {
               <Field id="cnpj" label="CNPJ" kind="cnpj" value={cnpj} onChange={setCnpj} error={errors.cnpj} placeholder="00.000.000/0000-00" />
               <div className="grid gap-2">
                 <Field id="whatsApp" label="WhatsApp" type="tel" kind="phone" value={whatsApp} onChange={setWhatsApp} error={errors.whatsApp} placeholder="(11) 99999-9999" />
-                <p className="-mt-1 text-xs leading-5 text-white/45">
+                <p className="-mt-1 text-xs leading-5 text-[#636963]">
                   Este número será utilizado para receber contatos, leads e interações relacionadas ao catálogo e aos anúncios da imobiliária.
                 </p>
               </div>
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="brandColor" className="text-sm font-medium text-white/70">
+              <Label htmlFor="brandColor" className="text-sm font-medium text-[#636963]">
                 Cor de destaque do Studio IA
               </Label>
-              <p className="-mt-1 text-xs leading-5 text-white/45">
+              <p className="-mt-1 text-xs leading-5 text-[#636963]">
                 Usada nos ícones, divisórias e preço das imagens geradas para Post Feed e Story.
               </p>
               <div className="flex items-center gap-3">
@@ -248,20 +248,20 @@ function AccountForm() {
                   type="color"
                   value={brandColor || DEFAULT_STUDIO_ACCENT_COLOR}
                   onChange={(event) => setBrandColor(event.target.value)}
-                  className="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-white/[0.08] bg-white/[0.04] p-1"
+                  className="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-[#dfe2dc] bg-[#fafaf8] p-1"
                 />
                 <Input
                   value={brandColor}
                   onChange={(event) => setBrandColor(event.target.value.trim())}
                   placeholder={DEFAULT_STUDIO_ACCENT_COLOR}
-                  className="h-11 rounded-xl border-white/[0.08] bg-white/[0.04] text-white placeholder:text-white/25 focus-visible:ring-[#00C853]/35"
+                  className="h-11 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b] placeholder:text-[#636963] focus-visible:ring-[#138a3e]/35"
                 />
                 {brandColor ? (
                   <Button
                     type="button"
                     variant="ghost"
                     onClick={() => setBrandColor("")}
-                    className="h-11 shrink-0 rounded-xl px-3 text-xs text-white/50 hover:bg-white/[0.06] hover:text-white"
+                    className="h-11 shrink-0 rounded-xl px-3 text-xs text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
                   >
                     Usar padrão
                   </Button>
@@ -271,10 +271,10 @@ function AccountForm() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+        <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="flex items-center gap-3 text-xl text-white">
-              <span className="flex size-10 items-center justify-center rounded-2xl border border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]">
+            <CardTitle className="flex items-center gap-3 text-xl text-[#17201b]">
+              <span className="flex size-10 items-center justify-center rounded-2xl border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]">
                 <ShieldCheck className="size-4.5" />
               </span>
               Alterar senha
@@ -290,15 +290,15 @@ function AccountForm() {
 
       <AccountSecuritySection variant="dark" />
 
-      <div className="flex flex-col gap-4 rounded-[1.5rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.9),rgba(14,14,14,0.86))] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.14)] sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3 text-sm text-white/55">
-          <span className="flex size-10 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-white/70">
+      <div className="flex flex-col gap-4 rounded-[1.5rem] border border-[#dfe2dc] bg-[linear-gradient(180deg,rgba(17,17,17,0.9),rgba(14,14,14,0.86))] p-5 shadow-none sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3 text-sm text-[#636963]">
+          <span className="flex size-10 items-center justify-center rounded-2xl border border-[#dfe2dc] bg-[#fafaf8] text-[#636963]">
             <LockKeyhole className="size-4" />
           </span>
           <p>Mantenha os dados da imobiliária atualizados para garantir segurança e contato correto com os leads.</p>
         </div>
 
-        <Button disabled={isSaving || isLoading} className="h-11 rounded-xl bg-[#00C853] px-5 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30">
+        <Button disabled={isSaving || isLoading} className="h-11 rounded-xl bg-[#17201b] px-5 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30">
           {isSaving ? "Salvando..." : "Salvar alterações"}
         </Button>
       </div>
@@ -320,13 +320,13 @@ type FieldProps = {
 function Field({ id, label, value, onChange, error, placeholder, type = "text", kind }: FieldProps) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor={id} className="text-sm font-medium text-white/70">
+      <Label htmlFor={id} className="text-sm font-medium text-[#636963]">
         {label}
       </Label>
       {kind ? (
-        <StructuredInput kind={kind} id={id} value={value} onValueChange={(nextValue) => onChange(nextValue)} placeholder={placeholder} aria-label={label} className="h-11 rounded-xl border-white/[0.08] bg-white/[0.04] text-white placeholder:text-white/25 focus-visible:ring-[#00C853]/35" />
+        <StructuredInput kind={kind} id={id} value={value} onValueChange={(nextValue) => onChange(nextValue)} placeholder={placeholder} aria-label={label} className="h-11 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b] placeholder:text-[#636963] focus-visible:ring-[#138a3e]/35" />
       ) : (
-        <Input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-11 rounded-xl border-white/[0.08] bg-white/[0.04] text-white placeholder:text-white/25 focus-visible:ring-[#00C853]/35" />
+        <Input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-11 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b] placeholder:text-[#636963] focus-visible:ring-[#138a3e]/35" />
       )}
       {error && <p className="text-xs text-[#ff8a80]">{error}</p>}
     </div>

@@ -984,3 +984,57 @@ html[data-eme-catalog-theme='dark'] .eme-catalog-property-action-secondary:hover
     transition-duration: .001ms !important;
   }
 }
+
+/* Sistema visual premium do EME no Marketplace e no catálogo claros:
+   papel frio, superfícies planas brancas, linhas finas, sem vidro fosco. */
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell {
+  --background: #f6f6f3;
+  --foreground: #17201b;
+  --card: #ffffff;
+  --card-foreground: #17201b;
+  --popover: #ffffff;
+  --popover-foreground: #17201b;
+  --primary: #17201b;
+  --primary-foreground: #f6f6f3;
+  --secondary: #eef0ec;
+  --secondary-foreground: #17201b;
+  --muted: #eef0ec;
+  --muted-foreground: #636963;
+  --accent: #e3efe6;
+  --accent-foreground: #0f6e31;
+  --border: #dfe2dc;
+  --input: #c9cdc7;
+  --ring: #138a3e;
+  --eme-50: #e3efe6;
+  --eme-100: #d3e6d9;
+  --eme-300: #8fc3a0;
+  --eme-500: #138a3e;
+  --eme-600: #0f6e31;
+  --eme-700: #17201b;
+  --surface: #ffffff;
+  --shadow-soft: none;
+  --shadow-float: 0 1px 2px rgba(23, 32, 27, .06);
+  --shadow-glass: 0 12px 32px rgba(23, 32, 27, .08);
+  background: #f6f6f3;
+  font-family: var(--font-eme-portal), 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell .marketplace-page { background: #f6f6f3; }
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell :is(.marketplace-header-glass, .marketplace-panel, [role='dialog'], .marketplace-card, .bg-card, .bg-card\/70, .bg-card\/80, .bg-surface, .bg-surface\/60, .marketplace-field) {
+  background-color: #ffffff;
+  background-image: none;
+  border-color: #dfe2dc;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell :is(.marketplace-card, .marketplace-field) { box-shadow: none; }
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell .marketplace-header-glass { background-color: #f6f6f3; box-shadow: none; border-bottom: 1px solid #dfe2dc; }
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell .marketplace-field:focus-within { border-color: #17201b; box-shadow: none; }
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell :where(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea, select) {
+  border-color: #c9cdc7; background-color: #ffffff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell :where(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea, select):focus-visible {
+  border-color: #17201b !important; box-shadow: none !important;
+}
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell :where(a, button, input, textarea, select):focus-visible { outline: 2px solid #138a3e !important; }
+html:not([data-eme-catalog-theme='dark']) .marketplace-shell.marketplace-popover { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: #dfe2dc; }
+.marketplace-shell .uppercase { text-transform: none; letter-spacing: normal; }

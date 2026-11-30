@@ -42,9 +42,9 @@ export function PartnerSimulator() {
 export function PartnerGuide() {
   const [copied, setCopied] = useState("")
   const rows = [
-    ["Free", "R$ 0", "Sem comissão", "—", "20 imóveis · 30 créditos IA/mês"],
-    ["Pro individual", "R$ 129/mês", "R$ 25,80/mês", "12 meses", "150 imóveis · 500 créditos IA/mês"],
-    ["Scale individual", "R$ 389/mês", "R$ 77,80/mês", "12 meses", "1.000 imóveis · 2.000 créditos IA/mês"],
+    ["Free", "R$ 0", "Sem comissão", "—", "20 imóveis, 30 créditos IA/mês"],
+    ["Pro individual", "R$ 129/mês", "R$ 25,80/mês", "12 meses", "150 imóveis, 500 créditos IA/mês"],
+    ["Scale individual", "R$ 389/mês", "R$ 77,80/mês", "12 meses", "1.000 imóveis, 2.000 créditos IA/mês"],
     ["Corretor conveniado", "R$ 119 nos meses 1–3; depois R$ 129", "R$ 23,80; depois R$ 25,80/mês", "12 meses", "Limites do Pro por conta"],
     ["Equipe: 3–4 acessos", "R$ 119/acesso/mês", "R$ 23,80/acesso/mês", "Comissão: 12 meses; preço: 6 meses", "3 acessos: R$ 357 → comissão R$ 71,40/mês"],
     ["Equipe: 5–9 acessos", "R$ 109/acesso/mês", "R$ 21,80/acesso/mês", "Comissão: 12 meses; preço: 6 meses", "5 acessos: R$ 545 → comissão R$ 109/mês"],
@@ -77,8 +77,8 @@ export function PartnerGuide() {
       </section>
     </div>
     <section className={styles.panel}><h2>Pacotes extras — sem comissão</h2><div className={styles.twoColumns}>
-      <div><h3>Créditos IA • compra avulsa</h3><p>250: R$ 29 · 750: R$ 79 · 1.500: R$ 139 · 3.000: R$ 249.</p></div>
-      <div><h3>Capacidade adicional • mensal</h3><p>100 imóveis: R$ 59 · 250 imóveis: R$ 119 · 500 imóveis: R$ 199.</p></div>
+      <div><h3>Créditos IA • compra avulsa</h3><p>250: R$ 29, 750: R$ 79, 1.500: R$ 139, 3.000: R$ 249.</p></div>
+      <div><h3>Capacidade adicional • mensal</h3><p>100 imóveis: R$ 59, 250 imóveis: R$ 119, 500 imóveis: R$ 199.</p></div>
     </div><p className={styles.note}>Disponíveis a partir do Pro. Preços e funcionamento atuais preservados, sem descontos de equipe sobre extras.</p></section>
     <section className={styles.panel}><h2>O que confirma uma comissão</h2><p>Indicação atribuída e aprovada, contratação elegível e pagamento recebido após descontos, excluindo reembolsos e estornos. Cadastros gratuitos, contas já existentes e adesões apenas informadas não confirmam comissão.</p>
       <p className={styles.note}>Esta primeira versão organiza as indicações e simula valores. Atribuição comercial definitiva, conciliação de pagamentos e repasses ainda dependem da validação do EME. Registrar uma indicação não cria conta, envia convite ou reserva comissão.</p>

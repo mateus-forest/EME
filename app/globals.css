@@ -1043,25 +1043,25 @@
 
 @layer base {
   .broker-portal-scope {
-    --broker-canvas: #f5f7f3;
-    --broker-surface: rgba(255, 255, 255, 0.96);
-    --broker-surface-subtle: #fbfcfa;
-    --broker-surface-inset: #f3f6f2;
+    --broker-canvas: #f6f6f3;
+    --broker-surface: #ffffff;
+    --broker-surface-subtle: #fafaf8;
+    --broker-surface-inset: #eef0ec;
     --broker-surface-muted: var(--broker-surface-inset);
-    --broker-ink: #111714;
-    --broker-muted: #667085;
-    --broker-muted-soft: #8a94a1;
-    --broker-border: rgba(17, 24, 39, 0.065);
-    --broker-border-strong: rgba(17, 24, 39, 0.11);
-    --broker-accent: #009b3a;
-    --broker-accent-strong: #087331;
-    --broker-accent-soft: #edf8f1;
-    --broker-accent-border: rgba(0, 155, 58, 0.18);
-    --broker-radius-sm: 0.875rem;
-    --broker-radius-md: 1rem;
-    --broker-radius-lg: 1.25rem;
-    --broker-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.025), 0 6px 18px rgba(15, 23, 42, 0.025);
-    --broker-shadow-sm: 0 12px 32px rgba(15, 23, 42, 0.045);
+    --broker-ink: #17201b;
+    --broker-muted: #636963;
+    --broker-muted-soft: #636963;
+    --broker-border: #dfe2dc;
+    --broker-border-strong: #c9cdc7;
+    --broker-accent: #138a3e;
+    --broker-accent-strong: #0f6e31;
+    --broker-accent-soft: #e3efe6;
+    --broker-accent-border: rgba(19, 138, 62, 0.28);
+    --broker-radius-sm: 0.625rem;
+    --broker-radius-md: 0.75rem;
+    --broker-radius-lg: 0.875rem;
+    --broker-shadow-xs: none;
+    --broker-shadow-sm: none;
     --broker-shadow: var(--broker-shadow-xs);
     --background: var(--broker-canvas);
     --foreground: var(--broker-ink);
@@ -1069,8 +1069,8 @@
     --card-foreground: var(--broker-ink);
     --popover: #ffffff;
     --popover-foreground: var(--broker-ink);
-    --primary: var(--broker-accent);
-    --primary-foreground: #ffffff;
+    --primary: var(--broker-ink);
+    --primary-foreground: #f6f6f3;
     --secondary: var(--broker-surface-inset);
     --secondary-foreground: var(--broker-ink);
     --muted: var(--broker-surface-inset);
@@ -1091,7 +1091,7 @@
     color-scheme: light;
     color: var(--broker-ink);
     background: var(--broker-canvas);
-    font-family: 'EME Broker Geist', 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-eme-portal), 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
     font-synthesis: none;
   }
@@ -1117,17 +1117,17 @@
     [data-slot='sheet-content']
   ) {
     --background: #ffffff;
-    --foreground: #111714;
+    --foreground: #17201b;
     --popover: #ffffff;
-    --popover-foreground: #111714;
-    --accent: #edf8f1;
-    --accent-foreground: #087331;
-    --muted: #f3f6f2;
-    --muted-foreground: #667085;
-    --border: rgba(17, 24, 39, 0.065);
-    --ring: #009b3a;
+    --popover-foreground: #17201b;
+    --accent: #e3efe6;
+    --accent-foreground: #0f6e31;
+    --muted: #eef0ec;
+    --muted-foreground: #636963;
+    --border: #dfe2dc;
+    --ring: #138a3e;
     color-scheme: light;
-    font-family: 'EME Broker Geist', 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-eme-portal), 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
   * {
@@ -1874,4 +1874,29 @@
   .eme-module-modal-scroll {
     scrollbar-gutter: auto;
   }
+}
+
+/* Botões do portal no sistema premium: pílulas, alvo de 44px, ação principal em tinta. */
+.broker-portal-scope [data-slot='button'],
+body:has(.broker-portal-scope) [data-slot='dialog-content'] [data-slot='button'],
+body:has(.broker-portal-scope) [data-slot='sheet-content'] [data-slot='button'] {
+  border-radius: 999px;
+}
+.broker-portal-scope [data-slot='button']:is([data-size='default'], [data-size='lg'], [data-size='icon'], [data-size='icon-lg']),
+body:has(.broker-portal-scope) [data-slot='dialog-content'] [data-slot='button']:is([data-size='default'], [data-size='lg']) {
+  min-height: 44px;
+}
+.broker-portal-scope [data-slot='button'][data-size='icon'] { min-width: 44px; }
+.broker-portal-scope [data-slot='button'][data-variant='default']:hover { background: var(--broker-accent); }
+.broker-portal-scope [data-slot='card'] { box-shadow: none; border-color: var(--broker-border); border-radius: var(--broker-radius-lg); }
+
+/* Selos sem pílula pastel: o texto basta; o estado aparece pela palavra. */
+.broker-portal-scope [data-slot='badge'] {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--broker-muted) !important;
+  padding-inline: 0;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
 }

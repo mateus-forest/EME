@@ -147,7 +147,7 @@ export function BrokerStudioIaHomePage() {
           actions={
             <Link
               href="/corretor/studio-ia/biblioteca"
-              className="inline-flex h-9 w-fit shrink-0 items-center gap-1.5 rounded-lg border border-black/[0.07] bg-white px-3 text-xs font-semibold text-[#344054] transition-colors hover:bg-[#f7f8f5] hover:text-[#008633] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009b3a]/25"
+              className="inline-flex h-9 w-fit shrink-0 items-center gap-1.5 rounded-lg border border-black/[0.07] bg-white px-3 text-[13px] font-semibold text-[#344054] transition-colors hover:bg-[#fafaf8] hover:text-[#0f6e31] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138a3e]/25"
             >
               Biblioteca
               <ArrowUpRight className="size-4" />
@@ -160,16 +160,16 @@ export function BrokerStudioIaHomePage() {
             const Icon = action.icon
 
             return (
-              <Link key={action.title} href={action.href} className="group min-w-0 rounded-[var(--broker-radius-lg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009b3a]/25">
-                <BrokerSurface as="article" padding="compact" className="flex h-full min-h-[8.25rem] flex-col transition duration-200 group-hover:-translate-y-0.5 group-hover:border-[#009b3a]/16 group-hover:shadow-[0_16px_38px_rgba(15,23,42,0.07)]">
+              <Link key={action.title} href={action.href} className="group min-w-0 rounded-[var(--broker-radius-lg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138a3e]/25">
+                <BrokerSurface as="article" padding="compact" className="flex h-full min-h-[8.25rem] flex-col transition duration-200 group-hover:-translate-y-0.5 group-hover:border-[#138a3e]/16 group-hover:shadow-[0_16px_38px_rgba(15,23,42,0.07)]">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex size-8 items-center justify-center rounded-[0.7rem] border border-[#009b3a]/12 bg-[#eef9f1] text-[#009b3a]">
+                    <div className="flex size-8 items-center justify-center rounded-[0.7rem] border border-transparent bg-[#eef0ec] text-[#17201b]">
                       <Icon className="size-4" />
                     </div>
-                    <ArrowRight className="mt-1 size-4 text-[#B0B7C0] transition group-hover:translate-x-0.5 group-hover:text-[#009b3a]" />
+                    <ArrowRight className="mt-1 size-4 text-[#B0B7C0] transition group-hover:translate-x-0.5 group-hover:text-[#138a3e]" />
                   </div>
-                  <h3 className="mt-3 text-[15px] font-semibold leading-tight text-[#111827]">{action.title}</h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-[1.15rem] text-[#667085]">{action.description}</p>
+                  <h3 className="mt-3 text-[15px] font-semibold leading-tight text-[#17201b]">{action.title}</h3>
+                  <p className="mt-1.5 line-clamp-2 text-[13px] leading-[1.15rem] text-[#636963]">{action.description}</p>
                 </BrokerSurface>
               </Link>
             )
@@ -180,15 +180,15 @@ export function BrokerStudioIaHomePage() {
           <BrokerSurface padding="compact" className="min-w-0 overflow-hidden">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="text-base font-semibold text-[#111827]">Atividade do Estúdio</p>
-                <p className="mt-1 text-xs text-[#667085]">Produção real registrada no período selecionado.</p>
+                <p className="text-base font-semibold text-[#17201b]">Atividade do Estúdio</p>
+                <p className="mt-1 text-[13px] text-[#636963]">Produção real registrada no período selecionado.</p>
               </div>
               <label className="sr-only" htmlFor="studio-activity-period">Período da atividade</label>
               <select
                 id="studio-activity-period"
                 value={period}
                 onChange={(event) => setPeriod(Number(event.target.value) as StudioPeriod)}
-                className="h-9 rounded-lg border border-black/[0.07] bg-white px-3 text-xs font-medium text-[#344054] outline-none focus:border-[#009b3a]/35 focus:ring-2 focus:ring-[#009b3a]/10"
+                className="h-9 rounded-lg border border-black/[0.07] bg-white px-3 text-[13px] font-medium text-[#344054] outline-none focus:border-[#138a3e]/35 focus:ring-2 focus:ring-[#138a3e]/10"
               >
                 {periodOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
@@ -206,32 +206,32 @@ export function BrokerStudioIaHomePage() {
               ))}
             </div>
 
-            <div className="mt-4 h-56 min-w-0 rounded-[1.15rem] border border-black/[0.055] bg-[#fbfcfa] px-2 pb-2 pt-4">
+            <div className="mt-4 h-56 min-w-0 rounded-[12px] border border-black/[0.055] bg-[#fbfcfa] px-2 pb-2 pt-4">
               {isLoading ? (
                 <div className="h-full animate-pulse rounded-xl bg-[#f1f4f1]" />
               ) : error ? (
-                <div className="flex h-full items-center justify-center px-6 text-center text-sm text-[#667085]">{error}</div>
+                <div className="flex h-full items-center justify-center px-6 text-center text-sm text-[#636963]">{error}</div>
               ) : activity.hasActivity ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={activity.chart} margin={{ top: 4, right: 8, left: -24, bottom: 0 }}>
                     <defs>
                       <linearGradient id="studioMaterialsFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#009b3a" stopOpacity={0.24} />
-                        <stop offset="100%" stopColor="#009b3a" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#138a3e" stopOpacity={0.24} />
+                        <stop offset="100%" stopColor="#138a3e" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid vertical={false} stroke="#e8ece8" strokeDasharray="3 4" />
-                    <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#8B95A1", fontSize: 10 }} interval={period === 7 ? 0 : period === 30 ? 4 : 14} />
-                    <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#8B95A1", fontSize: 10 }} />
+                    <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#636963", fontSize: 10 }} interval={period === 7 ? 0 : period === 30 ? 4 : 14} />
+                    <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#636963", fontSize: 10 }} />
                     <Tooltip contentStyle={{ borderRadius: 12, borderColor: "rgba(0,0,0,.07)", boxShadow: "0 12px 30px rgba(15,23,42,.08)", fontSize: 12 }} />
-                    <Area type="monotone" dataKey="materials" name="Materiais" stroke="#009b3a" strokeWidth={2} fill="url(#studioMaterialsFill)" />
+                    <Area type="monotone" dataKey="materials" name="Materiais" stroke="#138a3e" strokeWidth={2} fill="url(#studioMaterialsFill)" />
                     <Area type="monotone" dataKey="campaigns" name="Campanhas" stroke="#344054" strokeWidth={1.5} fill="transparent" />
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
                 <div className="flex h-full flex-col items-center justify-center px-6 text-center">
                   <p className="text-sm font-medium text-[#344054]">Nenhuma atividade neste período</p>
-                  <p className="mt-1 text-xs text-[#8B95A1]">As próximas criações aparecerão aqui automaticamente.</p>
+                  <p className="mt-1 text-[13px] text-[#636963]">As próximas criações aparecerão aqui automaticamente.</p>
                 </div>
               )}
             </div>
@@ -240,10 +240,10 @@ export function BrokerStudioIaHomePage() {
           <BrokerSurface padding="compact" className="min-w-0 overflow-hidden">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-base font-semibold text-[#111827]">Recentes</p>
-                <p className="mt-1 text-xs text-[#667085]">Últimos materiais criados.</p>
+                <p className="text-base font-semibold text-[#17201b]">Recentes</p>
+                <p className="mt-1 text-[13px] text-[#636963]">Últimos materiais criados.</p>
               </div>
-              <Link href="/corretor/studio-ia/biblioteca" className="text-xs font-semibold text-[#008633] hover:text-[#006f2b]">Ver biblioteca</Link>
+              <Link href="/corretor/studio-ia/biblioteca" className="text-[13px] font-semibold text-[#0f6e31] hover:text-[#006f2b]">Ver biblioteca</Link>
             </div>
 
             <div className="mt-3 grid gap-1.5">
@@ -253,11 +253,11 @@ export function BrokerStudioIaHomePage() {
                   <div className="flex-1 space-y-2 py-1"><div className="h-3 w-3/4 rounded bg-[#eef1ee]" /><div className="h-2.5 w-1/2 rounded bg-[#f2f4f2]" /></div>
                 </div>
               )) : error ? (
-                <p className="rounded-xl border border-black/[0.055] bg-[#fbfbf8] p-4 text-sm text-[#667085]">Não foi possível carregar os itens recentes.</p>
+                <p className="rounded-xl border border-black/[0.055] bg-[#fafaf8] p-4 text-sm text-[#636963]">Não foi possível carregar os itens recentes.</p>
               ) : recentCampaigns.length ? (
                 recentCampaigns.map((campaign) => <RecentStudioItem key={campaign.id} campaign={campaign} />)
               ) : (
-                <p className="rounded-xl border border-dashed border-black/[0.08] bg-[#fbfbf8] p-4 text-sm leading-5 text-[#667085]">Nenhum material foi criado ainda.</p>
+                <p className="rounded-xl border border-dashed border-black/[0.08] bg-[#fafaf8] p-4 text-sm leading-5 text-[#636963]">Nenhum material foi criado ainda.</p>
               )}
             </div>
           </BrokerSurface>
@@ -273,11 +273,11 @@ function StudioMetric({ label, value, previousValue, loading }: { label: string;
     : null
 
   return (
-    <div className="min-w-0 rounded-[1rem] border border-black/[0.055] bg-[#fbfbf8] px-3 py-3">
-      <p className="truncate text-[11px] font-medium uppercase tracking-[0.12em] text-[#8B95A1]">{label}</p>
-      {loading ? <div className="mt-2 h-7 w-12 animate-pulse rounded-lg bg-[#e9ede9]" /> : <p className="mt-1.5 text-2xl font-semibold tracking-[-0.04em] text-[#111827]">{value}</p>}
+    <div className="min-w-0 rounded-[12px] border border-black/[0.055] bg-[#fafaf8] px-3 py-3">
+      <p className="truncate text-[13px] font-medium text-[#636963]">{label}</p>
+      {loading ? <div className="mt-2 h-7 w-12 animate-pulse rounded-lg bg-[#e9ede9]" /> : <p className="mt-1.5 text-2xl font-semibold tracking-[-0.04em] text-[#17201b]">{value}</p>}
       {!loading && comparison !== null ? (
-        <p className={`mt-1 text-[10px] ${comparison >= 0 ? "text-[#0a8f3d]" : "text-[#b54708]"}`}>
+        <p className={`mt-1 text-[13px] ${comparison >= 0 ? "text-[#0a8f3d]" : "text-[#b54708]"}`}>
           {comparison > 0 ? "+" : ""}{comparison}% vs. período anterior
         </p>
       ) : null}
@@ -302,14 +302,14 @@ function RecentStudioItem({ campaign }: { campaign: StudioCampaignRecord }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={candidates[0]} alt="" className="h-full w-full object-cover" onError={() => setCandidates((current) => current.slice(1))} />
         ) : (
-          <span className="flex h-full w-full items-center justify-center text-[#8B95A1]"><ImagePlus className="size-4" /></span>
+          <span className="flex h-full w-full items-center justify-center text-[#636963]"><ImagePlus className="size-4" /></span>
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-[#111827] group-hover:text-[#008633]">{campaign.title}</p>
-        <p className="mt-0.5 truncate text-[11px] text-[#667085]">{formatStudioCampaignKind(campaign.kind)} · {formatStudioCampaignDate(campaign.createdAt)}</p>
+        <p className="truncate text-sm font-semibold text-[#17201b] group-hover:text-[#0f6e31]">{campaign.title}</p>
+        <p className="mt-0.5 truncate text-[13px] text-[#636963]">{formatStudioCampaignKind(campaign.kind)}, {formatStudioCampaignDate(campaign.createdAt)}</p>
       </div>
-      <ArrowUpRight className="size-4 shrink-0 text-[#B0B7C0] transition-colors group-hover:text-[#009b3a]" />
+      <ArrowUpRight className="size-4 shrink-0 text-[#B0B7C0] transition-colors group-hover:text-[#138a3e]" />
     </Link>
   )
 }

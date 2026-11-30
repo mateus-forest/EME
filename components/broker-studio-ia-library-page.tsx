@@ -93,11 +93,11 @@ function StatusPill({ status }: { status: StudioCampaignStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium",
+        "inline-flex items-center rounded-full px-2.5 py-1 text-[13px] font-medium",
         tone === "success" && "bg-[#eef9f1] text-[#0a8f3d]",
         tone === "danger" && "bg-[#fff1f1] text-[#c24141]",
         tone === "default" && "bg-[#f1f5f9] text-[#475569]",
-        tone === "muted" && "bg-[#f6f7f9] text-[#667085]",
+        tone === "muted" && "bg-[#f6f7f9] text-[#636963]",
       )}
     >
       {formatStudioCampaignStatus(status)}
@@ -127,7 +127,7 @@ function CampaignCard({ campaign }: { campaign: StudioCampaignRecord }) {
             <img src={coverUrl} alt={formatStudioDisplayText(campaign.title)} loading="lazy" decoding="async" className="h-full w-full object-cover" onError={handleCoverError} />
           ) : (
             <div className="flex h-full items-center justify-center">
-              <div className="flex size-16 items-center justify-center rounded-[1.5rem] border border-[#009b3a]/12 bg-white/80 text-[#009b3a]">
+              <div className="flex size-16 items-center justify-center rounded-[14px] border border-[#138a3e]/12 bg-white text-[#138a3e]">
                 <BookOpen className="size-7" />
               </div>
             </div>
@@ -135,22 +135,22 @@ function CampaignCard({ campaign }: { campaign: StudioCampaignRecord }) {
           <div className="absolute top-2.5 left-2.5">
             <StatusPill status={campaign.status} />
           </div>
-          {isProjectVisualization(campaign) ? <div className="absolute right-2.5 bottom-2.5 max-w-[80%] truncate rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-medium text-[#356047] backdrop-blur">Representação ilustrativa gerada por IA</div> : null}
+          {isProjectVisualization(campaign) ? <div className="absolute right-2.5 bottom-2.5 max-w-[80%] truncate rounded-full bg-white px-2.5 py-1 text-[13px] font-medium text-[#356047]">Representação ilustrativa gerada por IA</div> : null}
         </div>
 
         <CardContent className="grid gap-2 p-3">
           <div className="grid gap-1">
-            <div className="flex min-w-0 items-center gap-1.5 overflow-hidden text-[9px] font-medium uppercase tracking-[0.14em] text-[var(--broker-muted-soft)]">
+            <div className="flex min-w-0 items-center gap-1.5 overflow-hidden text-[13px] font-medium text-[var(--broker-muted-soft)]">
               <span>{formatStudioCampaignKind(campaign.kind)}</span>
               <span className="h-1 w-1 rounded-full bg-[#c7d0db]" />
               <span>{campaign.assets.length} itens</span>
               {campaign.provider ? <><span className="h-1 w-1 shrink-0 rounded-full bg-[#c7d0db]" /><span className="truncate">{formatStudioProvider(campaign.provider)}</span></> : null}
             </div>
             <h3 className="line-clamp-1 text-sm font-semibold leading-5 tracking-tight text-[var(--broker-ink)]">{formatStudioDisplayText(campaign.title)}</h3>
-            <p className="line-clamp-1 text-[11px] leading-4 text-[var(--broker-muted)]">{getCampaignPropertyLabel(campaign)}</p>
+            <p className="line-clamp-1 text-[13px] leading-4 text-[var(--broker-muted)]">{getCampaignPropertyLabel(campaign)}</p>
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-t border-[var(--broker-border)] pt-2 text-[10px] text-[var(--broker-muted-soft)]">
+          <div className="flex items-center justify-between gap-3 border-t border-[var(--broker-border)] pt-2 text-[13px] text-[var(--broker-muted-soft)]">
             <span>{formatStudioCampaignDate(campaign.createdAt)}</span>
             <span>v{campaign.version}</span>
           </div>
@@ -255,10 +255,10 @@ export function BrokerStudioIaLibraryPage() {
                   variant="ghost"
                   onClick={() => setActiveFilter(filter.key)}
                   className={cn(
-                    "h-8 shrink-0 rounded-full border px-3 text-xs",
+                    "h-8 shrink-0 rounded-full border px-3 text-[13px]",
                     isActive
-                      ? "border-[#009b3a]/18 bg-[#eef9f1] text-[#0a8f3d] hover:bg-[#e7f6ec]"
-                      : "border-black/[0.06] bg-white text-[#667085] hover:bg-[#f8faf8] hover:text-[#050505]",
+                      ? "border-[#138a3e]/18 bg-[#eef9f1] text-[#0a8f3d] hover:bg-[#e7f6ec]"
+                      : "border-black/[0.06] bg-white text-[#636963] hover:bg-[#fafaf8] hover:text-[#17201b]",
                   )}
                 >
                   <Icon className="size-4" />
@@ -275,11 +275,11 @@ export function BrokerStudioIaLibraryPage() {
             <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 min-[1440px]:grid-cols-5">
               {Array.from({ length: 10 }).map((_, index) => (
                 <div key={index} className="overflow-hidden rounded-[var(--broker-radius-md)] border border-[var(--broker-border)] bg-[var(--broker-surface)]">
-                  <div className="aspect-[16/10] animate-pulse bg-[#f2f4f7]" />
+                  <div className="aspect-[16/10] animate-pulse bg-[#fafaf8]" />
                   <div className="grid gap-2 p-3">
                     <div className="h-3 w-24 animate-pulse rounded-full bg-[#eef1f5]" />
                     <div className="h-5 w-3/4 animate-pulse rounded-full bg-[#eef1f5]" />
-                    <div className="h-4 w-full animate-pulse rounded-full bg-[#f4f6f8]" />
+                    <div className="h-4 w-full animate-pulse rounded-full bg-[#fafaf8]" />
                   </div>
                 </div>
               ))}
@@ -307,7 +307,7 @@ export function BrokerStudioIaLibraryPage() {
 
         <section className="rounded-[var(--broker-radius-md)] border border-[var(--broker-border)] bg-[var(--broker-surface)] px-3 py-2.5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-[#636963]">
               Mostrando {campaigns.length} de {pagination.total} campanhas.
             </p>
 
@@ -336,8 +336,8 @@ export function BrokerStudioIaLibraryPage() {
                       className={cn(
                         "flex h-9 min-w-9 items-center justify-center rounded-xl border px-3 text-sm font-medium",
                         item === pagination.page
-                          ? "border-[#009b3a]/18 bg-[#eef9f1] text-[#0a8f3d]"
-                          : "border-black/[0.06] bg-white text-[#667085]",
+                          ? "border-[#138a3e]/18 bg-[#eef9f1] text-[#0a8f3d]"
+                          : "border-black/[0.06] bg-white text-[#636963]",
                       )}
                     >
                       {item}
@@ -378,13 +378,13 @@ function EmptyState({
   description: string
 }) {
   return (
-    <div className="rounded-[1.75rem] border border-dashed border-black/[0.08] bg-white/78 px-6 py-14 text-center">
-      <div className="mx-auto flex size-14 items-center justify-center rounded-[1.25rem] border border-[#009b3a]/12 bg-[#eef9f1] text-[#009b3a]">
+    <div className="rounded-[14px] border border-dashed border-black/[0.08] bg-white/78 px-6 py-14 text-center">
+      <div className="mx-auto flex size-14 items-center justify-center rounded-[14px] border border-[#138a3e]/12 bg-[#eef9f1] text-[#138a3e]">
         <Icon className="size-6" />
       </div>
-      <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#050505]">{title}</h3>
-      <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#667085]">{description}</p>
-      <Button asChild className="mt-6 rounded-xl bg-[#009b3a] text-white hover:bg-[#008633]">
+      <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#17201b]">{title}</h3>
+      <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#636963]">{description}</p>
+      <Button asChild className="mt-6 rounded-xl bg-[#17201b] text-[#f6f6f3] hover:bg-[#138a3e]">
         <Link href="/corretor/studio-ia">Voltar ao Studio IA</Link>
       </Button>
     </div>

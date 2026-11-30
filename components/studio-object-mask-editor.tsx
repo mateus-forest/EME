@@ -233,20 +233,20 @@ export function StudioObjectMaskEditor({ imageUrl, disabled = false, onChange }:
         <Button type="button" size="sm" variant={tool === "erase" ? "default" : "outline"} disabled={disabled} onClick={() => setTool("erase")} className="rounded-xl">
           <Eraser className="size-4" />Apagar marcação
         </Button>
-        <Button type="button" size="sm" variant="ghost" disabled={disabled || historyLength === 0} onClick={undo} className="rounded-xl text-[#5F6B7A]">
+        <Button type="button" size="sm" variant="ghost" disabled={disabled || historyLength === 0} onClick={undo} className="rounded-xl text-[#636963]">
           <RotateCcw className="size-4" />Desfazer
         </Button>
-        <Button type="button" size="sm" variant="ghost" disabled={disabled || historyLength === 0} onClick={clear} className="rounded-xl text-[#5F6B7A]">
+        <Button type="button" size="sm" variant="ghost" disabled={disabled || historyLength === 0} onClick={clear} className="rounded-xl text-[#636963]">
           <Trash2 className="size-4" />Limpar seleção
         </Button>
       </div>
 
       <label className="grid gap-2 text-sm font-medium text-[#374151]">
-        <span className="flex items-center justify-between gap-3"><span>Tamanho do pincel</span><span className="text-xs font-normal text-[#7B8491]">{brushSize}px</span></span>
+        <span className="flex items-center justify-between gap-3"><span>Tamanho do pincel</span><span className="text-[13px] font-normal text-[#636963]">{brushSize}px</span></span>
         <input aria-label="Tamanho do pincel" type="range" min="12" max="84" step="4" value={brushSize} disabled={disabled} onChange={(event) => setBrushSize(Number(event.target.value))} className="w-full accent-[#009b3a]" />
       </label>
 
-      <div className="overflow-hidden rounded-2xl border border-black/[0.08] bg-[#eef2f6]">
+      <div className="overflow-hidden rounded-[14px] border border-black/[0.08] bg-[#eef2f6]">
         <div className="relative w-full select-none">
           {/* A imagem é apenas a referência visual; ela nunca é desenhada na máscara técnica. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -273,8 +273,8 @@ export function StudioObjectMaskEditor({ imageUrl, disabled = false, onChange }:
           <canvas ref={maskCanvasRef} data-testid="object-mask-output" className="hidden" />
         </div>
         <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] bg-white px-4 py-3">
-          <p className="text-xs leading-5 text-[#667085]">Pinte somente sobre o objeto ou região que deseja remover.</p>
-          <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]", hasSelection ? "bg-[#eef9f1] text-[#08752f]" : "bg-[#f3f4f6] text-[#7B8491]")}>{hasSelection ? "Área marcada" : "Sem seleção"}</span>
+          <p className="text-[13px] leading-5 text-[#636963]">Pinte somente sobre o objeto ou região que deseja remover.</p>
+          <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[13px] font-semibold uppercase tracking-[0.12em]", hasSelection ? "bg-[#eef9f1] text-[#08752f]" : "bg-[#f3f4f6] text-[#636963]")}>{hasSelection ? "Área marcada" : "Sem seleção"}</span>
         </div>
       </div>
     </div>

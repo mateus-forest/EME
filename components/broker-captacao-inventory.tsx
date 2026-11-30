@@ -87,7 +87,7 @@ export function BrokerCaptacaoInventory({ id }: { id: string }) {
   return (
     <BrokerPageShell
       title="Revisar inclusão na carteira"
-      eyebrow="Carteira · Captação"
+      eyebrow="Carteira, Captação"
       subtitle="Confirme os dados e o contato antes de abrir o cadastro atual de imóvel."
     >
       <Card className="max-w-3xl shadow-none">
@@ -121,7 +121,7 @@ export function BrokerCaptacaoInventory({ id }: { id: string }) {
                     <h3 className="text-sm font-semibold">
                       Verificação de possíveis duplicidades
                     </h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 text-[13px] text-muted-foreground">
                       Comparação com sua carteira pela cidade e bairro. Endereço
                       incompleto pode impedir identificar o mesmo imóvel.
                     </p>
@@ -134,7 +134,7 @@ export function BrokerCaptacaoInventory({ id }: { id: string }) {
                               className="text-sm text-green-800 underline"
                               href={`/corretor/imoveis/${p.id}`}
                             >
-                              {p.title} · {p.city}
+                              {p.title}, {p.city}
                             </Link>
                           </li>
                         ))}

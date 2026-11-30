@@ -133,16 +133,16 @@ export function BrokerIntelligenceDashboard({ properties }: BrokerIntelligenceDa
   return (
     <section className="grid gap-6">
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
-        <Card className="overflow-hidden rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardHeader className="px-6 py-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#009b3a]/20 bg-[#009b3a]/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-[#009b3a]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1 text-[13px] font-medium text-[#138a3e]">
                   <Bot className="size-3.5" />
                   IA viva
                 </div>
-                <CardTitle className="mt-4 text-2xl text-[#050505]">Assessor EME</CardTitle>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-[#5F6B7A]">
+                <CardTitle className="mt-4 text-2xl text-[#17201b]">Assessor EME</CardTitle>
+                <p className="mt-2 max-w-xl text-sm leading-6 text-[#636963]">
                   Canal oficial do EME para criar anúncios, analisar leads, melhorar catálogo e pedir apoio operacional.
                 </p>
               </div>
@@ -150,7 +150,7 @@ export function BrokerIntelligenceDashboard({ properties }: BrokerIntelligenceDa
                 type="button"
                 variant="ghost"
                 onClick={() => setAiAssistantEnabled((current) => !current)}
-                className="h-10 rounded-xl border border-black/[0.06] bg-white/85 px-4 text-[#050505]/80 hover:bg-white hover:text-[#050505]"
+                className="h-10 rounded-xl border border-black/[0.06] bg-white/85 px-4 text-[#17201b]/80 hover:bg-white hover:text-[#17201b]"
               >
                 {aiAssistantEnabled ? "Desativar" : "Ativar"} Assessor EME
               </Button>
@@ -161,24 +161,24 @@ export function BrokerIntelligenceDashboard({ properties }: BrokerIntelligenceDa
             <Metric label="Créditos IA" value={String(credits.balance)} />
             <Metric label="Uso no mês" value={String(credits.usedThisMonth)} />
             <Metric label="Ações IA" value={actionsCount > 0 ? String(actionsCount) : "Aguardando uso"} />
-            <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 sm:col-span-2 xl:col-span-4">
-              <p className="text-xs uppercase tracking-[0.18em] text-[#7B8491]">Última interação</p>
-              <p className="mt-2 text-sm text-[#050505]/68">
+            <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 sm:col-span-2 xl:col-span-4">
+              <p className="text-[13px] text-[#636963]">Última interação</p>
+              <p className="mt-2 text-sm text-[#17201b]/68">
                 {actionsCount > 0 ? "Ação registrada neste mês." : "O Assessor EME ainda não realizou ações."}
               </p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardHeader className="px-6 py-5">
             <div className="flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/12 text-[#009b3a]">
+              <div className="flex size-11 items-center justify-center rounded-[14px] border border-transparent bg-[#eef0ec] text-[#17201b]">
                 <CalendarDays className="size-5" />
               </div>
               <div>
-                <CardTitle className="text-xl text-[#050505]">Agenda</CardTitle>
-                <p className="mt-1 text-sm text-[#009b3a]">Próximos compromissos</p>
+                <CardTitle className="text-xl text-[#17201b]">Agenda</CardTitle>
+                <p className="mt-1 text-sm text-[#138a3e]">Próximos compromissos</p>
               </div>
             </div>
           </CardHeader>
@@ -190,15 +190,15 @@ export function BrokerIntelligenceDashboard({ properties }: BrokerIntelligenceDa
             </div>
             {nextAgendaEvents.length > 0 ? (
               nextAgendaEvents.map((event) => (
-                <div key={event.id} className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3">
-                  <p className="truncate text-sm font-medium text-[#050505]">{event.title}</p>
-                  <p className="mt-1 text-xs text-[#7B8491]">{formatAgendaDate(event.date, event.time)}</p>
+                <div key={event.id} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3">
+                  <p className="truncate text-sm font-medium text-[#17201b]">{event.title}</p>
+                  <p className="mt-1 text-[13px] text-[#636963]">{formatAgendaDate(event.date, event.time)}</p>
                 </div>
               ))
             ) : (
               <EmptyState text="Os próximos compromissos aparecerão aqui." />
             )}
-            <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white hover:text-[#050505]">
+            <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white hover:text-[#17201b]">
               <Link href="/corretor/agenda">Ver agenda</Link>
             </Button>
           </CardContent>
@@ -206,10 +206,10 @@ export function BrokerIntelligenceDashboard({ properties }: BrokerIntelligenceDa
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
-        <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="flex items-center gap-2 text-xl text-[#050505]">
-              <UsersRound className="size-5 text-[#009b3a]" />
+            <CardTitle className="flex items-center gap-2 text-xl text-[#17201b]">
+              <UsersRound className="size-5 text-[#138a3e]" />
               Leads recentes
             </CardTitle>
           </CardHeader>
@@ -223,40 +223,40 @@ export function BrokerIntelligenceDashboard({ properties }: BrokerIntelligenceDa
                   <Metric label="Convertidos" value={String(leadMetrics.converted)} />
                 </div>
                 {recentLeads.map((lead) => (
-                  <div key={lead.id} className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3">
-                    <p className="text-sm font-medium text-[#050505]">{lead.name || "Lead sem nome"}</p>
-                    <p className="mt-1 text-xs text-[#7B8491]">{lead.propertyTitle || "Catálogo"} · {lead.statusLabel}</p>
+                  <div key={lead.id} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3">
+                    <p className="text-sm font-medium text-[#17201b]">{lead.name || "Lead sem nome"}</p>
+                    <p className="mt-1 text-[13px] text-[#636963]">{lead.propertyTitle || "Catálogo"}, {lead.statusLabel}</p>
                   </div>
                 ))}
               </>
             ) : (
               <EmptyState text="Nenhum lead recebido ainda. Compartilhe seu catálogo para começar." />
             )}
-            <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white hover:text-[#050505]">
+            <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white hover:text-[#17201b]">
               <Link href="/corretor/leads">Ver leads</Link>
             </Button>
           </CardContent>
         </Card>
 
-        <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="flex items-center gap-2 text-xl text-[#050505]">
-              <Search className="size-5 text-[#009b3a]" />
+            <CardTitle className="flex items-center gap-2 text-xl text-[#17201b]">
+              <Search className="size-5 text-[#138a3e]" />
               Buscas dos clientes
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-3 p-6 pt-0">
             {recentSearches.length > 0 ? (
               recentSearches.slice(0, 4).map((search) => (
-                <div key={search.id} className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3">
+                <div key={search.id} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3">
                   <div className="flex min-w-0 items-start justify-between gap-3">
-                    <p className="min-w-0 truncate text-sm font-medium text-[#050505]">{search.query}</p>
-                    <span className="shrink-0 rounded-full border border-[#009b3a]/16 bg-[#009b3a]/10 px-2 py-0.5 text-[10px] text-[#009b3a]">
+                    <p className="min-w-0 truncate text-sm font-medium text-[#17201b]">{search.query}</p>
+                    <span className="shrink-0 rounded-full border border-[#138a3e]/16 bg-[#138a3e]/10 px-2 py-0.5 text-[13px] text-[#138a3e]">
                       {formatSearchOrigin(search.source)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#7B8491]">
-                    {formatSearchTime(search.createdAt)} · {search.resultCount} resultado{search.resultCount === 1 ? "" : "s"}
+                  <p className="mt-1 text-[13px] text-[#636963]">
+                    {formatSearchTime(search.createdAt)}, {search.resultCount} resultado{search.resultCount === 1 ? "" : "s"}
                   </p>
                 </div>
               ))
@@ -266,10 +266,10 @@ export function BrokerIntelligenceDashboard({ properties }: BrokerIntelligenceDa
           </CardContent>
         </Card>
 
-        <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="flex items-center gap-2 text-xl text-[#050505]">
-              <FileText className="size-5 text-[#009b3a]" />
+            <CardTitle className="flex items-center gap-2 text-xl text-[#17201b]">
+              <FileText className="size-5 text-[#138a3e]" />
               Propostas
             </CardTitle>
           </CardHeader>
@@ -281,32 +281,32 @@ export function BrokerIntelligenceDashboard({ properties }: BrokerIntelligenceDa
             </div>
             {recentDocuments.length > 0 ? (
               recentDocuments.map((document) => (
-                <div key={document.id} className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3">
-                  <p className="truncate text-sm font-medium text-[#050505]">{document.title}</p>
-                  <p className="mt-1 text-xs text-[#7B8491]">{formatDocumentStatus(document.status)} · {formatSearchTime(document.createdAt)}</p>
+                <div key={document.id} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3">
+                  <p className="truncate text-sm font-medium text-[#17201b]">{document.title}</p>
+                  <p className="mt-1 text-[13px] text-[#636963]">{formatDocumentStatus(document.status)}, {formatSearchTime(document.createdAt)}</p>
                 </div>
               ))
             ) : (
               <EmptyState text="As propostas geradas aparecerão aqui." />
             )}
-            <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white hover:text-[#050505]">
+            <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white hover:text-[#17201b]">
               <Link href="/corretor/documentos">Ver documentos</Link>
             </Button>
           </CardContent>
         </Card>
       </div>
 
-      <Card className="rounded-[1.75rem] border-black/[0.06] bg-[#fbfbf8] py-0">
+      <Card className="rounded-[14px] border-black/[0.06] bg-[#fafaf8] py-0">
         <CardHeader className="px-6 py-5">
-          <CardTitle className="flex items-center gap-2 text-xl text-[#050505]">
-            <Lightbulb className="size-5 text-[#009b3a]" />
+          <CardTitle className="flex items-center gap-2 text-xl text-[#17201b]">
+            <Lightbulb className="size-5 text-[#138a3e]" />
             Ações recomendadas
           </CardTitle>
         </CardHeader>
         <CardContent className="grid gap-3 p-6 pt-0">
           {recommendedActions.length > 0 ? (
             recommendedActions.map((action) => (
-              <div key={action} className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3 text-sm text-[#5F6B7A]">
+              <div key={action} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3 text-sm text-[#636963]">
                 {action}
               </div>
             ))
@@ -335,9 +335,9 @@ function formatDocumentStatus(status: string) {
 
 function Metric({ label, value, tone = "muted" }: { label: string; value: string; tone?: "green" | "muted" }) {
   return (
-    <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-      <p className="text-xs uppercase tracking-[0.18em] text-[#7B8491]">{label}</p>
-      <p className={`mt-2 text-base font-semibold ${tone === "green" ? "text-[#009b3a]" : "text-[#050505]"}`}>{value}</p>
+    <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+      <p className="text-[13px] text-[#636963]">{label}</p>
+      <p className={`mt-2 text-base font-semibold ${tone === "green" ? "text-[#138a3e]" : "text-[#17201b]"}`}>{value}</p>
     </div>
   )
 }
@@ -361,7 +361,7 @@ function formatSearchTime(value: string) {
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <div className="rounded-[1.25rem] border border-[#009b3a]/16 bg-[#009b3a]/[0.06] p-4 text-sm leading-6 text-[#009b3a]">
+    <div className="rounded-[14px] border border-[#138a3e]/16 bg-[#138a3e]/[0.06] p-4 text-sm leading-6 text-[#138a3e]">
       <CheckCircle2 className="mb-3 size-5" />
       {text}
     </div>

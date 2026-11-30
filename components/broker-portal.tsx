@@ -405,22 +405,22 @@ function BrokerPortalLegacy() {
                     <div className="mx-auto flex w-full max-w-[52rem] items-start justify-between gap-5 px-1">
                       <div className="min-w-0">
                         {hasResolvedBrokerName ? (
-                          <h1 className="text-[2rem] font-semibold tracking-[-0.04em] text-[#111111] sm:text-[2.7rem]">
+                          <h1 className="text-[2rem] font-semibold tracking-[-0.04em] text-[#17201b] sm:text-[2.7rem]">
                             {greetingLabel}
                           </h1>
                         ) : isProfileLoading ? (
                           <div className="h-11 w-56 animate-pulse rounded-full bg-[#e9ece6] sm:h-13 sm:w-72" />
                         ) : (
-                          <h1 className="text-[2rem] font-semibold tracking-[-0.04em] text-[#111111] sm:text-[2.7rem]">
+                          <h1 className="text-[2rem] font-semibold tracking-[-0.04em] text-[#17201b] sm:text-[2.7rem]">
                             {greetingLabel}
                           </h1>
                         )}
                       </div>
                       <div className="hidden shrink-0 items-center gap-2 pt-1 sm:flex">
-                        <span className="rounded-full border border-black/[0.06] bg-white/78 px-3 py-1.5 text-[11px] font-medium text-[#667085]">
+                        <span className="rounded-full border border-black/[0.06] bg-white/78 px-3 py-1.5 text-[13px] font-medium text-[#636963]">
                           {assistantEnabled ? "COS ativo" : "COS pausado"}
                         </span>
-                        <span className="rounded-full border border-black/[0.06] bg-white/78 px-3 py-1.5 text-[11px] font-medium text-[#667085]">
+                        <span className="rounded-full border border-black/[0.06] bg-white/78 px-3 py-1.5 text-[13px] font-medium text-[#636963]">
                           {isAssistantCreditsLoaded ? `${assistantCredits.balance} créditos` : "— créditos"}
                         </span>
                       </div>
@@ -446,22 +446,22 @@ function BrokerPortalLegacy() {
                     <div className="min-w-0">
                       <div className="mt-1 min-h-[2rem]">
                         {hasResolvedBrokerName ? (
-                          <h1 className="text-[1.55rem] font-semibold tracking-[-0.03em] text-[#111111]">
+                          <h1 className="text-[1.55rem] font-semibold tracking-[-0.03em] text-[#17201b]">
                             {greetingLabel}
                           </h1>
                         ) : isProfileLoading ? (
                           <div className="h-8 w-40 rounded-full bg-[#e9ece6] animate-pulse" />
                         ) : (
-                          <h1 className="text-[1.55rem] font-semibold tracking-[-0.03em] text-[#111111]">
+                          <h1 className="text-[1.55rem] font-semibold tracking-[-0.03em] text-[#17201b]">
                             {greetingLabel}
                           </h1>
                         )}
                       </div>
                       {showConversationTitle ? (
-                        <p className="mt-3 truncate text-sm font-medium text-[#111111]">{activeConversation?.title}</p>
+                        <p className="mt-3 truncate text-sm font-medium text-[#17201b]">{activeConversation?.title}</p>
                       ) : null}
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#7a8798]">
+                    <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#7a8798]">
                       <span className="rounded-full border border-black/[0.06] bg-white/84 px-3 py-1.5">
                         {assistantEnabled ? "COS ativo" : "COS pausado"}
                       </span>
@@ -483,12 +483,12 @@ function BrokerPortalLegacy() {
                           className={`flex min-w-0 ${item.role === "user" ? "justify-end" : "justify-start"}`}
                         >
                           <div
-                            className={`max-w-[92%] min-w-0 rounded-[1.5rem] px-4 py-3 text-sm leading-7 shadow-sm sm:max-w-[85%] ${
+                            className={`max-w-[92%] min-w-0 rounded-[14px] px-4 py-3 text-sm leading-7 sm:max-w-[85%] ${
                               item.role === "user"
-                                ? "bg-[#111111] text-white"
+                                ? "bg-[#17201b] text-white"
                                 : item.state === "error"
                                   ? "border border-red-500/15 bg-red-50 text-red-700"
-                                  : "border border-black/[0.06] bg-white/88 text-[#334155] shadow-[0_14px_30px_rgba(15,23,42,0.04)]"
+                                  : "border border-black/[0.06] bg-white/88 text-[#334155]"
                             }`}
                           >
                             <CosConversationMessageBody item={item} />
@@ -507,7 +507,7 @@ function BrokerPortalLegacy() {
 
                     {isSending ? (
                       <div className="flex min-w-0 justify-start">
-                        <div className="max-w-[92%] rounded-[1.5rem] border border-black/[0.06] bg-white/82 px-4 py-3 text-sm text-[#6f7f97] shadow-[0_14px_30px_rgba(15,23,42,0.04)] sm:max-w-[85%]">
+                        <div className="max-w-[92%] rounded-[14px] border border-black/[0.06] bg-white/82 px-4 py-3 text-sm text-[#6f7f97] sm:max-w-[85%]">
                           COS analisando...
                         </div>
                       </div>
@@ -551,35 +551,35 @@ function BrokerPortalLegacy() {
             </div>
 
             <aside data-testid="cos-operation-health" className="hidden min-h-0 lg:flex lg:flex-col lg:items-end lg:justify-center lg:py-2">
-              <div className="flex w-full max-w-[18rem] flex-col rounded-[1.4rem] border border-black/[0.06] bg-white/84 p-3 shadow-[0_12px_24px_rgba(15,23,42,0.045)] backdrop-blur-xl">
+              <div className="flex w-full max-w-[18rem] flex-col rounded-[1.4rem] border border-black/[0.06] bg-white/84 p-3">
                 <button
                   type="button"
                   onClick={() => setIsDesktopOperationHealthCollapsed((current) => !current)}
-                  className="flex w-full items-start justify-between gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009b3a]/25"
+                  className="flex w-full items-start justify-between gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138a3e]/25"
                   aria-expanded={!isDesktopOperationHealthCollapsed}
                   aria-controls="operation-health-panel"
                 >
                   <div className="min-w-0">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8a97a8]">
+                    <p className="text-[13px] font-medium text-[#8a97a8]">
                       Saúde da operação
                     </p>
-                    <p className="mt-1.5 text-[1.7rem] font-semibold tracking-[-0.05em] text-[#111111]">
+                    <p className="mt-1.5 text-[1.7rem] font-semibold tracking-[-0.05em] text-[#17201b]">
                       {operationHealthReady ? `${displayedOperationHealth}%` : "—"}
                     </p>
                   </div>
-                  <span className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-[#fbfbf8] text-[#667085]">
+                  <span className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-[#fafaf8] text-[#636963]">
                     <ChevronDown className={`size-4 transition-transform ${isDesktopOperationHealthCollapsed ? "" : "rotate-180"}`} />
                   </span>
                 </button>
 
                 <div className="mt-3 h-1.5 rounded-full bg-black/[0.06]">
                   <div
-                    className={`h-full rounded-full bg-[#009b3a] ${operationHealthReady ? "" : "opacity-30"}`}
+                    className={`h-full rounded-full bg-[#138a3e] ${operationHealthReady ? "" : "opacity-30"}`}
                     style={{ width: `${operationHealthReady ? displayedOperationHealth : 0}%` }}
                   />
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-3 text-xs text-[#667085]">
+                <div className="mt-3 flex items-center justify-between gap-3 text-[13px] text-[#636963]">
                   <span>{visiblePendingCount} pendência{visiblePendingCount === 1 ? "" : "s"}</span>
                   <span className="rounded-full bg-[#edf8f1] px-2.5 py-1 font-medium text-[#0d7a39]">
                     {commissionPercent}% base
@@ -603,17 +603,17 @@ function BrokerPortalLegacy() {
 
       <BrokerFreePlanLimitModal open={isLimitModalOpen} onOpenChange={setIsLimitModalOpen} />
       <Drawer open={isMobileOperationHealthOpen} onOpenChange={setIsMobileOperationHealthOpen} repositionInputs={false}>
-        <DrawerContent className="border-black/[0.06] bg-white text-[#111111] lg:hidden">
+        <DrawerContent className="border-black/[0.06] bg-white text-[#17201b] lg:hidden">
           <DrawerHeader className="gap-0 px-4 pb-0 pt-3 text-left">
             <div className="mx-auto mb-2 flex items-center justify-center">
               <Grip className="size-5 text-[#c7ced8]" />
             </div>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <DrawerTitle className="text-base font-semibold tracking-[-0.02em] text-[#111111]">
+                <DrawerTitle className="text-base font-semibold tracking-[-0.02em] text-[#17201b]">
                   Saúde da operação
                 </DrawerTitle>
-                <DrawerDescription className="mt-1 text-sm text-[#667085]">
+                <DrawerDescription className="mt-1 text-sm text-[#636963]">
                   Indicadores e pendências da sua operação sem sair do COS.
                 </DrawerDescription>
               </div>
@@ -622,7 +622,7 @@ function BrokerPortalLegacy() {
                   type="button"
                   size="icon"
                   variant="ghost"
-                  className="size-9 rounded-full border border-black/[0.06] bg-[#fbfbf8] text-[#667085] hover:bg-white"
+                  className="size-9 rounded-full border border-black/[0.06] bg-[#fafaf8] text-[#636963] hover:bg-white"
                   aria-label="Fechar saúde da operação"
                 >
                   <X className="size-4" />
@@ -632,23 +632,23 @@ function BrokerPortalLegacy() {
           </DrawerHeader>
 
           <div className="eme-subtle-scrollbar max-h-[72vh] overflow-y-auto overscroll-contain px-4 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] pt-4">
-            <div className="rounded-[1.35rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.035)]">
+            <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] px-4 py-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8a97a8]">
+                  <p className="text-[13px] font-medium text-[#8a97a8]">
                     Panorama geral
                   </p>
-                  <p className="mt-2 text-[2rem] font-semibold tracking-[-0.05em] text-[#111111]">
+                  <p className="mt-2 text-[2rem] font-semibold tracking-[-0.05em] text-[#17201b]">
                     {operationHealthReady ? `${displayedOperationHealth}%` : "—"}
                   </p>
                 </div>
-                <span className="rounded-full bg-[#edf8f1] px-2.5 py-1 text-xs font-medium text-[#0d7a39]">
+                <span className="rounded-full bg-[#edf8f1] px-2.5 py-1 text-[13px] font-medium text-[#0d7a39]">
                   {visiblePendingCount} pendência{visiblePendingCount === 1 ? "" : "s"}
                 </span>
               </div>
               <div className="mt-3 h-1.5 rounded-full bg-black/[0.06]">
                 <div
-                  className={`h-full rounded-full bg-[#009b3a] ${operationHealthReady ? "" : "opacity-30"}`}
+                  className={`h-full rounded-full bg-[#138a3e] ${operationHealthReady ? "" : "opacity-30"}`}
                   style={{ width: `${operationHealthReady ? displayedOperationHealth : 0}%` }}
                 />
               </div>
@@ -695,14 +695,14 @@ function MobileOperationHealthTrigger({
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white/94 px-3 py-2 text-left shadow-[0_10px_20px_rgba(15,23,42,0.045)] backdrop-blur-sm transition-colors hover:bg-white lg:hidden"
+      className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white/94 px-3 py-2 text-left transition-colors hover:bg-white lg:hidden"
       aria-label={`Abrir saúde da operação. Status atual ${isReady ? `${operationHealth}%` : "indisponível"} com ${pendingCount} pendências.`}
     >
       <span className="flex items-center gap-2">
-        <Circle className="size-2.5 fill-[#009b3a] text-[#009b3a]" />
-        <span className="text-sm font-medium text-[#111111]">Saúde {isReady ? `${operationHealth}%` : "—"}</span>
+        <Circle className="size-2.5 fill-[#138a3e] text-[#138a3e]" />
+        <span className="text-sm font-medium text-[#17201b]">Saúde {isReady ? `${operationHealth}%` : "—"}</span>
       </span>
-      <span className="rounded-full bg-[#edf8f1] px-2 py-0.5 text-[11px] font-medium text-[#0d7a39]">
+      <span className="rounded-full bg-[#edf8f1] px-2 py-0.5 text-[13px] font-medium text-[#0d7a39]">
         {pendingCount}
       </span>
     </button>
@@ -727,15 +727,15 @@ function OperationHealthDetails({
           return (
             <div
               key={item.label}
-              className="flex items-center justify-between gap-2.5 rounded-xl bg-[#fbfbf8] px-2.5 py-1.5"
+              className="flex items-center justify-between gap-2.5 rounded-xl bg-[#fafaf8] px-2.5 py-1.5"
             >
               <div className="flex min-w-0 items-center gap-2">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#edf8f1] text-[#009b3a]">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#edf8f1] text-[#138a3e]">
                   <Icon className="size-3.5" />
                 </span>
-                <span className="truncate text-[13px] font-medium text-[#111111]">{item.label}</span>
+                <span className="truncate text-[13px] font-medium text-[#17201b]">{item.label}</span>
               </div>
-              <span className="text-[13px] font-semibold text-[#111111]">{item.score}%</span>
+              <span className="text-[13px] font-semibold text-[#17201b]">{item.score}%</span>
             </div>
           )
         })}
@@ -744,19 +744,19 @@ function OperationHealthDetails({
       <div className="mt-3 border-t border-black/[0.06] pt-3">
         <div className="flex items-center gap-2">
           <AlertCircle className="size-3.5 text-[#9a6b00]" />
-          <p className="text-[13px] font-semibold text-[#111111]">Pendências</p>
+          <p className="text-[13px] font-semibold text-[#17201b]">Pendências</p>
         </div>
         <div className="mt-2 space-y-1.5">
           {operationPendingItems.length > 0 ? (
             operationPendingItems.map((item) => (
-              <div key={item} className="flex items-start gap-2 text-xs leading-[1.15rem] text-[#667085]">
+              <div key={item} className="flex items-start gap-2 text-[13px] leading-[1.15rem] text-[#636963]">
                 <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#c28a00]" />
                 <span>{item}</span>
               </div>
             ))
           ) : (
-            <div className="flex items-start gap-2 text-xs leading-5 text-[#667085]">
-              <CheckCircle2 className="mt-0.5 size-4 text-[#009b3a]" />
+            <div className="flex items-start gap-2 text-[13px] leading-5 text-[#636963]">
+              <CheckCircle2 className="mt-0.5 size-4 text-[#138a3e]" />
               <span>Nenhuma pendência crítica detectada agora.</span>
             </div>
           )}
@@ -766,7 +766,7 @@ function OperationHealthDetails({
           type="button"
           variant="ghost"
           onClick={onViewDetails}
-          className="mt-3 h-8 w-full rounded-full border border-black/[0.06] bg-white px-4 text-xs font-medium text-[#111111] hover:bg-white"
+          className="mt-3 h-8 w-full rounded-full border border-black/[0.06] bg-white px-4 text-[13px] font-medium text-[#17201b] hover:bg-white"
         >
           Ver detalhes
         </Button>
@@ -779,26 +779,26 @@ function CosConversationSkeleton() {
   return (
     <div className="flex min-h-full flex-col gap-3 pt-1">
       <div className="flex justify-start">
-        <div className="w-[78%] rounded-[1.5rem] border border-black/[0.05] bg-white/82 px-4 py-4 shadow-[0_14px_30px_rgba(15,23,42,0.035)]">
+        <div className="w-[78%] rounded-[14px] border border-black/[0.05] bg-white/82 px-4 py-4">
           <div className="h-4 w-28 rounded-full bg-[#eef1ec] animate-pulse" />
-          <div className="mt-3 h-3.5 w-full rounded-full bg-[#f1f4ef] animate-pulse" />
-          <div className="mt-2 h-3.5 w-[82%] rounded-full bg-[#f1f4ef] animate-pulse" />
-          <div className="mt-2 h-3.5 w-[58%] rounded-full bg-[#f1f4ef] animate-pulse" />
+          <div className="mt-3 h-3.5 w-full rounded-full bg-[#fafaf8] animate-pulse" />
+          <div className="mt-2 h-3.5 w-[82%] rounded-full bg-[#fafaf8] animate-pulse" />
+          <div className="mt-2 h-3.5 w-[58%] rounded-full bg-[#fafaf8] animate-pulse" />
         </div>
       </div>
 
       <div className="flex justify-end">
-        <div className="w-[64%] rounded-[1.5rem] bg-[#1f1f1f] px-4 py-4">
+        <div className="w-[64%] rounded-[14px] bg-[#1f1f1f] px-4 py-4">
           <div className="h-3.5 w-full rounded-full bg-white/15 animate-pulse" />
           <div className="mt-2 h-3.5 w-[76%] rounded-full bg-white/15 animate-pulse" />
         </div>
       </div>
 
       <div className="flex justify-start">
-        <div className="w-[86%] rounded-[1.5rem] border border-black/[0.05] bg-white/82 px-4 py-4 shadow-[0_14px_30px_rgba(15,23,42,0.035)]">
-          <div className="h-3.5 w-[92%] rounded-full bg-[#f1f4ef] animate-pulse" />
-          <div className="mt-2 h-3.5 w-full rounded-full bg-[#f1f4ef] animate-pulse" />
-          <div className="mt-2 h-3.5 w-[74%] rounded-full bg-[#f1f4ef] animate-pulse" />
+        <div className="w-[86%] rounded-[14px] border border-black/[0.05] bg-white/82 px-4 py-4">
+          <div className="h-3.5 w-[92%] rounded-full bg-[#fafaf8] animate-pulse" />
+          <div className="mt-2 h-3.5 w-full rounded-full bg-[#fafaf8] animate-pulse" />
+          <div className="mt-2 h-3.5 w-[74%] rounded-full bg-[#fafaf8] animate-pulse" />
           <div className="mt-3 h-3 w-24 rounded-full bg-[#eef1ec] animate-pulse" />
         </div>
       </div>

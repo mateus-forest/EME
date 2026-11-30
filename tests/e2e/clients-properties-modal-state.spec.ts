@@ -222,7 +222,7 @@ test.describe("estado dos modais de clientes e imóveis", () => {
       await page.getByRole("menuitem", { name: "Editar imóvel" }).click()
       const dialog = page.getByRole("dialog")
       await expect(dialog.getByText(/A capa pode ser horizontal, quadrada ou vertical/)).toBeVisible()
-      await expect(page.getByTestId("property-photo-1")).toContainText("1200 × 1600 px · vertical")
+      await expect(page.getByTestId("property-photo-1")).toContainText("1200 × 1600 px, vertical")
       await expect(page.getByTestId("property-photo-1").getByRole("img")).toHaveCSS("object-fit", "contain")
       expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
       await page.screenshot({ path: testInfo.outputPath(`publication-photos-${width}.png`), animations: "disabled" })

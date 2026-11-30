@@ -53,7 +53,7 @@ function creciLabel(catalog: PublicBrokerCatalogData) {
     ? catalog.creci
     : `CRECI ${catalog.creci}`
   return catalog.creciUf && !creci.toLocaleUpperCase("pt-BR").includes(catalog.creciUf.toLocaleUpperCase("pt-BR"))
-    ? `${creci} · ${catalog.creciUf}`
+    ? `${creci}, ${catalog.creciUf}`
     : creci
 }
 
@@ -141,7 +141,7 @@ export function BrokerProfileHero({
         <div className="catalog-profile-copy">
           <p className="catalog-eyebrow">Seu corretor de imóveis</p>
           <h1>{catalog.displayName}{catalog.creciVerified ? <BadgeCheck aria-label="CRECI verificado" className="catalog-verified" /> : null}</h1>
-          <p className="catalog-profile-meta">{[creciLabel(catalog), catalog.serviceArea].filter(Boolean).join(" · ")}</p>
+          <p className="catalog-profile-meta">{[creciLabel(catalog), catalog.serviceArea].filter(Boolean).join(", ")}</p>
           {catalog.specialties[0] ? <p className="catalog-specialty">{catalog.specialties[0]}</p> : null}
         </div>
       </div>
@@ -151,7 +151,7 @@ export function BrokerProfileHero({
 
   return (
     <section className="relative mx-auto w-full max-w-[1240px] pt-0">
-      <div className="eme-catalog-profile-hero relative overflow-hidden rounded-[1.25rem] border border-white/80 bg-[#f5f2ec] shadow-[0_16px_38px_rgba(63,55,44,.09)] lg:min-h-[268px]">
+      <div className="eme-catalog-profile-hero relative overflow-hidden rounded-[14px] border border-[#dfe2dc] bg-[#f5f2ec] lg:min-h-[268px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={catalog.bannerUrl || PREMIUM_BANNER_FALLBACK}
@@ -187,7 +187,7 @@ export function BrokerProfileHero({
 
               <BrokerSpecialtyChips specialties={catalog.specialties} compact hero liquidGlass className="w-full justify-center lg:w-auto lg:justify-start" />
               {creciLabel(catalog) ? (
-                <p className="mx-auto inline-flex items-center justify-center rounded-full border border-white/65 bg-white/86 px-2 py-0.5 text-[11px] font-medium italic text-[#334d3f] shadow-[inset_0_1px_0_rgba(255,255,255,.92),inset_1px_0_0_rgba(255,255,255,.36),0_5px_12px_rgba(25,57,39,.09)] backdrop-blur-[19px] backdrop-saturate-[1.5] supports-[backdrop-filter]:bg-white/0 supports-[backdrop-filter]:bg-[linear-gradient(145deg,rgba(255,255,255,.50),rgba(255,255,255,.22))] sm:text-xs lg:mx-0 lg:supports-[backdrop-filter]:bg-[linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.32))]">
+                <p className="mx-auto inline-flex items-center justify-center rounded-full border border-white/65 bg-white/86 px-2 py-0.5 text-[13px] font-medium italic text-[#334d3f] shadow-[inset_0_1px_0_rgba(255,255,255,.92),inset_1px_0_0_rgba(255,255,255,.36),0_5px_12px_rgba(25,57,39,.09)] backdrop-saturate-[1.5] supports-[backdrop-filter]:bg-white/0 supports-[backdrop-filter]:bg-[linear-gradient(145deg,rgba(255,255,255,.50),rgba(255,255,255,.22))] sm:text-xs lg:mx-0 lg:supports-[backdrop-filter]:bg-[linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.32))]">
                   {creciLabel(catalog)}
                 </p>
               ) : null}
@@ -202,7 +202,7 @@ export function BrokerProfileHero({
             <div
               key={label}
               className={cn(
-                "eme-catalog-metric-card relative grid min-h-[82px] items-center overflow-hidden rounded-[0.85rem] border border-white/80 bg-white/70 px-2 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,.96),0_6px_16px_rgba(57,50,41,.06)] backdrop-blur-[18px] sm:col-span-1 sm:min-h-[132px] sm:rounded-[1rem] sm:px-3 sm:py-4 sm:shadow-[inset_0_1px_0_rgba(255,255,255,.96),0_8px_20px_rgba(57,50,41,.07)]",
+                "eme-catalog-metric-card relative grid min-h-[82px] items-center overflow-hidden rounded-[0.85rem] border border-[#dfe2dc] bg-white px-2 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,.96),0_6px_16px_rgba(57,50,41,.06)] sm:col-span-1 sm:min-h-[132px] sm:rounded-[12px] sm:px-3 sm:py-4 sm:shadow-[inset_0_1px_0_rgba(255,255,255,.96),0_8px_20px_rgba(57,50,41,.07)]",
                 metrics.length === 5 ? (index < 3 ? "col-span-2" : "col-span-3") : wideMobile ? "col-span-2" : "col-span-1",
                 wideMobile && "sm:col-span-2 sm:py-2.5 lg:col-span-1 lg:py-2.5",
               )}
@@ -211,15 +211,15 @@ export function BrokerProfileHero({
                 "flex items-center justify-center text-center",
                 "flex-col gap-1 sm:gap-1.5",
               )}>
-                <span className="relative flex size-7 items-center justify-center rounded-full border border-[#e6eee8] bg-white/72 text-[#128b41] shadow-[0_3px_8px_rgba(40,75,52,.06)] sm:size-8 sm:shadow-[0_3px_9px_rgba(40,75,52,.07)]">
+                <span className="relative flex size-7 items-center justify-center rounded-full border border-[#e6eee8] bg-white text-[#128b41] sm:size-8 sm:shadow-[0_3px_9px_rgba(40,75,52,.07)]">
                   <Icon className="size-3 sm:size-3.5" />
                 </span>
                 <span className="flex min-w-0 flex-col items-center text-center">
                   <strong className={cn(
-                    "text-[11px] font-semibold leading-tight text-[#151b17] sm:text-[15px] sm:leading-snug",
+                    "text-[13px] font-semibold leading-tight text-[#151b17] sm:text-[15px] sm:leading-snug",
                     wideMobile ? "max-w-full whitespace-nowrap tracking-[-0.02em]" : "line-clamp-2",
                   )}>{value}</strong>
-                  <span className="mt-0.5 text-[10px] leading-3 text-[#777b78] sm:mt-1 sm:text-xs sm:leading-4">{label}</span>
+                  <span className="mt-0.5 text-[13px] leading-3 text-[#777b78] sm:mt-1 sm:text-xs sm:leading-4">{label}</span>
                 </span>
               </div>
             </div>
@@ -240,23 +240,23 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
     <section className="mx-auto grid max-w-[1240px] gap-5 px-3 pb-14 pt-8 sm:px-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,.85fr)] xl:px-0">
       <div className="grid content-start gap-5">
         {hasBiography ? (
-          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[1.6rem] p-6 sm:p-8")}>
+          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-6 sm:p-8")}>
             <SectionTitle icon={Sparkles}>Sobre o corretor</SectionTitle>
             <div className="mt-5 whitespace-pre-line text-[15px] leading-7 text-[#56605a]">{catalog.bio}</div>
           </article>
         ) : null}
 
         {catalog.videoUrl ? (
-          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[1.6rem] p-4 sm:p-6")}>
+          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-4 sm:p-6")}>
             <h2 className="px-1 text-lg font-semibold text-[#172019]">Vídeo de apresentação</h2>
-            <div className="mt-4 flex min-h-48 items-center justify-center overflow-hidden rounded-[1.1rem] bg-[#101411]">
+            <div className="mt-4 flex min-h-48 items-center justify-center overflow-hidden rounded-[12px] bg-[#101411]">
               <video src={catalog.videoUrl} controls preload="metadata" playsInline className="h-auto max-h-[680px] w-auto max-w-full object-contain" aria-label={`Vídeo de apresentação de ${catalog.displayName}`} />
             </div>
           </article>
         ) : null}
 
         {hasSpecialties ? (
-          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[1.6rem] p-6")}>
+          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-6")}>
             <SectionTitle icon={Star}>Especialidades</SectionTitle>
             <BrokerSpecialtyChips specialties={catalog.specialties} liquidGlass className="mt-4" />
           </article>
@@ -265,7 +265,7 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
 
       <aside className="grid content-start gap-5">
         {hasArea ? (
-          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[1.6rem] p-6")}>
+          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-6")}>
             <SectionTitle icon={MapPin}>Atuação</SectionTitle>
             {catalog.serviceArea ? <p className="mt-4 text-sm leading-6 text-[#66706a]">{catalog.serviceArea}</p> : null}
             {catalog.cities.length ? (
@@ -277,7 +277,7 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
         ) : null}
 
         {hasDifferentials ? (
-          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[1.6rem] p-6")}>
+          <article className={cn(CATALOG_GLASS_SURFACE_CLASS, "rounded-[14px] p-6")}>
             <SectionTitle icon={Star}>Diferenciais</SectionTitle>
             <ul className="mt-4 grid gap-3">
               {catalog.differentials.map((differential) => <li key={differential} className="flex gap-3 text-sm leading-6 text-[#4f5953]"><span className={cn(CATALOG_ICON_SURFACE_CLASS, "mt-0.5 size-7 shrink-0")}><CheckCircle2 className="size-4" /></span><span>{differential}</span></li>)}
@@ -285,7 +285,7 @@ export function BrokerAboutContent({ catalog, onContact }: { catalog: PublicBrok
           </article>
         ) : null}
 
-        <article id="contato" className={cn(CATALOG_GLASS_SURFACE_CLASS, "scroll-mt-32 rounded-[1.6rem] p-6")}>
+        <article id="contato" className={cn(CATALOG_GLASS_SURFACE_CLASS, "scroll-mt-32 rounded-[14px] p-6")}>
           <SectionTitle icon={MessageCircle}>Atendimento</SectionTitle>
           <p className="mt-4 text-sm leading-6 text-[#66706a]">Fale diretamente com {catalog.displayName} pelos canais informados no perfil.</p>
           <ContactRows catalog={catalog} />
@@ -317,7 +317,7 @@ export function BrokerContactDialog({ open, onOpenChange, catalog }: { open: boo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={cn("marketplace-shell marketplace-popover max-w-[calc(100%-1.5rem)] rounded-[1.5rem] p-6 sm:max-w-md", CATALOG_DIALOG_SURFACE_CLASS)}>
+      <DialogContent className={cn("marketplace-shell marketplace-popover max-w-[calc(100%-1.5rem)] rounded-[14px] p-6 sm:max-w-md", CATALOG_DIALOG_SURFACE_CLASS)}>
         <DialogTitle className="text-2xl font-semibold tracking-[-0.04em]">Fale com {catalog.displayName}</DialogTitle>
         <DialogDescription className="text-[#68726c]">Escolha o canal mais conveniente para iniciar o contato.</DialogDescription>
         <ContactRows catalog={catalog} />
@@ -332,13 +332,13 @@ export function BrokerContactDialog({ open, onOpenChange, catalog }: { open: boo
 
 export function BrokerCatalogFooterContact({ catalog, onContact }: { catalog: PublicBrokerCatalogData; onContact: () => void }) {
   return (
-    <section id="contato" className="eme-catalog-footer-contact relative scroll-mt-32 overflow-hidden rounded-[1.15rem] border border-white/80 bg-white/70 px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,.95),0_8px_22px_rgba(57,50,41,.07)] backdrop-blur-[18px] sm:px-7">
+    <section id="contato" className="eme-catalog-footer-contact relative scroll-mt-32 overflow-hidden rounded-[12px] border border-[#dfe2dc] bg-white px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,.95),0_8px_22px_rgba(57,50,41,.07)] sm:px-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#dce8df] bg-white/72 text-[#0d7137] shadow-[0_4px_11px_rgba(30,85,49,.08)]"><WhatsappGlyph className="size-5" /></span>
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#dce8df] bg-white text-[#0d7137]"><WhatsappGlyph className="size-5" /></span>
           <div><h3 className="font-semibold text-[#172019]">Ainda não encontrou o imóvel ideal?</h3><p className="mt-1 text-sm text-[#717b75]">Receba novas oportunidades diretamente pelo WhatsApp.</p></div>
         </div>
-        <Button type="button" onClick={onContact} className="h-11 rounded-full bg-[#153d30] px-5 font-medium text-white shadow-[0_8px_18px_rgba(21,61,48,.16)] hover:bg-[#102f25]">Falar com o corretor <ChevronRight className="size-4 text-[#c99b49]" /></Button>
+        <Button type="button" onClick={onContact} className="h-11 rounded-full bg-[#153d30] px-5 font-medium text-white hover:bg-[#102f25]">Falar com o corretor <ChevronRight className="size-4 text-[#c99b49]" /></Button>
       </div>
     </section>
   )

@@ -98,19 +98,19 @@ export function BrokerLeadsPage() {
   return (
     <BrokerPageShell title="Leads" primaryActionLabel="Novo imóvel" primaryActionHref="/corretor/novo-imovel">
       <div className="grid gap-6">
-        <section className="rounded-[1.75rem] border border-black/[0.06] bg-white/90 p-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <section className="rounded-[14px] border border-black/[0.06] bg-white p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#009b3a]/20 bg-[#009b3a]/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-[#009b3a]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1 text-[13px] font-medium text-[#138a3e]">
                 <Sparkles className="size-3.5" />
                 Pipeline inteligente
               </div>
-              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-[#050505]">Leads organizados para vender melhor</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#5F6B7A]">
+              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-[#17201b]">Leads organizados para vender melhor</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#636963]">
                 Aqui ficam os contatos reais capturados pelo catálogo, imóveis e ações inteligentes do EME.
               </p>
             </div>
-            <Button asChild className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30">
+            <Button asChild className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]">
               <Link href="/corretor/corretor-m">Analisar com Assessor EME</Link>
             </Button>
           </div>
@@ -118,49 +118,49 @@ export function BrokerLeadsPage() {
 
         <section className="grid min-w-0 grid-cols-2 gap-4 xl:grid-cols-4">
           {leadStages.map((stage, index) => (
-            <Card key={stage.title} className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+            <Card key={stage.title} className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
               <CardHeader className="px-4 py-5 sm:px-5">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex size-11 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+                  <div className="flex size-11 items-center justify-center rounded-[14px] border border-transparent bg-[#eef0ec] text-[#17201b]">
                     <stage.icon className="size-5" />
                   </div>
-                  <p className="break-words text-2xl font-semibold text-[#050505] sm:text-3xl">{values[index]}</p>
+                  <p className="break-words text-2xl font-semibold text-[#17201b] sm:text-3xl">{values[index]}</p>
                 </div>
-                <CardTitle className="pt-3 text-lg text-[#050505]">{stage.title}</CardTitle>
+                <CardTitle className="pt-3 text-lg text-[#17201b]">{stage.title}</CardTitle>
               </CardHeader>
               <CardContent className="px-4 pb-5 pt-0 sm:px-5">
-                <p className="text-sm leading-6 text-[#6B7280]">{stage.description}</p>
+                <p className="text-sm leading-6 text-[#636963]">{stage.description}</p>
               </CardContent>
             </Card>
           ))}
         </section>
 
-        <section className="rounded-[1.75rem] border border-black/[0.06] bg-[#fbfbf8] p-6">
+        <section className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-6">
           {feedback ? (
-            <div className="rounded-[1.25rem] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-[14px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
               {feedback}
             </div>
           ) : leads.length > 0 ? (
             <div className="grid gap-3">
               {leads.map((lead) => (
-                <div key={lead.id} className="grid gap-4 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+                <div key={lead.id} className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-medium text-[#050505]">{lead.name || "Lead sem nome"}</p>
-                      <span className="rounded-full border border-[#009b3a]/20 bg-[#009b3a]/10 px-2.5 py-1 text-xs text-[#009b3a]">
+                      <p className="font-medium text-[#17201b]">{lead.name || "Lead sem nome"}</p>
+                      <span className="rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-2.5 py-1 text-[13px] text-[#138a3e]">
                         {lead.statusLabel}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-[#7B8491]">
-                      {lead.propertyTitle || "Catálogo"} · {formatLeadSource(lead.source)} · {formatDateBR(lead.createdAt, "Data não disponível")}
+                    <p className="mt-1 text-sm text-[#636963]">
+                      {lead.propertyTitle || "Catálogo"}, {formatLeadSource(lead.source)}, {formatDateBR(lead.createdAt, "Data não disponível")}
                     </p>
-                    {lead.message ? <p className="mt-2 line-clamp-2 text-sm text-[#5F6B7A]">{lead.message}</p> : null}
+                    {lead.message ? <p className="mt-2 line-clamp-2 text-sm text-[#636963]">{lead.message}</p> : null}
                   </div>
                   <Button
                     type="button"
                     variant="ghost"
                     onClick={() => setSelectedLead(lead)}
-                    className="h-10 rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                    className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                   >
                     <Eye className="size-4" />
                     Ver detalhes
@@ -170,11 +170,11 @@ export function BrokerLeadsPage() {
             </div>
           ) : (
             <div className="py-10 text-center">
-              <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+              <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-[14px] border border-transparent bg-[#eef0ec] text-[#17201b]">
                 <UsersRound className="size-6" />
               </div>
-              <h3 className="text-xl font-semibold text-[#050505]">Nenhum lead recebido ainda.</h3>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#6B7280]">
+              <h3 className="text-xl font-semibold text-[#17201b]">Nenhum lead recebido ainda.</h3>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#636963]">
                 Compartilhe seu catálogo para começar.
               </p>
             </div>
@@ -183,12 +183,12 @@ export function BrokerLeadsPage() {
       </div>
 
       <Dialog open={!!selectedLead} onOpenChange={(open) => !open && setSelectedLead(null)}>
-        <DialogContent className="max-h-[92vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[1.75rem] border-black/[0.06] bg-white/90 text-[#050505] shadow-[0_30px_80px_rgba(15,23,42,0.12)] sm:max-w-2xl">
+        <DialogContent className="max-h-[92vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[14px] border-black/[0.06] bg-white text-[#17201b] sm:max-w-2xl">
           {selectedLead ? (
             <div className="grid gap-5">
               <div>
-                <DialogTitle className="text-2xl text-[#050505]">{selectedLead.name || "Lead sem nome"}</DialogTitle>
-                <DialogDescription className="mt-2 text-[#6B7280]">
+                <DialogTitle className="text-2xl text-[#17201b]">{selectedLead.name || "Lead sem nome"}</DialogTitle>
+                <DialogDescription className="mt-2 text-[#636963]">
                   Detalhes do lead capturado no catálogo.
                 </DialogDescription>
               </div>
@@ -202,18 +202,18 @@ export function BrokerLeadsPage() {
                 <LeadInfo label="Intenção" value={selectedLead.intent || "Sem intenção registrada"} />
               </div>
 
-              <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                <p className="text-sm text-[#6B7280]">Mensagem</p>
-                <p className="mt-2 break-words text-sm leading-6 text-[#5F6B7A]">{selectedLead.message || "Sem mensagem registrada."}</p>
+              <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                <p className="text-sm text-[#636963]">Mensagem</p>
+                <p className="mt-2 break-words text-sm leading-6 text-[#636963]">{selectedLead.message || "Sem mensagem registrada."}</p>
               </div>
 
-              <label className="grid gap-2 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                <span className="text-sm text-[#6B7280]">Status atual</span>
+              <label className="grid gap-2 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                <span className="text-sm text-[#636963]">Status atual</span>
                 <select
                   value={selectedLead.status === "NEGOTIATING" ? "CONTACTED" : selectedLead.status}
                   disabled={isUpdatingStatus}
                   onChange={(event) => updateLeadStatus(selectedLead, event.target.value as LeadRecord["status"])}
-                  className="h-10 rounded-xl border border-black/[0.06] bg-white/80 px-3 text-sm font-semibold text-[#050505] outline-none focus:ring-2 focus:ring-[#009b3a]/35"
+                  className="h-10 rounded-xl border border-black/[0.06] bg-white px-3 text-sm font-semibold text-[#17201b] outline-none focus:ring-2 focus:ring-[#138a3e]/35"
                 >
                   <option value="NEW" className="bg-white">Novo</option>
                   <option value="CONTACTED" className="bg-white">Em atendimento</option>
@@ -242,9 +242,9 @@ function formatLeadSource(source: string) {
 
 function LeadInfo({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-      <p className="text-sm text-[#6B7280]">{label}</p>
-      <p className="mt-2 break-words text-sm font-semibold text-[#050505]">{value}</p>
+    <div className="min-w-0 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+      <p className="text-sm text-[#636963]">{label}</p>
+      <p className="mt-2 break-words text-sm font-semibold text-[#17201b]">{value}</p>
     </div>
   )
 }

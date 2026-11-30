@@ -179,7 +179,7 @@ export function AgencyPortal() {
           type="button"
           variant="ghost"
           onClick={() => setFiltersOpen((current) => !current)}
-          className="h-8.5 rounded-xl border border-white/10 bg-white/5 px-4 text-white/75 hover:bg-white/10 hover:text-white"
+          className="h-8.5 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
         >
           <SlidersHorizontal className="size-4" />
           Filtros
@@ -187,13 +187,13 @@ export function AgencyPortal() {
       }
     >
       {feedback && (
-        <div className="mb-6 rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+        <div className="mb-6 rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#0f6e31]">
           {feedback}
         </div>
       )}
 
       {filtersOpen && (
-        <div className="mb-6 rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-4 text-sm text-white/65">
+        <div className="mb-6 rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-4 text-sm text-[#636963]">
           <div className="flex flex-wrap gap-2">
             {filterOptions.map((option) => (
               <Button
@@ -203,8 +203,8 @@ export function AgencyPortal() {
                 onClick={() => setActiveFilter(option)}
                 className={`h-9 rounded-full border px-4 text-sm ${
                   activeFilter === option
-                    ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE] hover:bg-[#00C853]/14"
-                    : "border-white/[0.08] bg-white/[0.04] text-white/70 hover:bg-white/[0.08] hover:text-white"
+                    ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31] hover:bg-[#138a3e]/14"
+                    : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
                 }`}
               >
                 {option}
@@ -215,21 +215,21 @@ export function AgencyPortal() {
       )}
 
       {normalizedSearch && (
-        <div className="mb-6 rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white/65">
+        <div className="mb-6 rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-3 text-sm text-[#636963]">
           Filtrando resultados...
         </div>
       )}
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         {metrics.map((metric) => (
-          <Card key={metric.title} className="rounded-[1.5rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+          <Card key={metric.title} className="rounded-[1.5rem] border-[#dfe2dc] bg-white py-0 shadow-none">
             <CardContent className="flex items-start justify-between gap-4 p-4">
               <div>
-                <p className="text-sm text-white/55">{metric.title}</p>
-                <p className="mt-2.5 text-3xl font-semibold tracking-tight text-white">{metric.value}</p>
-                <p className="mt-2 text-sm text-[#69F0AE]">{metric.change}</p>
+                <p className="text-sm text-[#636963]">{metric.title}</p>
+                <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#17201b]">{metric.value}</p>
+                <p className="mt-2 text-sm text-[#0f6e31]">{metric.change}</p>
               </div>
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]">
                 <metric.icon className="size-5" />
               </div>
             </CardContent>
@@ -240,9 +240,9 @@ export function AgencyPortal() {
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="grid gap-6">
           {showBrokersSection && (
-            <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <CardHeader className="px-6 py-5">
-                <CardTitle className="text-xl text-white">Corretores em destaque</CardTitle>
+                <CardTitle className="text-xl text-[#17201b]">Corretores em destaque</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-3 p-5 pt-0">
                 {featuredBrokers.length > 0 ? (
@@ -258,27 +258,27 @@ export function AgencyPortal() {
                           setSelectedBroker(broker)
                         }
                       }}
-                      className="grid gap-4 rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4 md:grid-cols-[minmax(0,1fr)_96px_72px_110px]"
+                      className="grid gap-4 rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4 md:grid-cols-[minmax(0,1fr)_96px_72px_110px]"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex size-11 items-center justify-center rounded-full bg-[#00C853]/15 font-semibold text-[#69F0AE]">{broker.initials}</div>
+                        <div className="flex size-11 items-center justify-center rounded-full bg-[#138a3e]/15 font-semibold text-[#0f6e31]">{broker.initials}</div>
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-medium text-white">{broker.name}</p>
-                            {broker.highlight && <span className="rounded-full border border-[#00C853]/20 bg-[#00C853]/10 px-2.5 py-1 text-[11px] text-[#69F0AE]">{broker.highlight}</span>}
+                            <p className="font-medium text-[#17201b]">{broker.name}</p>
+                            {broker.highlight && <span className="rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-2.5 py-1 text-[11px] text-[#0f6e31]">{broker.highlight}</span>}
                           </div>
-                          <p className="mt-1 text-sm text-white/45">{broker.status}</p>
+                          <p className="mt-1 text-sm text-[#636963]">{broker.status}</p>
                         </div>
                       </div>
                       <MiniMetric label="Imóveis" value={String(broker.properties)} />
                       <MiniMetric label="Leads" value={String(broker.leads)} />
                       <div className="flex items-center justify-start md:justify-end">
-                        <span className="rounded-full border border-white/[0.08] bg-black/20 px-3 py-1.5 text-xs text-white/65">{broker.status}</span>
+                        <span className="rounded-full border border-[#dfe2dc] bg-[#17201b]/5 px-3 py-1.5 text-xs text-[#636963]">{broker.status}</span>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-6 text-sm text-white/60">
+                  <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-6 text-sm text-[#636963]">
                     Nenhum corretor disponível.
                   </div>
                 )}
@@ -286,30 +286,30 @@ export function AgencyPortal() {
             </Card>
           )}
 
-          <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+          <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="text-xl text-white">Imóveis recentes</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Imóveis recentes</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4 p-5 pt-0 md:grid-cols-2 2xl:grid-cols-3">
               {showPropertiesSection && recentProperties.length > 0 ? (
                 recentProperties.map((property) => (
                   <article
                     key={property.id}
-                    className="overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(16,16,16,0.96),rgba(12,12,12,0.92))]"
+                    className="overflow-hidden rounded-[1.5rem] border border-[#dfe2dc] bg-white"
                   >
                     <div className="relative aspect-[16/9] overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={property.image} alt={property.title} className="h-full w-full object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-                        <p className="text-lg font-bold text-white">{property.price}</p>
+                        <p className="text-lg font-semibold text-white">{property.price}</p>
                         <span
                           className={`rounded-full border px-3 py-1 text-xs ${
                             property.status === "Publicado"
-                              ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]"
+                              ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]"
                               : property.status === "Rascunho"
-                                ? "border-[#ffd54f]/20 bg-[#ffd54f]/10 text-[#ffe082]"
-                                : "border-white/[0.08] bg-black/30 text-white/70"
+                                ? "border-[#ffd54f]/20 bg-[#ffd54f]/10 text-[#7a5200]"
+                                : "border-[#dfe2dc] bg-[#17201b]/5 text-[#636963]"
                           }`}
                         >
                           {property.status}
@@ -319,18 +319,18 @@ export function AgencyPortal() {
 
                     <div className="grid gap-3 p-4">
                       <div>
-                        <p className="text-base font-semibold text-white">{property.title}</p>
-                        <p className="mt-1 text-sm text-white/45">{property.location}</p>
+                        <p className="text-base font-semibold text-[#17201b]">{property.title}</p>
+                        <p className="mt-1 text-sm text-[#636963]">{property.location}</p>
                       </div>
-                      <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-sm text-white/65">
-                        <PencilLine className="size-4 text-[#69F0AE]" />
+                      <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#dfe2dc] bg-[#fafaf8] px-3 py-1.5 text-sm text-[#636963]">
+                        <PencilLine className="size-4 text-[#0f6e31]" />
                         Publicado por {property.broker.name}
                       </div>
                     </div>
                   </article>
                 ))
               ) : (
-                <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-6 text-sm text-white/60 md:col-span-2 2xl:col-span-3">
+                <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-6 text-sm text-[#636963] md:col-span-2 2xl:col-span-3">
                   Nenhum imóvel encontrado.
                 </div>
               )}
@@ -339,14 +339,14 @@ export function AgencyPortal() {
         </div>
 
         <div className="grid gap-6">
-          <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+          <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="text-xl text-white">Resumo lateral</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Resumo lateral</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 p-5 pt-0">
-              <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4"><p className="text-sm text-white/50">Corretor com mais leads</p><p className="mt-2 text-base font-semibold text-white">{brokers[0]?.name ?? "Sem dados"}</p></div>
-              <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4"><p className="text-sm text-white/50">Imóvel mais acessado</p><p className="mt-2 text-base font-semibold text-white">{properties[0]?.title ?? "Sem dados"}</p></div>
-              <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4"><p className="text-sm text-white/50">Resumo</p><p className="mt-2 text-base font-semibold text-white">Conta ativa</p></div>
+              <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4"><p className="text-sm text-[#636963]">Corretor com mais leads</p><p className="mt-2 text-base font-semibold text-[#17201b]">{brokers[0]?.name ?? "Sem dados"}</p></div>
+              <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4"><p className="text-sm text-[#636963]">Imóvel mais acessado</p><p className="mt-2 text-base font-semibold text-[#17201b]">{properties[0]?.title ?? "Sem dados"}</p></div>
+              <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4"><p className="text-sm text-[#636963]">Resumo</p><p className="mt-2 text-base font-semibold text-[#17201b]">Conta ativa</p></div>
             </CardContent>
           </Card>
         </div>
@@ -368,9 +368,9 @@ export function AgencyPortal() {
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2">
-      <p className="text-[11px] text-white/40">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-white">{value}</p>
+    <div className="rounded-xl border border-[#dfe2dc] bg-[#17201b]/5 px-3 py-2">
+      <p className="text-[11px] text-[#636963]">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-[#17201b]">{value}</p>
     </div>
   )
 }

@@ -89,7 +89,7 @@ const expenseStatuses = [
 ]
 
 const inputClass =
-  "min-h-10 w-full rounded-xl border border-slate-200 bg-white/90 px-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+  "min-h-10 w-full rounded-xl border border-[#e8ebe6] bg-white px-3 text-sm text-[#17201b] outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
 
 export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
   const [values, setValues] = useState<Record<string, string>>({ ...initialValues, ...form.defaults })
@@ -120,7 +120,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
     key: string,
     options: { type?: string; required?: boolean; placeholder?: string } = {},
   ) => (
-    <label className="grid gap-1 text-xs font-medium text-slate-600">
+    <label className="grid gap-1 text-[13px] font-medium text-[#636963]">
       {label}
       <input
         className={inputClass}
@@ -140,7 +140,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
     required = false,
     emptyLabel = "Selecione",
   ) => (
-    <label className="grid gap-1 text-xs font-medium text-slate-600">
+    <label className="grid gap-1 text-[13px] font-medium text-[#636963]">
       {label}
       <select
         className={inputClass}
@@ -266,17 +266,17 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
   return (
     <form
       onSubmit={submit}
-      className="rounded-[24px] border border-emerald-100 bg-emerald-50/55 p-3 shadow-sm sm:p-4"
+      className="rounded-[24px] border border-[#c9cdc7] bg-[#e3efe6]/55 p-3 sm:p-4"
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-950 sm:text-base">{form.title}</h3>
-          <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500">{form.description}</p>
+          <h3 className="text-sm font-semibold text-[#17201b] sm:text-base">{form.title}</h3>
+          <p className="mt-1 max-w-2xl text-[13px] leading-5 text-[#636963]">{form.description}</p>
         </div>
         <button
           type="button"
           onClick={onCancel}
-          className="grid size-8 shrink-0 place-items-center rounded-full border border-white bg-white text-slate-500"
+          className="grid size-8 shrink-0 place-items-center rounded-full border border-white bg-white text-[#636963]"
           aria-label="Fechar formulário"
         >
           <X className="size-3.5" />
@@ -286,7 +286,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
       {form.kind === "property" ? (
         <div className="grid gap-2.5">
           <div className="grid grid-cols-2 gap-2">
-            <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-emerald-300 bg-white/80 px-3 text-xs font-semibold text-emerald-800">
+            <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#c9cdc7] bg-white px-3 text-[13px] font-semibold text-[#0f6e31]">
               <ImagePlus className="size-4" />
               Adicionar fotos
               <input
@@ -300,10 +300,10 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
             <button
               type="button"
               onClick={toggleRecording}
-              className={`flex min-h-10 items-center justify-center gap-2 rounded-xl border px-3 text-xs font-semibold transition ${
+              className={`flex min-h-10 items-center justify-center gap-2 rounded-xl border px-3 text-[13px] font-semibold transition ${
                 isRecording
-                  ? "border-emerald-300 bg-emerald-950 text-white"
-                  : "border-slate-200 bg-white/80 text-slate-700"
+                  ? "border-[#c9cdc7] bg-[#17201b] text-white"
+                  : "border-[#e8ebe6] bg-white text-[#636963]"
               }`}
             >
               {isRecording ? <Square className="size-3.5" /> : <Mic className="size-4" />}
@@ -311,7 +311,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
             </button>
           </div>
 
-          <label className="grid gap-1 text-xs font-medium text-slate-600">
+          <label className="grid gap-1 text-[13px] font-medium text-[#636963]">
             Principais detalhes
             <textarea
               className={`${inputClass} min-h-20 resize-none py-2.5`}
@@ -380,7 +380,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
               {select("Status", "status", incomeStatuses, true)}
               {field("Data recebida (opcional)", "occurredAt", { type: "date" })}
               {select("Conta (opcional)", "accountId", form.accounts ?? [], false, "Sem conta vinculada")}
-              <label className="grid gap-1 text-xs font-medium text-slate-600 sm:col-span-2">
+              <label className="grid gap-1 text-[13px] font-medium text-[#636963] sm:col-span-2">
                 Observação (opcional)
                 <textarea className={`${inputClass} min-h-20 resize-none py-2.5`} value={values.notes ?? ""} onChange={(event) => set("notes", event.target.value)} />
               </label>
@@ -398,7 +398,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
               {select("Status", "status", expenseStatuses, true)}
               {field("Data do pagamento (opcional)", "occurredAt", { type: "date" })}
               {select("Conta (opcional)", "accountId", form.accounts ?? [], false, "Sem conta vinculada")}
-              <label className="grid gap-1 text-xs font-medium text-slate-600 sm:col-span-2">
+              <label className="grid gap-1 text-[13px] font-medium text-[#636963] sm:col-span-2">
                 Observação (opcional)
                 <textarea className={`${inputClass} min-h-20 resize-none py-2.5`} value={values.notes ?? ""} onChange={(event) => set("notes", event.target.value)} />
               </label>
@@ -414,7 +414,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
               {field("Previsão de recebimento", "dueDate", { type: "date", required: true })}
               {select("Status", "status", incomeStatuses, true)}
               {field("Recebido em (opcional)", "occurredAt", { type: "date" })}
-              <label className="grid gap-1 text-xs font-medium text-slate-600 sm:col-span-2">
+              <label className="grid gap-1 text-[13px] font-medium text-[#636963] sm:col-span-2">
                 Observação (opcional)
                 <textarea className={`${inputClass} min-h-20 resize-none py-2.5`} value={values.notes ?? ""} onChange={(event) => set("notes", event.target.value)} />
               </label>
@@ -425,7 +425,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
 
       {form.kind === "document" ? (
         <div className="mt-3">
-          <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-emerald-300 bg-white/80 px-3 text-xs font-semibold text-emerald-800">
+          <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#c9cdc7] bg-white px-3 text-[13px] font-semibold text-[#0f6e31]">
             <ImagePlus className="size-4" />
             Selecionar PDF
             <input
@@ -438,7 +438,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
         </div>
       ) : null}
 
-      {fileError ? <p className="mt-2 text-xs text-red-600">{fileError}</p> : null}
+      {fileError ? <p className="mt-2 text-[13px] text-red-600">{fileError}</p> : null}
 
       {attachments.length ? (
         <div className="mt-2.5 flex gap-2 overflow-x-auto pb-1">
@@ -451,7 +451,7 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
                   className="size-16 rounded-xl object-cover"
                 />
               ) : (
-                <span className="flex h-10 max-w-56 items-center rounded-xl bg-white px-3 text-xs text-slate-600">
+                <span className="flex h-10 max-w-56 items-center rounded-xl bg-white px-3 text-[13px] text-[#636963]">
                   {attachment.name}
                 </span>
               )}
@@ -476,14 +476,14 @@ export function CosLaunchInlineForm({ form, busy, onCancel, onSubmit }: Props) {
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-10 rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-600"
+          className="min-h-10 rounded-full border border-[#e8ebe6] bg-white px-4 text-[13px] font-semibold text-[#636963]"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={submitDisabled}
-          className="min-h-10 rounded-full bg-emerald-950 px-5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="min-h-10 rounded-full bg-[#17201b] px-5 text-[13px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {busy ? "Processando..." : form.submitLabel}
         </button>

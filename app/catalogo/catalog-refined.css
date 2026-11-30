@@ -124,3 +124,14 @@ html[data-eme-catalog-theme='dark'] .catalog-property-contact-bar { background: 
   .catalog-property-contact-bar .catalog-callback { order: 3; width: 100%; background: transparent; box-shadow: none; border: 0; }
   .catalog-property-modal .eme-catalog-property-dialog-layout { max-height: calc(94dvh - 120px); }
 }
+
+/* Sistema visual premium do EME (tema claro do catálogo). */
+.catalog-refined:not([data-catalog-theme='dark']) {
+  --catalog-paper: #f6f6f3;
+  --catalog-ink: #17201b;
+  --catalog-muted: #636963;
+  --catalog-line: #dfe2dc;
+  --catalog-accent: #138a3e;
+}
+.catalog-refined { font-family: var(--font-eme-portal), 'Hanken Grotesk', system-ui, sans-serif; }
+.catalog-refined[data-catalog-theme='dark'] { --catalog-accent: #8fd3a6; }

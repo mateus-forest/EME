@@ -100,7 +100,7 @@ export function AdminSubscriptionsPage() {
       headerControls={
         <div className="flex flex-1 flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative w-full max-w-[22rem]">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#98A2B3]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#636963]" />
             <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar usuário ou plano" className="h-10 rounded-xl pl-10" />
           </div>
           <div className="flex flex-wrap gap-2">
@@ -118,7 +118,7 @@ export function AdminSubscriptionsPage() {
         </div>
       }
     >
-      {feedback ? <div className="mb-5 rounded-[1.1rem] border border-[#d7ebdd] bg-[#eef9f1] px-4 py-3 text-sm text-[#0f7a35]">{feedback}</div> : null}
+      {feedback ? <div className="mb-5 rounded-[1.1rem] border border-[#c9dccf] bg-[#e3efe6] px-4 py-3 text-sm text-[#0f6e31]">{feedback}</div> : null}
 
       <div className="grid gap-5">
         <AdminMetricGrid>
@@ -158,10 +158,10 @@ export function AdminSubscriptionsPage() {
             columns={["Usuário", "Plano", "Status", "Financeiro", "Valor", "Próxima cobrança", "Ações"]}
             rows={filteredSubscriptions.map((subscription) => [
               <div key={`${subscription.id}-name`}>
-                <p className="font-semibold text-[#111827]">{subscription.clientName}</p>
-                <p className="mt-1 text-xs text-[#8B95A1]">{subscription.type}</p>
+                <p className="font-semibold text-[#17201b]">{subscription.clientName}</p>
+                <p className="mt-1 text-xs text-[#636963]">{subscription.type}</p>
               </div>,
-              <span key={`${subscription.id}-plan`} className="text-[#111827]">{subscription.plan}</span>,
+              <span key={`${subscription.id}-plan`} className="text-[#17201b]">{subscription.plan}</span>,
               <AdminBadge key={`${subscription.id}-status`} tone={subscription.status === "Ativo" ? "success" : "warning"}>
                 {subscription.status}
               </AdminBadge>,
@@ -177,7 +177,7 @@ export function AdminSubscriptionsPage() {
               >
                 {subscription.financialStatus}
               </AdminBadge>,
-              <span key={`${subscription.id}-value`} className="text-[#111827]">{formatCurrencyBRL(subscription.monthlyValue)}</span>,
+              <span key={`${subscription.id}-value`} className="text-[#17201b]">{formatCurrencyBRL(subscription.monthlyValue)}</span>,
               <span key={`${subscription.id}-next`}>{subscription.nextBillingAt}</span>,
               <div key={`${subscription.id}-actions`} className="flex flex-wrap justify-end gap-2">
                 <ActionButton label="Detalhes" onClick={() => setSelectedSubscription(subscription)} />
@@ -195,12 +195,12 @@ export function AdminSubscriptionsPage() {
       </div>
 
       <Dialog open={Boolean(selectedSubscription)} onOpenChange={(open) => !open && setSelectedSubscription(null)}>
-        <DialogContent className="max-w-xl border-black/[0.06] bg-white text-[#050505]">
+        <DialogContent className="max-w-xl border-black/[0.06] bg-white text-[#17201b]">
           {selectedSubscription ? (
             <>
               <DialogHeader>
                 <DialogTitle>{selectedSubscription.clientName}</DialogTitle>
-                <DialogDescription className="text-[#6B7280]">
+                <DialogDescription className="text-[#636963]">
                   Detalhes do plano, da cobrança e do ciclo atual da assinatura.
                 </DialogDescription>
               </DialogHeader>
@@ -221,11 +221,11 @@ export function AdminSubscriptionsPage() {
 
               <DialogFooter>
                 {(selectedSubscription.financialStatus === "Atraso leve" || selectedSubscription.financialStatus === "Inadimplente") && (
-                  <Button type="button" variant="ghost" onClick={() => void handleSendNotification(selectedSubscription)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#111827]">
+                  <Button type="button" variant="ghost" onClick={() => void handleSendNotification(selectedSubscription)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]">
                     Enviar notificação
                   </Button>
                 )}
-                <Button type="button" onClick={() => void handleToggleStatus(selectedSubscription)} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633]">
+                <Button type="button" onClick={() => void handleToggleStatus(selectedSubscription)} className="h-10 rounded-xl bg-[#138a3e] px-4 text-sm font-semibold text-white hover:bg-[#0f6e31]">
                   {selectedSubscription.status === "Ativo" ? "Cancelar assinatura" : "Ativar assinatura"}
                 </Button>
               </DialogFooter>
@@ -244,8 +244,8 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       className={`rounded-full border px-3 py-2 text-sm transition-colors ${
         active
-          ? "border-[#d7ebdd] bg-[#eef9f1] text-[#0f7a35]"
-          : "border-black/[0.06] bg-white text-[#5F6B7A] hover:border-black/[0.12] hover:text-[#111827]"
+          ? "border-[#c9dccf] bg-[#e3efe6] text-[#0f6e31]"
+          : "border-black/[0.06] bg-white text-[#636963] hover:border-black/[0.12] hover:text-[#17201b]"
       }`}
     >
       {children}
@@ -258,7 +258,7 @@ function ActionButton({ label, onClick }: { label: string; onClick: () => void }
     <button
       type="button"
       onClick={onClick}
-      className="rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-xs font-medium text-[#4B5563] transition-colors hover:border-black/[0.12] hover:text-[#111827]"
+      className="rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-xs font-medium text-[#636963] transition-colors hover:border-black/[0.12] hover:text-[#17201b]"
     >
       {label}
     </button>

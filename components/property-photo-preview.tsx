@@ -14,7 +14,7 @@ export function PropertyPhotoPreview({ src, index }: { src: string; index: numbe
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
-          alt={`Foto ${index + 1}${index === 0 ? " · capa atual" : ""}`}
+          alt={`Foto ${index + 1}${index === 0 ? ", capa atual" : ""}`}
           className="h-full w-full object-contain"
           loading="lazy"
           decoding="async"
@@ -22,12 +22,12 @@ export function PropertyPhotoPreview({ src, index }: { src: string; index: numbe
           onError={() => setFailed(true)}
         />
       </div>
-      <figcaption className="grid gap-1 px-3 pb-12 pt-2 text-xs leading-5 text-[#475467]" aria-live="polite">
-        <span className="font-medium">Foto {index + 1}{index === 0 ? " · capa atual" : ""}</span>
+      <figcaption className="grid gap-1 px-3 pb-12 pt-2 text-[13px] leading-5 text-[#475467]" aria-live="polite">
+        <span className="font-medium">Foto {index + 1}{index === 0 ? ", capa atual" : ""}</span>
         {failed ? <span>Não foi possível carregar a foto. Reenvie o original se o problema persistir.</span> : details ? (
           <>
             <span>{details.dimensions}</span>
-            <span className={details.coverEligible ? "text-[#008633]" : "text-amber-800"}>{details.status}</span>
+            <span className={details.coverEligible ? "text-[#0f6e31]" : "text-amber-800"}>{details.status}</span>
           </>
         ) : <span>Conferindo dimensões do original…</span>}
       </figcaption>

@@ -359,15 +359,15 @@ export function BrokerStudioIaInstagramPage() {
   return (
     <BrokerPageShell title="Studio IA">
       <div className="min-w-0 grid gap-4 sm:gap-5">
-        <section className="rounded-[1.75rem] border border-black/[0.06] bg-white/90 p-4 shadow-[0_18px_60px_rgba(15,23,42,0.06)] sm:p-5 lg:p-6">
+        <section className="rounded-[14px] border border-black/[0.06] bg-white p-4 sm:p-5 lg:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#009b3a]/18 bg-[#eef9f1] px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-[#009b3a]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#138a3e]/18 bg-[#eef9f1] px-3 py-1 text-[13px] font-medium text-[#138a3e]">
                 <Instagram className="size-3.5" />
                 Conteúdo para redes sociais
               </div>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#050505]">Criar campanha</h2>
-              <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F6B7A]">
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#17201b]">Criar campanha</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-[#636963]">
                 Crie conteúdo completo para divulgar seus imóveis nas redes sociais.
               </p>
             </div>
@@ -375,7 +375,7 @@ export function BrokerStudioIaInstagramPage() {
               <Button
                 asChild
                 variant="ghost"
-                className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
               >
                 <Link href="/corretor/studio-ia">
                   <ChevronLeft className="size-4" />
@@ -394,10 +394,10 @@ export function BrokerStudioIaInstagramPage() {
             return (
               <div
                 key={step.id}
-                className={`rounded-[1.15rem] border px-4 py-3 text-sm ${isActive ? "border-[#009b3a]/25 bg-[#eef9f1] text-[#009b3a]" : isComplete ? "border-black/[0.06] bg-white text-[#050505]" : "border-black/[0.06] bg-[#fbfbf8] text-[#7B8491]"}`}
+                className={`rounded-[12px] border px-4 py-3 text-sm ${isActive ? "border-[#138a3e]/25 bg-[#eef9f1] text-[#138a3e]" : isComplete ? "border-black/[0.06] bg-white text-[#17201b]" : "border-black/[0.06] bg-[#fafaf8] text-[#636963]"}`}
               >
                 <div className="flex items-center gap-3">
-                  <span className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold ${isActive ? "bg-[#009b3a] text-white" : isComplete ? "bg-[#050505] text-white" : "bg-white text-[#7B8491]"}`}>
+                  <span className={`inline-flex size-6 items-center justify-center rounded-full text-[13px] font-semibold ${isActive ? "bg-[#17201b] text-[#f6f6f3]" : isComplete ? "bg-[#17201b] text-white" : "bg-white text-[#636963]"}`}>
                     {isComplete ? <CheckCircle2 className="size-3.5" /> : index + 1}
                   </span>
                   <span>{step.label}</span>
@@ -408,22 +408,22 @@ export function BrokerStudioIaInstagramPage() {
         </section>
 
         <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.15fr)_20rem]">
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-xl text-[#050505]">Fluxo visual</CardTitle>
-              <p className="text-sm leading-6 text-[#6B7280]">
+              <CardTitle className="text-xl text-[#17201b]">Fluxo visual</CardTitle>
+              <p className="text-sm leading-6 text-[#636963]">
                 O Studio usa a mesma experiência em etapas e agora gera o conteúdo real no servidor para este fluxo.
               </p>
             </CardHeader>
             <CardContent className="grid min-w-0 gap-4 p-4 pt-0 sm:p-5 sm:pt-0">
-              <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+              <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex size-11 items-center justify-center rounded-2xl border border-[#009b3a]/16 bg-white text-[#009b3a]">
+                  <div className="flex size-11 items-center justify-center rounded-[14px] border border-[#138a3e]/16 bg-white text-[#138a3e]">
                     <Instagram className="size-5" />
                   </div>
                   <div>
-                    <p className="text-base font-semibold text-[#050505]">Criar campanha</p>
-                    <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+                    <p className="text-base font-semibold text-[#17201b]">Criar campanha</p>
+                    <p className="mt-1 text-sm leading-6 text-[#636963]">
                       Monte uma campanha com peças reais prontas para feed, story, carrossel, legenda, CTA e hashtags.
                     </p>
                   </div>
@@ -431,10 +431,10 @@ export function BrokerStudioIaInstagramPage() {
               </div>
 
               <div className="grid gap-4">
-                <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+                <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">1. Selecionar imóvel</p>
-                    <span className="text-xs text-[#7B8491]">{formatCountLabel(propertyOptions.length, "imóvel disponível", "imóveis disponíveis")}</span>
+                    <p className="text-[13px] font-semibold text-[#636963]">1. Selecionar imóvel</p>
+                    <span className="text-[13px] text-[#636963]">{formatCountLabel(propertyOptions.length, "imóvel disponível", "imóveis disponíveis")}</span>
                   </div>
 
                   {isLoading ? (
@@ -445,7 +445,7 @@ export function BrokerStudioIaInstagramPage() {
                         aria-label="Imóvel para campanha"
                         value={selectedPropertyId}
                         onChange={(event) => handlePropertyChange(event.target.value)}
-                        className="h-11 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#050505] outline-none focus:ring-2 focus:ring-[#009b3a]/25"
+                        className="h-11 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#17201b] outline-none focus:ring-2 focus:ring-[#138a3e]/25"
                       >
                         {propertyOptions.map((property) => (
                           <option key={property.id} value={property.id}>
@@ -455,26 +455,26 @@ export function BrokerStudioIaInstagramPage() {
                       </select>
 
                       {selectedProperty ? (
-                        <div className="flex min-w-0 items-center gap-3 rounded-[1.15rem] border border-black/[0.06] bg-white p-3">
+                        <div className="flex min-w-0 items-center gap-3 rounded-[12px] border border-black/[0.06] bg-white p-3">
                           {coverImage ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={coverImage} alt="Fotografia selecionada do imóvel" className="size-20 shrink-0 rounded-xl object-cover" />
                           ) : (
-                            <span className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-[#f4f6f8] text-[#8B95A1]">
+                            <span className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-[#fafaf8] text-[#636963]">
                               <ImagePlus className="size-5" />
                             </span>
                           )}
                           <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-semibold text-[#050505]">{selectedProperty.title}</p>
-                              <p className="mt-1 truncate text-sm text-[#6B7280]">
+                              <p className="font-semibold text-[#17201b]">{selectedProperty.title}</p>
+                              <p className="mt-1 truncate text-sm text-[#636963]">
                                 {selectedProperty.neighborhood}, {selectedProperty.city}
                               </p>
-                              <p className={`mt-2 text-xs ${coverImage ? "text-[#08752f]" : "text-[#b45309]"}`}>
+                              <p className={`mt-2 text-[13px] ${coverImage ? "text-[#08752f]" : "text-[#b45309]"}`}>
                                 {coverImage ? "Esta foto será usada no Feed e Story." : "Adicione uma foto real para gerar as peças."}
                               </p>
                             </div>
-                            <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${selectedProperty.status === "Publicado" ? "bg-[#eef9f1] text-[#009b3a]" : "bg-[#f2f4f7] text-[#667085]"}`}>
+                            <span className={`rounded-full px-2.5 py-1 text-[13px] font-medium ${selectedProperty.status === "Publicado" ? "bg-[#eef9f1] text-[#138a3e]" : "bg-[#fafaf8] text-[#636963]"}`}>
                               {selectedProperty.status}
                             </span>
                           </div>
@@ -485,7 +485,7 @@ export function BrokerStudioIaInstagramPage() {
                         type="button"
                         onClick={goToConfiguration}
                         disabled={!canAdvanceToConfiguration}
-                        className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633] disabled:opacity-60"
+                        className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e] disabled:opacity-60"
                       >
                         Avançar para configuração
                         <ArrowRight className="size-4" />
@@ -496,20 +496,20 @@ export function BrokerStudioIaInstagramPage() {
                   )}
                 </div>
 
-                <div className={`rounded-[1.25rem] border p-4 ${currentStep === "selection" ? "border-black/[0.06] bg-[#f6f7f4] opacity-65" : "border-black/[0.06] bg-[#fbfbf8]"}`}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">2. Configuração</p>
+                <div className={`rounded-[14px] border p-4 ${currentStep === "selection" ? "border-black/[0.06] bg-[#fafaf8] opacity-65" : "border-black/[0.06] bg-[#fafaf8]"}`}>
+                  <p className="text-[13px] font-semibold text-[#636963]">2. Configuração</p>
 
                   {selectedProperty ? (
                     <div className="mt-3 grid gap-4">
                       <div>
-                        <p className="text-sm font-medium text-[#050505]">Escolha o objetivo da campanha</p>
+                        <p className="text-sm font-medium text-[#17201b]">Escolha o objetivo da campanha</p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {goalOptions.map((goal) => (
                             <button
                               key={goal}
                               type="button"
                               onClick={() => setSelectedGoal(goal)}
-                              className={`rounded-full border px-4 py-2 text-sm transition-colors ${selectedGoal === goal ? "border-[#009b3a]/25 bg-[#eef9f1] text-[#009b3a]" : "border-black/[0.06] bg-white text-[#5F6B7A] hover:bg-[#f7f8f5] hover:text-[#050505]"}`}
+                              className={`rounded-full border px-4 py-2 text-sm transition-colors ${selectedGoal === goal ? "border-[#138a3e]/25 bg-[#eef9f1] text-[#138a3e]" : "border-black/[0.06] bg-white text-[#636963] hover:bg-[#fafaf8] hover:text-[#17201b]"}`}
                             >
                               {goalLabels[goal]}
                             </button>
@@ -518,8 +518,8 @@ export function BrokerStudioIaInstagramPage() {
                       </div>
 
                       <div>
-                        <p className="text-sm font-medium text-[#050505]">Motor de conteúdo</p>
-                        <p className="mt-1 text-xs text-[#8B95A1]">
+                        <p className="text-sm font-medium text-[#17201b]">Motor de conteúdo</p>
+                        <p className="mt-1 text-[13px] text-[#636963]">
                           O layout das peças permanece o mesmo; muda apenas a geração dos textos.
                         </p>
                         <div className="mt-3 grid gap-2 sm:grid-cols-2" data-testid="campaign-provider-options">
@@ -532,10 +532,10 @@ export function BrokerStudioIaInstagramPage() {
                                 onClick={() => setSelectedProvider(provider)}
                                 aria-pressed={selectedProvider === provider}
                                 data-testid={`campaign-provider-${provider}`}
-                                className={`rounded-xl border px-4 py-3 text-left text-sm transition-colors ${selectedProvider === provider ? "border-[#009b3a]/25 bg-[#eef9f1] text-[#009b3a]" : "border-black/[0.06] bg-white text-[#5F6B7A] hover:bg-[#f7f8f5] hover:text-[#050505]"}`}
+                                className={`rounded-xl border px-4 py-3 text-left text-sm transition-colors ${selectedProvider === provider ? "border-[#138a3e]/25 bg-[#eef9f1] text-[#138a3e]" : "border-black/[0.06] bg-white text-[#636963] hover:bg-[#fafaf8] hover:text-[#17201b]"}`}
                               >
-                                <span className="block font-semibold">{STUDIO_PROVIDER_LABELS[provider]}{provider === "openai" ? " · Recomendado" : ""}</span>
-                                <span className="mt-1 block text-xs font-normal leading-5 text-[#7B8491]">{provider === "openai" ? "Consistente para campanhas imobiliárias." : "Alternativa criativa para conteúdo e linguagem."}</span>
+                                <span className="block font-semibold">{STUDIO_PROVIDER_LABELS[provider]}{provider === "openai" ? ", Recomendado" : ""}</span>
+                                <span className="mt-1 block text-[13px] font-normal leading-5 text-[#636963]">{provider === "openai" ? "Consistente para campanhas imobiliárias." : "Alternativa criativa para conteúdo e linguagem."}</span>
                               </button>
                             )
                           })}
@@ -546,45 +546,45 @@ export function BrokerStudioIaInstagramPage() {
                         type="button"
                         onClick={startProcessing}
                         disabled={!canProcess}
-                        className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633] disabled:opacity-60"
+                        className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e] disabled:opacity-60"
                       >
                         {isSubmitting ? "Gerando campanha" : "Gerar campanha"}
                         <Wand2 className="size-4" />
                       </Button>
-                      <p className="text-sm text-[#6B7280]">Consome 10 Créditos IA por execução.</p>
+                      <p className="text-sm text-[#636963]">Consome 10 Créditos IA por execução.</p>
                       {generationError ? (
                         <p className="text-sm text-[#D14343]">{generationError}</p>
                       ) : null}
                       {creditBlock ? (
-                        <Button asChild variant="ghost" className="h-9 w-fit rounded-xl border border-black/[0.06] bg-white px-3 text-[#4B5563] hover:bg-white hover:text-[#050505]">
+                        <Button asChild variant="ghost" className="h-9 w-fit rounded-xl border border-black/[0.06] bg-white px-3 text-[#636963] hover:bg-white hover:text-[#17201b]">
                           <Link href={creditBlock.ctaHref}>{creditBlock.ctaLabel}</Link>
                         </Button>
                       ) : null}
                     </div>
                   ) : (
-                    <p className="mt-3 text-sm text-[#6B7280]">Escolha um imóvel primeiro para liberar a configuração.</p>
+                    <p className="mt-3 text-sm text-[#636963]">Escolha um imóvel primeiro para liberar a configuração.</p>
                   )}
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-xl text-[#050505]">Resumo do fluxo</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Resumo do fluxo</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 p-5 pt-0">
               {visualSummary.map((item) => (
-                <div key={item.label} className="rounded-[1.15rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">{item.label}</p>
-                  <p className="mt-2 text-sm font-semibold text-[#050505]">{item.value}</p>
+                <div key={item.label} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                  <p className="text-[13px] font-semibold text-[#636963]">{item.label}</p>
+                  <p className="mt-2 text-sm font-semibold text-[#17201b]">{item.value}</p>
                 </div>
               ))}
 
-              <div className="rounded-[1.15rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">Aprovações da campanha</p>
-                <p className="mt-2 text-sm font-semibold text-[#050505]">{approvedItemsCount} de 6 peças revisadas</p>
-                <p className="mt-2 text-sm leading-6 text-[#6B7280]">
+              <div className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                <p className="text-[13px] font-semibold text-[#636963]">Aprovações da campanha</p>
+                <p className="mt-2 text-sm font-semibold text-[#17201b]">{approvedItemsCount} de 6 peças revisadas</p>
+                <p className="mt-2 text-sm leading-6 text-[#636963]">
                   Cada item da campanha possui sua própria aprovação para manter a mesma lógica de revisão do Studio IA.
                 </p>
               </div>
@@ -593,10 +593,10 @@ export function BrokerStudioIaInstagramPage() {
         </section>
 
         <section className="grid min-w-0 gap-4">
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-xl text-[#050505]">Resultado e aprovação</CardTitle>
-              <p className="text-sm leading-6 text-[#6B7280]">
+              <CardTitle className="text-xl text-[#17201b]">Resultado e aprovação</CardTitle>
+              <p className="text-sm leading-6 text-[#636963]">
                 Revise a campanha gerada, aprove cada peça e finalize a campanha quando estiver pronta.
               </p>
             </CardHeader>
@@ -605,7 +605,7 @@ export function BrokerStudioIaInstagramPage() {
                 <EmeLoading
                   message="Gerando campanha com IA"
                   description={`Montando a campanha para Instagram com foco em ${selectedGoal.toLowerCase()} e usando a fotografia real do imóvel.`}
-                  className="min-h-64 border border-[#009b3a]/18 bg-[#eef9f1]"
+                  className="min-h-64 border border-[#138a3e]/18 bg-[#eef9f1]"
                 />
               ) : currentStep === "result" || currentStep === "approval" ? (
                 <div className="grid gap-4">
@@ -616,11 +616,11 @@ export function BrokerStudioIaInstagramPage() {
                       onApprove={() => toggleItemApproval("postFeed")}
                       content={
                         postFeedPreviewSrc ? (
-                          <div className="overflow-hidden rounded-[1.2rem] border border-black/[0.06] bg-white">
+                          <div className="overflow-hidden rounded-[14px] border border-black/[0.06] bg-white">
                             <img src={postFeedPreviewSrc} alt="Preview do post feed" className="aspect-square w-full object-cover" />
                           </div>
                         ) : (
-                          <div className="flex aspect-square items-center justify-center rounded-[1.2rem] border border-black/[0.06] bg-[#fbfbf8] p-6 text-center text-sm text-[#6B7280]">
+                          <div className="flex aspect-square items-center justify-center rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-6 text-center text-sm text-[#636963]">
                             O preview oficial do template sera exibido assim que a campanha estiver disponivel.
                           </div>
                         )
@@ -633,11 +633,11 @@ export function BrokerStudioIaInstagramPage() {
                       onApprove={() => toggleItemApproval("story")}
                       content={
                         storyPreviewSrc ? (
-                          <div className="mx-auto w-full max-w-[20rem] overflow-hidden rounded-[1.6rem] border border-black/[0.06] bg-white shadow-[0_18px_50px_rgba(15,23,42,0.08)]">
-                            <img src={storyPreviewSrc} alt="Preview do story" className="aspect-[9/16] w-full object-contain bg-[#f8faf8]" />
+                          <div className="mx-auto w-full max-w-[20rem] overflow-hidden rounded-[14px] border border-black/[0.06] bg-white">
+                            <img src={storyPreviewSrc} alt="Preview do story" className="aspect-[9/16] w-full object-contain bg-[#fafaf8]" />
                           </div>
                         ) : (
-                          <div className="mx-auto flex aspect-[9/16] w-full max-w-[20rem] items-center justify-center rounded-[1.6rem] border border-black/[0.06] bg-[#fbfbf8] p-6 text-center text-sm text-[#6B7280]">
+                          <div className="mx-auto flex aspect-[9/16] w-full max-w-[20rem] items-center justify-center rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-6 text-center text-sm text-[#636963]">
                             O preview oficial do template sera exibido assim que a campanha estiver disponivel.
                           </div>
                         )
@@ -651,11 +651,11 @@ export function BrokerStudioIaInstagramPage() {
                       content={
                         <div className="grid gap-3 sm:grid-cols-3">
                           {preview?.carousel.map((slide, index) => (
-                            <div key={`${slide}-${index}`} className="rounded-[1.15rem] border border-black/[0.06] bg-white p-4">
-                              <span className="rounded-full bg-[#eef9f1] px-2.5 py-1 text-[11px] font-medium text-[#009b3a]">
+                            <div key={`${slide}-${index}`} className="rounded-[12px] border border-black/[0.06] bg-white p-4">
+                              <span className="rounded-full bg-[#eef9f1] px-2.5 py-1 text-[13px] font-medium text-[#138a3e]">
                                 Slide {index + 1}
                               </span>
-                              <p className="mt-4 text-sm font-semibold leading-6 text-[#050505]">{slide}</p>
+                              <p className="mt-4 text-sm font-semibold leading-6 text-[#17201b]">{slide}</p>
                             </div>
                           ))}
                         </div>
@@ -666,7 +666,7 @@ export function BrokerStudioIaInstagramPage() {
                       title="Legenda"
                       approved={approvedItems.caption}
                       onApprove={() => toggleItemApproval("caption")}
-                      content={<p className="rounded-[1.15rem] border border-black/[0.06] bg-white p-4 text-sm leading-6 text-[#5F6B7A]">{preview?.caption}</p>}
+                      content={<p className="rounded-[12px] border border-black/[0.06] bg-white p-4 text-sm leading-6 text-[#636963]">{preview?.caption}</p>}
                     />
 
                     <PreviewCard
@@ -674,8 +674,8 @@ export function BrokerStudioIaInstagramPage() {
                       approved={approvedItems.cta}
                       onApprove={() => toggleItemApproval("cta")}
                       content={
-                        <div className="rounded-[1.15rem] border border-black/[0.06] bg-white p-4">
-                          <div className="inline-flex rounded-full bg-[#009b3a] px-4 py-2 text-sm font-semibold text-white">
+                        <div className="rounded-[12px] border border-black/[0.06] bg-white p-4">
+                          <div className="inline-flex rounded-full bg-[#17201b] px-4 py-2 text-sm font-semibold text-[#f6f6f3]">
                             {preview?.cta}
                           </div>
                         </div>
@@ -687,9 +687,9 @@ export function BrokerStudioIaInstagramPage() {
                       approved={approvedItems.hashtags}
                       onApprove={() => toggleItemApproval("hashtags")}
                       content={
-                        <div className="flex flex-wrap gap-2 rounded-[1.15rem] border border-black/[0.06] bg-white p-4">
+                        <div className="flex flex-wrap gap-2 rounded-[12px] border border-black/[0.06] bg-white p-4">
                           {preview?.hashtags.map((tag) => (
-                            <span key={tag} className="rounded-full bg-[#f4f6f8] px-3 py-1.5 text-sm text-[#4B5563]">
+                            <span key={tag} className="rounded-full bg-[#fafaf8] px-3 py-1.5 text-sm text-[#636963]">
                               {tag}
                             </span>
                           ))}
@@ -698,13 +698,13 @@ export function BrokerStudioIaInstagramPage() {
                     />
                   </div>
 
-                  <div className={`rounded-[1.25rem] border p-4 ${currentStep === "approval" ? "border-[#009b3a]/22 bg-[#eef9f1]" : "border-black/[0.06] bg-[#fbfbf8]"}`}>
+                  <div className={`rounded-[14px] border p-4 ${currentStep === "approval" ? "border-[#138a3e]/22 bg-[#eef9f1]" : "border-black/[0.06] bg-[#fafaf8]"}`}>
                     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                       <div>
-                        <p className="text-base font-semibold text-[#050505]">
+                        <p className="text-base font-semibold text-[#17201b]">
                           {currentStep === "approval" ? "Campanha aprovada com sucesso" : "Campanha pronta para revisão"}
                         </p>
-                        <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+                        <p className="mt-1 text-sm leading-6 text-[#636963]">
                           {currentStep === "approval"
                             ? `A campanha versão ${approvedVersion ?? resultVersion} foi aprovada para o objetivo ${selectedGoal.toLowerCase()}.`
                             : "Revise cada peça da campanha, aprove os itens desejados e finalize ou gere outra versão."}
@@ -716,7 +716,7 @@ export function BrokerStudioIaInstagramPage() {
                             <Button
                               type="button"
                               onClick={approveCampaign}
-                              className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633]"
+                              className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e]"
                             >
                               Aprovar campanha
                               <CheckCircle2 className="size-4" />
@@ -725,7 +725,7 @@ export function BrokerStudioIaInstagramPage() {
                               type="button"
                               variant="ghost"
                               onClick={generateAnotherVersion}
-                              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                             >
                               Gerar nova versão
                               <RefreshCcw className="size-4" />
@@ -734,7 +734,7 @@ export function BrokerStudioIaInstagramPage() {
                               asChild
                               type="button"
                               variant="ghost"
-                              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                             >
                               <Link href="/corretor/studio-ia">
                                 Voltar ao Studio IA
@@ -747,7 +747,7 @@ export function BrokerStudioIaInstagramPage() {
                               type="button"
                               variant="ghost"
                               onClick={generateAnotherVersion}
-                              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                             >
                               Gerar nova versão
                               <RefreshCcw className="size-4" />
@@ -756,7 +756,7 @@ export function BrokerStudioIaInstagramPage() {
                               asChild
                               type="button"
                               variant="ghost"
-                              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                             >
                               <Link href="/corretor/studio-ia">
                                 Voltar ao Studio IA
@@ -769,10 +769,10 @@ export function BrokerStudioIaInstagramPage() {
                   </div>
                 </div>
               ) : (
-                <div className="flex min-h-64 flex-col items-center justify-center rounded-[1.35rem] border border-dashed border-black/[0.08] bg-[#fbfbf8] px-6 text-center">
-                  <ImagePlus className="size-8 text-[#8B95A1]" />
-                  <p className="mt-4 text-lg font-semibold text-[#050505]">Nenhuma campanha gerada ainda</p>
-                  <p className="mt-2 max-w-md text-sm leading-6 text-[#6B7280]">
+                <div className="flex min-h-64 flex-col items-center justify-center rounded-[14px] border border-dashed border-black/[0.08] bg-[#fafaf8] px-6 text-center">
+                  <ImagePlus className="size-8 text-[#636963]" />
+                  <p className="mt-4 text-lg font-semibold text-[#17201b]">Nenhuma campanha gerada ainda</p>
+                  <p className="mt-2 max-w-md text-sm leading-6 text-[#636963]">
                     Avance pelas etapas de seleção e configuração para iniciar a geração desta campanha.
                   </p>
                 </div>
@@ -780,16 +780,16 @@ export function BrokerStudioIaInstagramPage() {
             </CardContent>
           </Card>
 
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-xl text-[#050505]">Estado atual</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Estado atual</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 p-5 pt-0 sm:grid-cols-2 xl:grid-cols-4">
               {buildStatusItems(currentStep).map((item) => (
-                <div key={item.title} className="rounded-[1.15rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">{item.title}</p>
-                  <p className="mt-2 text-sm font-semibold text-[#050505]">{item.value}</p>
-                  <p className="mt-2 text-sm leading-6 text-[#6B7280]">{item.description}</p>
+                <div key={item.title} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                  <p className="text-[13px] font-semibold text-[#636963]">{item.title}</p>
+                  <p className="mt-2 text-sm font-semibold text-[#17201b]">{item.value}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#636963]">{item.description}</p>
                 </div>
               ))}
 
@@ -797,7 +797,7 @@ export function BrokerStudioIaInstagramPage() {
                 type="button"
                 variant="ghost"
                 onClick={restartFlow}
-                className="h-10 self-end rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                className="h-10 self-end rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
               >
                 Reiniciar fluxo
               </Button>
@@ -821,16 +821,16 @@ function PreviewCard({
   content: ReactNode
 }) {
   return (
-    <div className="min-w-0 overflow-hidden rounded-[1.35rem] border border-black/[0.06] bg-[#fbfbf8] p-4 [overflow-wrap:anywhere]">
+    <div className="min-w-0 overflow-hidden rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 [overflow-wrap:anywhere]">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[#050505]">{title}</p>
+        <p className="text-sm font-semibold text-[#17201b]">{title}</p>
         <Button
           type="button"
           variant={approved ? "default" : "ghost"}
           onClick={onApprove}
           className={approved
-            ? "h-9 rounded-xl bg-[#009b3a] px-3 text-sm font-semibold text-white hover:bg-[#008633]"
-            : "h-9 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#4B5563] hover:bg-white hover:text-[#050505]"}
+            ? "h-9 rounded-xl bg-[#17201b] px-3 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e]"
+            : "h-9 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#636963] hover:bg-white hover:text-[#17201b]"}
         >
           {approved ? "Aprovado" : "Aprovar"}
         </Button>
@@ -879,17 +879,17 @@ function buildStatusItems(step: StudioStep) {
 
 function EmptyPropertiesState() {
   return (
-    <div className="mt-3 rounded-[1.15rem] border border-dashed border-black/[0.08] bg-white p-4">
+    <div className="mt-3 rounded-[12px] border border-dashed border-black/[0.08] bg-white p-4">
       <div className="flex items-start gap-3">
-        <div className="flex size-10 items-center justify-center rounded-2xl border border-black/[0.06] bg-[#fbfbf8] text-[#8B95A1]">
+        <div className="flex size-10 items-center justify-center rounded-[14px] border border-black/[0.06] bg-[#fafaf8] text-[#636963]">
           <ImagePlus className="size-4.5" />
         </div>
         <div>
-          <p className="font-semibold text-[#050505]">Nenhum imóvel disponível</p>
-          <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+          <p className="font-semibold text-[#17201b]">Nenhum imóvel disponível</p>
+          <p className="mt-1 text-sm leading-6 text-[#636963]">
             Cadastre ou publique um imóvel para iniciar este fluxo do Studio IA.
           </p>
-          <Button asChild className="mt-3 h-9 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633]">
+          <Button asChild className="mt-3 h-9 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e]">
             <Link href="/corretor/novo-imovel">Cadastrar imóvel</Link>
           </Button>
         </div>

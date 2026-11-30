@@ -595,11 +595,11 @@ export function BrokerClientsPage() {
         {toast ? (
           <div className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center px-4">
             <div
-              className={`w-fit max-w-[calc(100vw-2rem)] rounded-full border px-4 py-2.5 text-sm shadow-[0_20px_40px_rgba(15,23,42,0.10)] backdrop-blur-md transition-all duration-200 ${
+              className={`w-fit max-w-[calc(100vw-2rem)] rounded-full border px-4 py-2.5 text-sm transition-all duration-200 ${
                 isToastVisible ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
               } ${
                 toast.tone === "success"
-                  ? "border-[#009b3a]/15 bg-[#eef9f1]/95 text-[#0b7a33]"
+                  ? "border-[#138a3e]/15 bg-[#eef9f1]/95 text-[#0f6e31]"
                   : toast.tone === "warning"
                     ? "border-[#f2c94c]/30 bg-[#fff9e7]/95 text-[#946200]"
                     : "border-red-500/15 bg-[#fff1f1]/95 text-red-700"
@@ -775,13 +775,13 @@ export function BrokerClientsPage() {
           if (!open) closeClient()
         }}
       >
-        <DialogContent className="max-h-[94vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[1.75rem] border-black/[0.06] bg-white/95 text-[#050505] shadow-[0_30px_80px_rgba(15,23,42,0.12)] sm:max-w-5xl">
+        <DialogContent className="max-h-[94vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[14px] border-black/[0.06] bg-white/95 text-[#17201b] sm:max-w-5xl">
           {selectedClient ? (
             <div className="grid gap-5">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div>
-                  <DialogTitle className="text-2xl text-[#050505]">{selectedClientDraft.name || "Cliente sem nome"}</DialogTitle>
-                  <DialogDescription className="mt-2 text-[#6B7280]">
+                  <DialogTitle className="text-2xl text-[#17201b]">{selectedClientDraft.name || "Cliente sem nome"}</DialogTitle>
+                  <DialogDescription className="mt-2 text-[#636963]">
                     Fonte oficial dos dados jurídicos usados pelos contratos, propostas e futuras automações do COS.
                   </DialogDescription>
                 </div>
@@ -790,7 +790,7 @@ export function BrokerClientsPage() {
 
               <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
                 <div className="grid gap-5">
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Identificação" subtitle="Dados civis e documentais usados diretamente no contrato." />
                     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                       <Field label="Status comercial">
@@ -812,7 +812,7 @@ export function BrokerClientsPage() {
                     </div>
                   </section>
 
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Contato" subtitle="WhatsApp, telefone e email para operação e assinatura futura." />
                     <div className="grid gap-3 md:grid-cols-3">
                       <Field label="Telefone"><StructuredInput kind="phone" value={selectedClientDraft.phone} onValueChange={(value) => setSelectedClientDraft((current) => ({ ...current, phone: value }))} className="h-11 rounded-xl" aria-label="Telefone" /></Field>
@@ -821,7 +821,7 @@ export function BrokerClientsPage() {
                     </div>
                   </section>
 
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Endereço" subtitle="Busca automática por CEP para acelerar o preenchimento." />
                     <div className="grid gap-3 md:grid-cols-[180px_auto]">
                       <Field label="CEP">
@@ -860,22 +860,22 @@ export function BrokerClientsPage() {
                     </div>
                   </section>
 
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Dados jurídicos" subtitle="Preparado para assinatura, procuração e observações do caso." />
                     <div className="grid gap-3 md:grid-cols-2">
                       <Field label="Representante legal"><Input value={selectedClientDraft.legal.legalRepresentative} onChange={(event) => setSelectedClientDraft((current) => ({ ...current, legal: { ...current.legal, legalRepresentative: event.target.value } }))} className="h-11 rounded-xl" /></Field>
                       <Field label="Procuração"><Input value={selectedClientDraft.legal.powerOfAttorney} onChange={(event) => setSelectedClientDraft((current) => ({ ...current, legal: { ...current.legal, powerOfAttorney: event.target.value } }))} className="h-11 rounded-xl" /></Field>
                     </div>
                     <Field label="Observações jurídicas">
-                      <Textarea value={selectedClientDraft.legal.legalNotes} onChange={(event) => setSelectedClientDraft((current) => ({ ...current, legal: { ...current.legal, legalNotes: event.target.value } }))} className="min-h-24 rounded-[1rem]" />
+                      <Textarea value={selectedClientDraft.legal.legalNotes} onChange={(event) => setSelectedClientDraft((current) => ({ ...current, legal: { ...current.legal, legalNotes: event.target.value } }))} className="min-h-24 rounded-[12px]" />
                     </Field>
                   </section>
 
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Documentos" subtitle="Arquivos ficam vinculados ao cliente e servem de base para qualquer documento futuro." />
                     <div className="flex flex-wrap gap-2">
                       {documentLabels.map((label) => (
-                        <label key={label} className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#4B5563]">
+                        <label key={label} className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#636963]">
                           <input type="file" accept="image/*,.pdf" className="sr-only" onChange={(event) => void appendDocuments("edit", label, event.target.files)} />
                           <Upload className="size-4" />
                           {label}
@@ -891,9 +891,9 @@ export function BrokerClientsPage() {
                 </div>
 
                 <aside className="grid content-start gap-4">
-                  <div className="rounded-[1.5rem] border border-black/[0.06] bg-white p-5">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#050505]">
-                      <ShieldCheck className="size-4 text-[#009b3a]" />
+                  <div className="rounded-[14px] border border-black/[0.06] bg-white p-5">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#17201b]">
+                      <ShieldCheck className="size-4 text-[#138a3e]" />
                       Pendências do cadastro
                     </div>
                     <div className="mt-4 grid gap-2">
@@ -904,18 +904,18 @@ export function BrokerClientsPage() {
                           </div>
                         ))
                       ) : (
-                        <div className="rounded-xl border border-[#009b3a]/20 bg-[#eef9f1] px-3 py-2 text-sm text-[#0b7a33]">Cadastro completo.</div>
+                        <div className="rounded-xl border border-[#138a3e]/20 bg-[#eef9f1] px-3 py-2 text-sm text-[#0f6e31]">Cadastro completo.</div>
                       )}
                     </div>
                   </div>
 
-                  <div className="rounded-[1.5rem] border border-black/[0.06] bg-white p-5">
-                    <div className="text-sm font-semibold text-[#050505]">Ações</div>
+                  <div className="rounded-[14px] border border-black/[0.06] bg-white p-5">
+                    <div className="text-sm font-semibold text-[#17201b]">Ações</div>
                     <div className="mt-4 grid gap-2">
-                      <Button asChild className="h-10 rounded-xl bg-[#009b3a] text-white hover:bg-[#008633]">
+                      <Button asChild className="h-10 rounded-xl bg-[#17201b] text-[#f6f6f3] hover:bg-[#138a3e]">
                         <Link href="/corretor/documentos/contratos">Abrir contratos</Link>
                       </Button>
-                      <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#4B5563]">
+                      <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963]">
                         <Link href="/corretor/imoveis">Ver imóveis</Link>
                       </Button>
                       <Button type="button" variant="ghost" disabled={isDeletingClient} onClick={() => void deleteClient(selectedClient)} className="h-10 rounded-xl border border-red-200 bg-white text-red-600">
@@ -934,11 +934,11 @@ export function BrokerClientsPage() {
                     setSelectedClient(null)
                     router.push("/corretor/clientes")
                   }}
-                  className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563]"
+                  className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963]"
                 >
                   Fechar
                 </Button>
-                <Button type="button" disabled={isSavingClient} onClick={() => void saveSelectedClient()} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white">
+                <Button type="button" disabled={isSavingClient} onClick={() => void saveSelectedClient()} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3]">
                   {isSavingClient ? "Salvando..." : "Salvar cliente"}
                 </Button>
               </div>
@@ -948,12 +948,12 @@ export function BrokerClientsPage() {
       </Dialog>
 
       <Dialog open={isCreateClientOpen} onOpenChange={setIsCreateClientOpen}>
-        <DialogContent className="max-h-[94vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[1.75rem] border-black/[0.06] bg-white/95 text-[#050505] shadow-[0_30px_80px_rgba(15,23,42,0.12)] sm:max-w-5xl">
+        <DialogContent className="max-h-[94vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[14px] border-black/[0.06] bg-white/95 text-[#17201b] sm:max-w-5xl">
           <div className="grid gap-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div>
-                <DialogTitle className="text-2xl text-[#050505]">Novo cliente premium</DialogTitle>
-                <DialogDescription className="mt-2 text-[#6B7280]">
+                <DialogTitle className="text-2xl text-[#17201b]">Novo cliente premium</DialogTitle>
+                <DialogDescription className="mt-2 text-[#636963]">
                   Cadastre o cliente como entidade jurídica completa para que contratos e automações consumam uma única fonte de verdade.
                 </DialogDescription>
               </div>
@@ -961,7 +961,7 @@ export function BrokerClientsPage() {
             </div>
 
             <div className="grid gap-5">
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                 <SectionTitle title="Identificação" subtitle="Base civil do cadastro." />
                 <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                   <Field label="Status comercial">
@@ -983,7 +983,7 @@ export function BrokerClientsPage() {
                 </div>
               </section>
 
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                 <SectionTitle title="Contato e endereço" subtitle="CEP com preenchimento automático." />
                 <div className="grid gap-3 md:grid-cols-3">
                   <Field label="Telefone"><StructuredInput kind="phone" value={clientDraft.phone} onValueChange={(value) => setClientDraft((current) => ({ ...current, phone: value }))} className="h-11 rounded-xl" aria-label="Telefone" /></Field>
@@ -1027,18 +1027,18 @@ export function BrokerClientsPage() {
                 </div>
               </section>
 
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                 <SectionTitle title="Dados jurídicos e documentos" subtitle="Preparado para assinatura futura." />
                 <div className="grid gap-3 md:grid-cols-2">
                   <Field label="Representante legal"><Input value={clientDraft.legal.legalRepresentative} onChange={(event) => setClientDraft((current) => ({ ...current, legal: { ...current.legal, legalRepresentative: event.target.value } }))} className="h-11 rounded-xl" /></Field>
                   <Field label="Procuração"><Input value={clientDraft.legal.powerOfAttorney} onChange={(event) => setClientDraft((current) => ({ ...current, legal: { ...current.legal, powerOfAttorney: event.target.value } }))} className="h-11 rounded-xl" /></Field>
                 </div>
                 <Field label="Observações jurídicas">
-                  <Textarea value={clientDraft.legal.legalNotes} onChange={(event) => setClientDraft((current) => ({ ...current, legal: { ...current.legal, legalNotes: event.target.value } }))} className="min-h-24 rounded-[1rem]" />
+                  <Textarea value={clientDraft.legal.legalNotes} onChange={(event) => setClientDraft((current) => ({ ...current, legal: { ...current.legal, legalNotes: event.target.value } }))} className="min-h-24 rounded-[12px]" />
                 </Field>
                 <div className="flex flex-wrap gap-2">
                   {documentLabels.map((label) => (
-                    <label key={label} className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#4B5563]">
+                    <label key={label} className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#636963]">
                       <input type="file" accept="image/*,.pdf" className="sr-only" onChange={(event) => void appendDocuments("create", label, event.target.files)} />
                       <Upload className="size-4" />
                       {label}
@@ -1050,10 +1050,10 @@ export function BrokerClientsPage() {
             </div>
 
             <div className="flex flex-wrap justify-end gap-2">
-              <Button type="button" variant="ghost" onClick={() => setIsCreateClientOpen(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563]">
+              <Button type="button" variant="ghost" onClick={() => setIsCreateClientOpen(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963]">
                 Cancelar
               </Button>
-              <Button type="button" disabled={isCreatingClient} onClick={() => void createClient()} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white">
+              <Button type="button" disabled={isCreatingClient} onClick={() => void createClient()} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3]">
                 {isCreatingClient ? "Salvando..." : "Cadastrar cliente"}
               </Button>
             </div>
@@ -1067,7 +1067,7 @@ export function BrokerClientsPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="grid gap-2">
-      <span className="text-sm text-[#6B7280]">{label}</span>
+      <span className="text-sm text-[#636963]">{label}</span>
       {children}
     </label>
   )
@@ -1076,8 +1076,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function SectionTitle({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div>
-      <p className="text-sm font-semibold text-[#050505]">{title}</p>
-      <p className="mt-1 text-sm text-[#6B7280]">{subtitle}</p>
+      <p className="text-sm font-semibold text-[#17201b]">{title}</p>
+      <p className="mt-1 text-sm text-[#636963]">{subtitle}</p>
     </div>
   )
 }
@@ -1107,10 +1107,10 @@ function LeadStatusSelect({
 
 function QualityCard({ score, pending }: { score: number; pending: string[] }) {
   return (
-    <div className="rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-      <p className="text-xs uppercase tracking-[0.18em] text-[#8B95A1]">Cadastro</p>
-      <p className="mt-2 text-3xl font-semibold text-[#050505]">{score}%</p>
-      <p className="mt-2 text-sm text-[#6B7280]">
+    <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+      <p className="text-[13px] text-[#636963]">Cadastro</p>
+      <p className="mt-2 text-3xl font-semibold text-[#17201b]">{score}%</p>
+      <p className="mt-2 text-sm text-[#636963]">
         {pending.length ? `Pendências: ${pending.slice(0, 3).join(", ")}` : "Pronto para alimentar contratos."}
       </p>
     </div>
@@ -1127,7 +1127,7 @@ function DocumentList({
   onDelete?: (document: EntityDocumentRecord) => void
 }) {
   if (!documents.length) {
-    return <p className="text-sm text-[#8B95A1]">Nenhum documento anexado ainda.</p>
+    return <p className="text-sm text-[#636963]">Nenhum documento anexado ainda.</p>
   }
 
   return (
@@ -1135,7 +1135,7 @@ function DocumentList({
       {documents.map((document) => (
         <div
           key={document.id}
-          className="flex items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#4B5563]"
+          className="flex items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#636963]"
         >
           <button
             type="button"
@@ -1148,7 +1148,7 @@ function DocumentList({
             <button
               type="button"
               onClick={() => onDelete(document)}
-              className="shrink-0 rounded-full p-1 text-[#8B95A1] transition-colors hover:bg-[#f5f5f1] hover:text-[#b42318]"
+              className="shrink-0 rounded-full p-1 text-[#636963] transition-colors hover:bg-[#f5f5f1] hover:text-[#b42318]"
               aria-label={`Remover documento ${document.name}`}
             >
               <Trash2 className="size-4" />
