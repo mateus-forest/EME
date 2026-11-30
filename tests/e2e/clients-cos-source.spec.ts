@@ -6,7 +6,7 @@ import { loginAsBroker } from "./helpers/auth"
 const now = new Date().toISOString()
 const cosClient = {
   id: "lead-cos-1",
-  name: "Cliente cadastrado pelo COS",
+  name: "Cliente cadastrado pelo Dot",
   email: "",
   phone: "11999999999",
   whatsApp: "11999999999",
@@ -33,14 +33,14 @@ const cosClient = {
 }
 
 test("origem histórica assessor_eme é apresentada como COS", async ({ page }) => {
-  expect(leadSourceLabel("assessor_eme")).toBe("COS")
+  expect(leadSourceLabel("assessor_eme")).toBe("Dot")
 
   await loginAsBroker(page)
   await page.route("**/api/brokers/leads", (route) => route.fulfill({ json: { leads: [cosClient] } }))
   await page.goto("/corretor/clientes")
 
-  await expect(page.getByText("Cliente cadastrado pelo COS", { exact: true }).filter({ visible: true })).toBeVisible()
-  await expect(page.getByText(/^COS, \d{2}\/\d{2}\/\d{4}$/).filter({ visible: true })).toBeVisible()
+  await expect(page.getByText("Cliente cadastrado pelo Dot", { exact: true }).filter({ visible: true })).toBeVisible()
+  await expect(page.getByText(/^Dot, \d{2}\/\d{2}\/\d{4}$/).filter({ visible: true })).toBeVisible()
   await expect(page.getByText("Assessor EME", { exact: true })).toHaveCount(0)
 })
 

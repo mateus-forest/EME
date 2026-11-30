@@ -115,7 +115,7 @@ function requestAssistantBootstrap() {
     assistantBootstrapRequest = fetch("/api/assistant/eme", { credentials: "include", cache: "no-store" })
       .then(async (response) => {
         const data = (await response.json().catch(() => null)) as AssistantBootstrapResponse | null
-        if (!response.ok || !data) throw new Error(data?.error || "Não foi possível carregar o COS.")
+        if (!response.ok || !data) throw new Error(data?.error || "Não foi possível carregar o Dot.")
         return data
       })
       .finally(() => {
@@ -270,7 +270,7 @@ function BrokerPortalLegacy() {
   async function handleSubmit(input?: { promptOverride?: string; attachments?: import("@/components/cos-prompt-composer").CosComposerAttachment[] }) {
     const normalizedPrompt = (input?.promptOverride ?? prompt).trim()
     if (!normalizedPrompt) {
-      setChatFeedback("Digite uma mensagem para o COS.")
+      setChatFeedback("Digite uma mensagem para o Dot.")
       return
     }
 
@@ -395,7 +395,7 @@ function BrokerPortalLegacy() {
 
   return (
     <>
-      <BrokerPageShell title="COS" variant="cos" contentClassName="overflow-hidden">
+      <BrokerPageShell title="Dot" variant="cos" contentClassName="overflow-hidden">
         <section className="h-full min-h-0 w-full overflow-hidden bg-[#f4f1eb]">
           <div className="mx-auto grid h-full min-h-0 w-full max-w-[86rem] grid-cols-[minmax(0,1fr)] gap-6 overflow-hidden px-4 pb-3 pt-2 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:px-8 lg:py-6">
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
@@ -418,7 +418,7 @@ function BrokerPortalLegacy() {
                       </div>
                       <div className="hidden shrink-0 items-center gap-2 pt-1 sm:flex">
                         <span className="rounded-full border border-black/[0.06] bg-white/78 px-3 py-1.5 text-[13px] font-medium text-[#636963]">
-                          {assistantEnabled ? "COS ativo" : "COS pausado"}
+                          {assistantEnabled ? "Dot ativo" : "Dot pausado"}
                         </span>
                         <span className="rounded-full border border-black/[0.06] bg-white/78 px-3 py-1.5 text-[13px] font-medium text-[#636963]">
                           {isAssistantCreditsLoaded ? `${assistantCredits.balance} créditos` : "— créditos"}
@@ -463,7 +463,7 @@ function BrokerPortalLegacy() {
                     </div>
                     <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#7a8798]">
                       <span className="rounded-full border border-black/[0.06] bg-white/84 px-3 py-1.5">
-                        {assistantEnabled ? "COS ativo" : "COS pausado"}
+                        {assistantEnabled ? "Dot ativo" : "Dot pausado"}
                       </span>
                       <span className="rounded-full border border-black/[0.06] bg-white/84 px-3 py-1.5">
                         {isAssistantCreditsLoaded ? `${assistantCredits.balance} créditos` : "— créditos"}
@@ -508,7 +508,7 @@ function BrokerPortalLegacy() {
                     {isSending ? (
                       <div className="flex min-w-0 justify-start">
                         <div className="max-w-[92%] rounded-[14px] border border-black/[0.06] bg-white/82 px-4 py-3 text-sm text-[#6f7f97] sm:max-w-[85%]">
-                          COS analisando...
+                          Dot analisando...
                         </div>
                       </div>
                     ) : null}
@@ -614,7 +614,7 @@ function BrokerPortalLegacy() {
                   Saúde da operação
                 </DrawerTitle>
                 <DrawerDescription className="mt-1 text-sm text-[#636963]">
-                  Indicadores e pendências da sua operação sem sair do COS.
+                  Indicadores e pendências da sua operação sem sair do Dot.
                 </DrawerDescription>
               </div>
               <DrawerClose asChild>

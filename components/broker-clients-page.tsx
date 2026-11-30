@@ -782,7 +782,7 @@ export function BrokerClientsPage() {
                 <div>
                   <DialogTitle className="text-2xl text-[#17201b]">{selectedClientDraft.name || "Cliente sem nome"}</DialogTitle>
                   <DialogDescription className="mt-2 text-[#636963]">
-                    Fonte oficial dos dados jurídicos usados pelos contratos, propostas e futuras automações do COS.
+                    Fonte oficial dos dados jurídicos usados pelos contratos, propostas e futuras automações do Dot.
                   </DialogDescription>
                 </div>
                 <QualityCard score={selectedClient.completion.score} pending={selectedClient.completion.pending} />

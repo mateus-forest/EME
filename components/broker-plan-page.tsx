@@ -151,7 +151,7 @@ const featureLabels: Record<string, string> = {
   documents: "Propostas",
   financial: "Financeiro",
   analytics: "Desempenho",
-  assessor_eme: "COS e Studio IA",
+  assessor_eme: "Dot e Studio IA",
   core_modules: "Módulos essenciais do EME",
   marketplace: "Marketplace",
 }
@@ -821,7 +821,7 @@ export function BrokerPlanPage() {
           <CardContent className="p-3">
             <p className="text-[13px] leading-5 text-[#636963]">
               <span className="font-semibold text-[#17201b]">Todos os planos incluem:</span>{" "}
-              COS, Cadastro Inteligente, Carteira, Catálogo Público, Studio IA, Propostas, Contratos, Agenda, Financeiro,
+              Dot, Cadastro Inteligente, Carteira, Catálogo Público, Studio IA, Propostas, Contratos, Agenda, Financeiro,
               Desempenho, Histórico e Login com PIN e Face ID. Marketplace está disponível nos planos Pro e Scale.
             </p>
           </CardContent>

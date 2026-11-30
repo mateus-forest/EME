@@ -163,6 +163,27 @@
 .footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer a:hover { color: var(--paper); }
 
+/* Dot, o assistente: o mascote é o único ponto de cor da seção; a conversa fica sóbria. */
+.dot {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 112px); align-items: center;
+  padding: clamp(80px, 12vh, 140px) var(--gutter);
+  background: var(--eme-wash);
+}
+.dotImage { display: block; width: clamp(200px, 22vw, 320px); height: auto; margin: 0 0 32px -12px; }
+.chat { padding: 28px clamp(20px, 3vw, 40px) 32px; border: 1px solid #cfe0d4; border-radius: 20px; background: #fff; }
+.chatHead { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--mist); font-size: 14px; color: var(--stone); }
+.chatHead span:first-child { color: var(--ink); font-weight: 500; }
+.chatList { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.chatList li { max-width: 46ch; padding: 14px 18px; font-size: 16px; line-height: 1.5; }
+.you { justify-self: end; border-radius: 18px 18px 4px 18px; background: var(--ink); color: var(--paper); }
+.dotLine { justify-self: start; border-radius: 4px 18px 18px 18px; background: var(--paper); color: var(--ink); }
+@media (max-width: 900px) {
+  .dot { grid-template-columns: 1fr; }
+  .dotImage { width: 180px; margin-bottom: 24px; }
+  .chatList li { font-size: 15px; }
+}
+
 @media (max-width: 640px) {
   .top nav .hideNarrow { display: none; }
 }

@@ -174,7 +174,7 @@ export function BrokerSidebarConversations({
   }
 
   async function deleteConversation(item: CosConversationSummary) {
-    if (!window.confirm("Deseja excluir esta conversa do COS?")) return
+    if (!window.confirm("Deseja excluir esta conversa do Dot?")) return
     try {
       const response = await fetch(`/api/assistant/eme/conversations/${encodeURIComponent(item.id)}`, {
         method: "DELETE",
@@ -211,7 +211,7 @@ export function BrokerSidebarConversations({
   }
 
   return (
-    <section className="mt-2 flex min-h-0 flex-col border-t border-[var(--broker-border)] pt-2" aria-label="Conversas do COS">
+    <section className="mt-2 flex min-h-0 flex-col border-t border-[var(--broker-border)] pt-2" aria-label="Conversas do Dot">
       <div className="flex items-center gap-1 px-0.5">
         <button
           type="button"

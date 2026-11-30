@@ -38,7 +38,7 @@ test.describe("COS Launch — layout", () => {
     expect(composerDockStyle.backgroundColor).toBe("rgba(0, 0, 0, 0)")
     expect(composerDockStyle.borderTopWidth).toBe("0px")
 
-    await page.getByRole("button", { name: "Abrir menu de ações do COS" }).click()
+    await page.getByRole("button", { name: "Abrir menu de ações do Dot" }).click()
     await expect(page.getByText("Nova conversa", { exact: true }).last()).toBeVisible()
     await expect(page.getByText("Criar", { exact: true }).last()).toBeVisible()
     await expect(page.getByText("Consultar", { exact: true }).last()).toBeVisible()
@@ -51,7 +51,7 @@ test.describe("COS Launch — layout", () => {
     await page.keyboard.press("Escape")
     await page.setViewportSize({ width: 390, height: 844 })
     await expect(page.getByRole("button", { name: "Ver detalhes da saúde da operação" })).toBeVisible()
-    await expect(page.getByPlaceholder("Fale com o COS...")).toBeVisible()
+    await expect(page.getByPlaceholder("Fale com o Dot...")).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
     await page.screenshot({ path: "test-results/cos-launch-layout-mobile.png", fullPage: true })
     expect(consoleErrors).toEqual([])

@@ -346,7 +346,7 @@ export function CosPromptComposer({
                 variant="ghost"
                 disabled={disabled || isPreparingAttachments}
                 className="size-9 shrink-0 rounded-full border border-black/[0.05] bg-[#f7f4ef] text-[#636963] hover:bg-white hover:text-[#17201b] disabled:opacity-60 sm:border-black/[0.06] sm:bg-[#fafaf8]"
-                aria-label="Abrir menu de ações do COS"
+                aria-label="Abrir menu de ações do Dot"
               >
                 <Paperclip className="size-4" />
               </Button>
@@ -425,7 +425,7 @@ export function CosPromptComposer({
                 inputRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" })
               }, 120)
             }}
-            placeholder="Fale com o COS..."
+            placeholder="Fale com o Dot..."
             className="min-h-0 max-h-28 flex-1 resize-none overflow-y-auto border-0 bg-transparent px-1 py-1 text-[15px] leading-6 text-[#17201b] shadow-none outline-none placeholder:text-[#7a8798] focus-visible:ring-0"
           />
 
@@ -438,7 +438,7 @@ export function CosPromptComposer({
             className={`size-9 shrink-0 rounded-full border border-black/[0.05] bg-[#f7f4ef] text-[#636963] hover:bg-white hover:text-[#17201b] disabled:opacity-60 sm:border-black/[0.06] sm:bg-[#fafaf8] ${
               micState === "recording" ? "border-[#138a3e]/30 bg-[#effaf3] text-[#138a3e]" : ""
             }`}
-            aria-label="Gravar áudio para o COS"
+            aria-label="Gravar áudio para o Dot"
           >
             {micState === "recording" ? <Square className="size-4" /> : <Mic className="size-4" />}
           </Button>
@@ -448,7 +448,7 @@ export function CosPromptComposer({
             size="icon"
             disabled={disabled || isPreparingAttachments}
             className="size-9 shrink-0 rounded-full bg-[#17201b] text-white shadow-none hover:bg-[#17201b] disabled:opacity-60"
-            aria-label="Enviar mensagem ao COS"
+            aria-label="Enviar mensagem ao Dot"
           >
             <Send className="size-4" />
           </Button>

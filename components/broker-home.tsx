@@ -95,9 +95,11 @@ export function BrokerHomeView({ name, photoUrl, summary, loading = false, error
           <div className={styles.links}>{shortcuts.map((item) => <Link className={styles.link} href={item.href} key={item.href}><item.icon size={19} strokeWidth={1.6} aria-hidden="true" /><span>{item.title}</span>{item.meta ? <small>{item.meta}</small> : null}</Link>)}</div>
         </nav>
         <aside className={styles.assistant} aria-labelledby="home-assistant-title">
-          <h2 id="home-assistant-title">Pergunte ao COS</h2>
-          <p>O assistente do EME consulta sua carteira e ajuda a organizar o próximo passo.</p>
-          <Link href="/corretor/cos" className={styles.assistantAction}><MessageCircle size={16} aria-hidden="true" /> Abrir o COS</Link>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={styles.dot} src="/dot/dot-eme.webp" alt="" width={96} height={96} />
+          <h2 id="home-assistant-title">Pergunte ao Dot</h2>
+          <p>O Dot lê sua agenda, seus clientes e seu financeiro e responde em poucas linhas.</p>
+          <Link href="/corretor/cos" className={styles.assistantAction}><MessageCircle size={16} aria-hidden="true" /> Abrir o Dot</Link>
           <Link href="/corretor/suporte" className={styles.support}>Falar com o suporte</Link>
         </aside>
       </div>

@@ -49,7 +49,7 @@ export const generalChatCapability: CosCapabilityHandler = async ({ message, con
 
       if (!available || !descriptor) {
         return {
-          response: "Não encontrei uma ação operacional do COS para fazer isso agora. Posso explicar o que existe no EME ou ajudar você a reformular o pedido.",
+          response: "Não encontrei uma ação operacional do Dot para fazer isso agora. Posso explicar o que existe no EME ou ajudar você a reformular o pedido.",
           metadata: {
             noCharge: true,
             source: "capability_question_registry_miss",

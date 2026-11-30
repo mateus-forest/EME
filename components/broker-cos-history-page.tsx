@@ -143,7 +143,7 @@ export function BrokerCosHistoryPage() {
   async function handleSubmit(input?: { promptOverride?: string; attachments?: import("@/components/cos-prompt-composer").CosComposerAttachment[] }) {
     const normalizedPrompt = (input?.promptOverride ?? prompt).trim()
     if (!normalizedPrompt) {
-      setChatFeedback("Digite uma mensagem para o COS.")
+      setChatFeedback("Digite uma mensagem para o Dot.")
       return
     }
 
@@ -163,7 +163,7 @@ export function BrokerCosHistoryPage() {
   }
 
   async function handleDelete(conversationId: string) {
-    if (!window.confirm("Deseja excluir esta conversa do COS?")) return
+    if (!window.confirm("Deseja excluir esta conversa do Dot?")) return
 
     try {
       await deleteConversation(conversationId)
@@ -230,7 +230,7 @@ export function BrokerCosHistoryPage() {
                 ? "Nenhuma conversa encontrada."
                 : categoryFilter !== "all"
                   ? "Nenhuma conversa nesta categoria."
-                  : "As conversas do COS aparecerão aqui por intenção e data da última interação."}
+                  : "As conversas do Dot aparecerão aqui por intenção e data da última interação."}
             </div>
           ) : (
             groupedConversations.map((categoryGroup) => (
@@ -339,7 +339,7 @@ export function BrokerCosHistoryPage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-[1.05rem] font-semibold text-[#17201b]">
-                  {activeConversation?.title || "Histórico do COS"}
+                  {activeConversation?.title || "Histórico do Dot"}
                 </p>
                 <p className="mt-1 text-sm text-[#7a8798]">
                   Reabra conversas anteriores, continue do ponto onde parou e mantenha o contexto separado por corretor.
@@ -347,7 +347,7 @@ export function BrokerCosHistoryPage() {
               </div>
               <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#7a8798]">
                 <span className="rounded-full border border-black/[0.06] bg-[#fafaf8] px-3 py-1">
-                  {assistantEnabled ? "COS ativo" : "COS pausado"}
+                  {assistantEnabled ? "Dot ativo" : "Dot pausado"}
                 </span>
                 <span className="rounded-full border border-black/[0.06] bg-[#fafaf8] px-3 py-1">
                   {assistantCredits.balance} créditos
@@ -365,7 +365,7 @@ export function BrokerCosHistoryPage() {
 
             {!isConversationLoading && conversation.length === 0 ? (
               <div className="rounded-[14px] border border-dashed border-black/[0.08] bg-[#fafaf8] px-5 py-4 text-sm leading-7 text-[#6f7f97]">
-                Abra uma conversa existente ou crie uma nova para continuar falando com o COS.
+                Abra uma conversa existente ou crie uma nova para continuar falando com o Dot.
               </div>
             ) : null}
 
@@ -398,7 +398,7 @@ export function BrokerCosHistoryPage() {
             {isSending ? (
               <div className="flex min-w-0 justify-start">
                 <div className="max-w-[92%] rounded-[14px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3 text-sm text-[#6f7f97] sm:max-w-[85%]">
-                  COS analisando...
+                  Dot analisando...
                 </div>
               </div>
             ) : null}

@@ -460,7 +460,7 @@ function buildOfficialSaleContractHtml(content: ContractContent) {
     title: "Contrato Particular de Compra e Venda de Imóvel",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para operações imobiliárias premium, preparado para revisão comercial, jurídica e futura substituição automática de placeholders pelo COS.",
+      "Documento base modular para operações imobiliárias premium, preparado para revisão comercial, jurídica e futura substituição automática de placeholders pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Seguro", "Personalizável", "Juridicamente revisável"],
@@ -977,7 +977,7 @@ function buildOfficialResidentialLeaseContractHtml(content: ContractContent) {
     title: "Contrato de Locação Residencial",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para locações residenciais, preparado para sincronizar dados de cliente, imóvel e corretor com preview editorial, PDF e futura automação pelo COS.",
+      "Documento base modular para locações residenciais, preparado para sincronizar dados de cliente, imóvel e corretor com preview editorial, PDF e futura automação pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Residencial", "Editorial", "Sincronizado"],
@@ -1282,7 +1282,7 @@ function buildOfficialCommercialLeaseContractHtml(content: ContractContent) {
     title: "Contrato de Locação Comercial",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para locações comerciais, preparado para sincronizar dados de cliente, imóvel, corretor e imobiliária com preview editorial, PDF e futura automação pelo COS.",
+      "Documento base modular para locações comerciais, preparado para sincronizar dados de cliente, imóvel, corretor e imobiliária com preview editorial, PDF e futura automação pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Comercial", "Editorial", "Operacional"],
@@ -1599,7 +1599,7 @@ function buildOfficialSaleAuthorizationContractHtml(content: ContractContent) {
     title: "Autorização de Venda de Imóvel",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para autorização de venda, preparado para sincronizar proprietário, imóvel, corretor e imobiliária com preview editorial, PDF e futura automação pelo COS.",
+      "Documento base modular para autorização de venda, preparado para sincronizar proprietário, imóvel, corretor e imobiliária com preview editorial, PDF e futura automação pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Captação", "Editorial", "Sincronizado"],
@@ -1825,7 +1825,7 @@ function buildOfficialExclusivityContractHtml(content: ContractContent) {
     title: "Contrato de Exclusividade de Venda",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para exclusividade de venda, preparado para sincronizar proprietário, imóvel, corretor e imobiliária com preview editorial, PDF e futura automação pelo COS.",
+      "Documento base modular para exclusividade de venda, preparado para sincronizar proprietário, imóvel, corretor e imobiliária com preview editorial, PDF e futura automação pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Exclusividade", "Editorial", "Sincronizado"],
@@ -2044,7 +2044,7 @@ function buildOfficialVisitTermContractHtml(content: ContractContent) {
     title: "Termo de Visita ao Imóvel",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para registrar visitas a imóveis, preparado para sincronizar visitante, imóvel e corretor com preview editorial, PDF e futura automação pelo COS.",
+      "Documento base modular para registrar visitas a imóveis, preparado para sincronizar visitante, imóvel e corretor com preview editorial, PDF e futura automação pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Visita", "Editorial", "Sincronizado"],
@@ -2221,7 +2221,7 @@ function buildOfficialReservationContractHtml(content: ContractContent) {
     title: "Contrato de Reserva de Imóvel",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para reserva de imóvel, preparado para sincronizar interessado, proprietário, imóvel, corretor e imobiliária com preview editorial, PDF e futura automação pelo COS.",
+      "Documento base modular para reserva de imóvel, preparado para sincronizar interessado, proprietário, imóvel, corretor e imobiliária com preview editorial, PDF e futura automação pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Reserva", "Editorial", "Sincronizado"],
@@ -2450,7 +2450,7 @@ function buildOfficialAmendmentContractHtml(content: ContractContent) {
     title: "Aditivo Contratual",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para aditivos contratuais, preparado para sincronizar cliente, imóvel, corretor e contrato original com preview editorial, PDF e futura automação pelo COS.",
+      "Documento base modular para aditivos contratuais, preparado para sincronizar cliente, imóvel, corretor e contrato original com preview editorial, PDF e futura automação pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Aditivo", "Editorial", "Sincronizado"],
@@ -2624,7 +2624,7 @@ function buildOfficialTerminationContractHtml(content: ContractContent) {
     title: "Distrato Contratual",
     subtitle: "Template oficial EME",
     description:
-      "Documento base modular para distratos contratuais, preparado para sincronizar cliente, imóvel, corretor e contrato original com preview editorial, PDF e futura automação pelo COS.",
+      "Documento base modular para distratos contratuais, preparado para sincronizar cliente, imóvel, corretor e contrato original com preview editorial, PDF e futura automação pelo Dot.",
     versionLabel: `Versão ${content.version}  |  ${contractStatusLabel(content.status)}`,
     footerLabel: "Documento institucional desenvolvido para impressão A4, PDF e assinatura eletrônica.",
     highlights: ["Distrato", "Editorial", "Sincronizado"],
@@ -3188,7 +3188,7 @@ export function buildExternalContractAttachmentHtml(content: ContractContent) {
       <section class="sheet">
         <span class="eyebrow">Contrato anexado</span>
         <h1>${escapeAttachmentHtml(content.title)}</h1>
-        <p>Documento externo armazenado na biblioteca de contratos do EME, disponivel para busca, historico e acesso pelo COS.</p>
+        <p>Documento externo armazenado na biblioteca de contratos do EME, disponivel para busca, historico e acesso pelo Dot.</p>
         <div class="grid">
           <article class="card">
             <div class="label">Cliente</div>

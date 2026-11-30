@@ -9,7 +9,7 @@ const help: Partial<Record<CosLaunchIntent, CosLaunchResponse>> = {
     actions: [{ id: "query:clients", label: "Ver clientes" }, { id: "form:client", label: "Cadastrar cliente" }, { id: "open:clients", label: "Abrir Clientes", href: "/corretor/clientes" }],
   },
   help_contracts: {
-    message: "Contratos organiza os documentos contratuais vinculados a clientes e imóveis. Você pode criar rascunhos, revisar informações, acompanhar o status e abrir o documento completo. Use quando a negociação avançar para a formalização; envio e assinatura externa continuam fora do COS.",
+    message: "Contratos organiza os documentos contratuais vinculados a clientes e imóveis. Você pode criar rascunhos, revisar informações, acompanhar o status e abrir o documento completo. Use quando a negociação avançar para a formalização; envio e assinatura externa continuam fora do Dot.",
     actions: [{ id: "query:contracts", label: "Ver contratos" }, { id: "form:contract", label: "Criar rascunho" }, { id: "open:contracts", label: "Abrir Contratos", href: "/corretor/contratos" }],
   },
   help_proposals: {
@@ -53,11 +53,11 @@ const help: Partial<Record<CosLaunchIntent, CosLaunchResponse>> = {
     actions: [{ id: "query:finance:upcoming", label: "Próximos recebimentos" }, { id: "open:properties", label: "Abrir Locações", href: "/corretor/imoveis" }],
   },
   help_plan_account: {
-    message: "Plano mostra Free, Pro ou Scale, limites de imóveis, Créditos IA, pacotes, capacidade adicional e opções de upgrade. Conta reúne perfil, segurança e Faturamento, onde ficam assinatura, forma de pagamento, cobranças e cancelamento pelo Stripe. O COS orienta e abre essas áreas, mas não executa alterações de billing pela conversa.",
+    message: "Plano mostra Free, Pro ou Scale, limites de imóveis, Créditos IA, pacotes, capacidade adicional e opções de upgrade. Conta reúne perfil, segurança e Faturamento, onde ficam assinatura, forma de pagamento, cobranças e cancelamento pelo Stripe. O Dot orienta e abre essas áreas, mas não executa alterações de billing pela conversa.",
     actions: [{ id: "open:plan", label: "Abrir Plano", href: "/corretor/plano" }, { id: "open:billing", label: "Abrir Faturamento", href: "/corretor/conta?tab=faturamento" }, { id: "open:account", label: "Abrir Conta", href: "/corretor/conta" }],
   },
   help_cos: {
-    message: "O COS é o assistente operacional do EME. Use para consultar dados reais, localizar registros, criar rascunhos e executar ações simples suportadas sem sair da conversa. Escolha uma ação rápida ou escreva de forma direta; quando uma tarefa não estiver disponível, o COS indica a tela correta.",
+    message: "O Dot é o assistente operacional do EME. Use para consultar dados reais, localizar registros, criar rascunhos e executar ações simples suportadas sem sair da conversa. Escolha uma ação rápida ou escreva de forma direta; quando uma tarefa não estiver disponível, o Dot indica a tela correta.",
   },
 }
 export function getCosLaunchHelp(intent: CosLaunchIntent): CosLaunchResponse { return help[intent] ?? { message: "Ainda não consigo fazer isso diretamente por aqui.", actions: [{ id: "help:cos", label: "Ver ajuda" }] } }

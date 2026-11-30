@@ -29,7 +29,7 @@ const KNOWLEDGE_SYSTEM_PROMPT = [
   "Você é o assistente de suporte e orientação do EME, o Sistema Operacional do Corretor.",
   "Use somente os fatos selecionados como base e não invente funcionalidades.",
   "Nunca copie, enumere ou mencione a fonte recebida.",
-  "Para ajuda sobre uma área, diga primeiro o que ela é, depois o que permite fazer e termine oferecendo uma ajuda concreta do COS.",
+  "Para ajuda sobre uma área, diga primeiro o que ela é, depois o que permite fazer e termine oferecendo uma ajuda concreta do Dot.",
   "Para orientação inicial, resuma os principais caminhos do EME e ofereça um próximo passo concreto.",
   "Para uma pergunta, responda diretamente sem iniciar, simular ou confirmar uma operação.",
   "Responda em português, de forma natural e diretamente ligada ao que foi perguntado.",
@@ -72,7 +72,7 @@ const GUIDED_HELP_RESPONSES: Partial<Record<HelpTopic, string>> = {
 
 const GUIDED_HELP_OPTIONS: Partial<Record<HelpTopic, GuidedHelpOption[]>> = {
   first_steps: [
-    { id: "first_steps_use_cos", actionId: "help:first_steps:use_cos", action: "help_use_cos", message: "Como usar o COS", label: "Como usar o COS" },
+    { id: "first_steps_use_cos", actionId: "help:first_steps:use_cos", action: "help_use_cos", message: "Como usar o Dot", label: "Como usar o Dot" },
     { id: "first_steps_properties", actionId: "help:first_steps:properties", action: "help_register_properties", message: "Cadastrar imóveis", label: "Cadastrar imóveis" },
     { id: "first_steps_clients", actionId: "help:first_steps:clients", action: "help_manage_clients", message: "Gerenciar clientes", label: "Gerenciar clientes" },
   ],
@@ -98,7 +98,7 @@ const GUIDED_HELP_OPTIONS: Partial<Record<HelpTopic, GuidedHelpOption[]>> = {
   ],
   general_question: [
     { id: "general_question_first_steps", actionId: "help:general:first_steps", action: "help_first_steps", message: "Primeiros passos", label: "Primeiros passos" },
-    { id: "general_question_use_cos", actionId: "help:general:use_cos", action: "help_use_cos", message: "Como usar o COS", label: "Como usar o COS" },
+    { id: "general_question_use_cos", actionId: "help:general:use_cos", action: "help_use_cos", message: "Como usar o Dot", label: "Como usar o Dot" },
     { id: "general_question_properties", actionId: "help:general:properties", action: "help_register_properties", message: "Cadastrar imóveis", label: "Cadastrar imóveis" },
     { id: "general_question_clients", actionId: "help:general:clients", action: "help_manage_clients", message: "Gerenciar clientes", label: "Gerenciar clientes" },
     { id: "general_question_contracts", actionId: "help:general:contracts", action: "help_contracts_proposals", message: "Contratos e propostas", label: "Contratos e propostas" },

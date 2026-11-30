@@ -54,7 +54,7 @@ const suggestedQuestions = [
   "Próximos recebimentos",
   "Quanto vale minha carteira?",
   "Meus contratos",
-  "O que o COS faz?",
+  "O que o Dot faz?",
 ]
 const quickActions = [
   { id: "query:properties", label: "Meus imóveis", icon: Home },
@@ -273,7 +273,7 @@ export function CosLaunchPanel() {
 
   return (
     <BrokerPageShell
-      title="COS"
+      title="Dot"
       eyebrow="Portal do corretor"
       subtitle="Operações rápidas com dados reais do EME"
       variant="cos"
@@ -282,11 +282,13 @@ export function CosLaunchPanel() {
       <div className="relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-[#f6f6f3]">
         <CosLaunchOperationHealth />
         <div className="mx-auto flex min-h-0 w-full min-w-0 max-w-6xl flex-1 flex-col px-4 pb-3 pt-2 sm:px-6 lg:pb-4 lg:pt-7 lg:pr-[260px]">
-          <header className="mb-5 shrink-0">
-            <h1 className="pr-40 text-[2rem] font-light leading-[1.05] tracking-[-0.03em] text-[#17201b] sm:text-[2.5rem] lg:pr-0">
+          <header className="mb-5 grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 sm:gap-x-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/dot/dot-eme.webp" alt="" width={80} height={80} className="size-14 object-contain sm:row-span-2 sm:size-20" />
+            <h1 className="pr-36 text-[2rem] font-light leading-[1.05] tracking-[-0.03em] text-[#17201b] sm:text-[2.5rem] lg:pr-0">
               Olá, {firstName}.
             </h1>
-            <p className="mt-4 text-[15px] text-[#636963] lg:mt-2">Pergunte sobre sua carteira, sua agenda ou seus números. O COS consulta os dados reais do EME.</p>
+            <p className="col-span-2 text-[15px] text-[#565c56] sm:col-span-1 sm:col-start-2">Sou o Dot. Pergunte sobre sua agenda, seus clientes ou seus números.</p>
           </header>
           <div className="mb-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {quickActions.map((item) => (
@@ -312,7 +314,11 @@ export function CosLaunchPanel() {
                     Carregando a conversa
                   </div>
                 ) : messages.map((message) => (
-                  <section key={message.id} className={message.role === "user" ? "ml-auto max-w-2xl" : "max-w-4xl"}>
+                  <section key={message.id} className={message.role === "user" ? "ml-auto max-w-2xl" : message.id === "welcome" ? "max-w-4xl" : "relative max-w-4xl pl-10"}>
+                    {message.role === "assistant" && message.id !== "welcome" ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src="/dot/dot-eme-avatar.webp" alt="" width={32} height={32} className="absolute left-0 top-0 size-8 object-contain" />
+                    ) : null}
                     <div
                       className={
                         message.id === "welcome"

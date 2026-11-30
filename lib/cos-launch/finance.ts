@@ -265,7 +265,7 @@ export async function createCosLaunchFinancialRecord(input: {
         data: {
           userId: input.userId,
           title: "Comissão registrada",
-          message: `Comissão de ${commissionPercent.toLocaleString("pt-BR")}% adicionada pelo COS.`,
+          message: `Comissão de ${commissionPercent.toLocaleString("pt-BR")}% adicionada pelo Dot.`,
         },
       }),
     ])
@@ -316,7 +316,7 @@ export async function createCosLaunchFinancialRecord(input: {
       data: {
         userId: input.userId,
         title: isIncome ? "Recebimento registrado" : "Despesa registrada",
-        message: `${description} foi adicionado ao Financeiro pelo COS.`,
+        message: `${description} foi adicionado ao Financeiro pelo Dot.`,
       },
     }),
   ])

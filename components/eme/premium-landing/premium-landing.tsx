@@ -32,6 +32,14 @@ const DAY = [
   { time: "18h40", title: "A proposta fica pronta", text: "R$ 950.000, com os dados da ficha. Falta só revisar." },
 ]
 
+// Perguntas que o Dot responde hoje no portal (lib/cos-launch/intent.ts), com dados do exemplo da Ana.
+const DOT_CHAT = [
+  { from: "you", text: "O que tenho hoje?" },
+  { from: "dot", text: "Duas visitas: Casa do Bosque às 11h e Apartamento Mirante às 15h. A proposta da Clara espera sua revisão." },
+  { from: "you", text: "Quanto recebi este mês?" },
+  { from: "dot", text: "R$ 18.400 em duas comissões. Faltam R$ 9.500 da venda no Boa Vista." },
+] as const
+
 // Valores de lib/eme-plans.ts (Free 20, Pro 150, Scale 1.000 imóveis).
 const PLANS = [
   { name: "Free", limit: "até 20", price: "R$ 0" },
@@ -141,6 +149,7 @@ export function PremiumLanding() {
         </a>
         <nav aria-label="Navegação principal">
           <a className={styles.hideNarrow} href="#escritorio">O escritório</a>
+          <a className={styles.hideNarrow} href="#dot">Pergunte ao Dot</a>
           <a className={styles.hideNarrow} href="/imoveis">Marketplace</a>
           <a href="/login">Entrar</a>
           <a className={styles.navPrimary} href="/cadastro">Criar conta</a>
@@ -175,6 +184,25 @@ export function PremiumLanding() {
             <p className={styles.muted}>Cada parte do EME guarda uma etapa do seu trabalho. Passe pelos cômodos para conhecer.</p>
           </div>
           <FloorPlan />
+        </section>
+
+        <section className={styles.dot} id="dot" aria-labelledby="dot-title">
+          <div className={styles.dotIntro}>
+            <Image className={styles.dotImage} src="/dot/dot-eme.webp" alt="Dot, o assistente do EME: um balão de conversa verde e felpudo, com fone de ouvido" width={360} height={360} sizes="(max-width: 900px) 220px, 320px" />
+            <h2 id="dot-title">Pergunte ao Dot.</h2>
+            <p className={styles.muted}>O Dot é o assistente do EME. Ele lê sua agenda, seus clientes e seu financeiro e responde em poucas linhas.</p>
+          </div>
+          <div className={styles.chat}>
+            <p className={styles.chatHead}><span>Dot</span><span>Conversa de exemplo</span></p>
+            <ol className={styles.chatList}>
+              {DOT_CHAT.map((line, index) => (
+                <li key={index} className={line.from === "you" ? styles.you : styles.dotLine}>
+                  <span className="sr-only">{line.from === "you" ? "Você:" : "Dot:"} </span>
+                  {line.text}
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         <section className={styles.day} aria-labelledby="day-title">

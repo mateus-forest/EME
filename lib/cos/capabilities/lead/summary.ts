@@ -98,7 +98,7 @@ export const createLeadCapability: CosCapabilityHandler = async ({ brokerId, use
   await prisma.notification.create({
     data: {
       userId,
-      title: existingLead ? "Lead atualizado pelo COS" : "Lead criado pelo COS",
+      title: existingLead ? "Lead atualizado pelo Dot" : "Lead criado pelo Dot",
       message: `${name} foi ${existingLead ? "atualizado" : "cadastrado"} no CRM.`,
       read: false,
     },

@@ -54,7 +54,7 @@ async function handlePOST(request: Request) {
       userId: auth.user.id,
       request: input,
     })
-    const displayMessage = input.message?.trim() || "Ação no COS"
+    const displayMessage = input.message?.trim() || "Ação no Dot"
     const nextTitle = isDefaultCosConversationTitle(conversation.title)
       ? generateCosConversationTitle(displayMessage)
       : conversation.title

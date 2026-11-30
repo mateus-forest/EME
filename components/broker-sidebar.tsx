@@ -47,6 +47,7 @@ type MenuItem = {
   label: string
   icon: LucideIcon
   href: string
+  image?: string
 }
 
 const menuSections: Array<{ label: string; items: MenuItem[] }> = [
@@ -54,7 +55,7 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
     label: "Principal",
     items: [
       { label: "Início", icon: LayoutDashboard, href: "/corretor" },
-      { label: "Assistente EME", icon: Bot, href: "/corretor/cos" },
+      { label: "Dot", icon: Bot, href: "/corretor/cos", image: "/dot/dot-eme-avatar.webp" },
     ],
   },
   {
@@ -239,7 +240,12 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
                             aria-current={item.href === activeHref ? "page" : undefined}
                             className={`flex w-full items-center ${collapsed && !isMobile ? "justify-center gap-0" : "gap-2.5"}`}
                           >
-                            <item.icon className="size-4 shrink-0" />
+                            {item.image ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={item.image} alt="" width={20} height={20} className="-my-0.5 size-5 shrink-0 object-contain" />
+                            ) : (
+                              <item.icon className="size-4 shrink-0" />
+                            )}
                             <span className={collapsed && !isMobile ? "hidden" : "min-w-0 truncate"}>{item.label}</span>
                           </Link>
                         </SidebarMenuButton>

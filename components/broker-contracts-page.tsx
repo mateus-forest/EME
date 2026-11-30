@@ -2436,7 +2436,7 @@ export function BrokerContractsPage({
           label: "Observações",
           detail:
             selectedContract.content.attachment?.notes ||
-            "Sem observações complementares. Adicione contexto se quiser facilitar busca e uso pelo COS.",
+            "Sem observações complementares. Adicione contexto se quiser facilitar busca e uso pelo Dot.",
           done: Boolean(selectedContract.content.attachment?.notes),
         },
       ]
@@ -3736,7 +3736,7 @@ export function BrokerContractsPage({
               <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-white p-5">
                 <div>
                   <p className="text-sm font-semibold text-[#17201b]">Workspace da negociação</p>
-                  <p className="text-sm text-[#636963]">Centro limpo para revisar o documento e direita reservada para pendências, comentarios e COS.</p>
+                  <p className="text-sm text-[#636963]">Centro limpo para revisar o documento e direita reservada para pendências, comentarios e Dot.</p>
                 </div>
 
                 <div className="rounded-[12px] border border-black/[0.05] bg-[#fafaf8] p-4 text-sm leading-6 text-[#636963]">
@@ -3765,7 +3765,7 @@ export function BrokerContractsPage({
                   ))}
                 </div>
                 <div className="rounded-[12px] border border-dashed border-black/[0.08] bg-[#fcfcfa] p-4 text-sm leading-6 text-[#636963]">
-                  Futuro painel do COS: comentarios contextuais, validações juridicas e abertura orientada das entidades que ainda precisarem de complemento.
+                  Futuro painel do Dot: comentarios contextuais, validações juridicas e abertura orientada das entidades que ainda precisarem de complemento.
                 </div>
               </section>
             </div>
@@ -3805,7 +3805,7 @@ export function BrokerContractsPage({
               {editingAttachmentId ? "Editar contrato anexado" : "Anexar contrato"}
             </DialogTitle>
             <DialogDescription className="text-[#636963]">
-              Armazene contratos externos na mesma biblioteca do EME, com cliente, imóvel e categoria sincronizados para busca e uso pelo COS.
+              Armazene contratos externos na mesma biblioteca do EME, com cliente, imóvel e categoria sincronizados para busca e uso pelo Dot.
             </DialogDescription>
           </DialogHeader>
 
@@ -3910,7 +3910,7 @@ export function BrokerContractsPage({
               <Textarea
                 value={attachmentDraft.notes}
                 onChange={(event) => setAttachmentDraft((current) => ({ ...current, notes: event.target.value }))}
-                placeholder="Contexto adicional para facilitar busca, historico e uso pelo COS."
+                placeholder="Contexto adicional para facilitar busca, historico e uso pelo Dot."
                 className="min-h-28 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
               />
             </label>
