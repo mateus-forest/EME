@@ -44,17 +44,35 @@ test("erro da OpenAI vira falha controlada", async () => {
   await assert.rejects(dotReply([{ fromMe: false, text: "oi" }], { key: "k", knowledge: "", request }), (error: DotEngineError) => error.status === 502 && /model_not_found/.test(error.message))
 })
 
-test("valor em reais que não veio da conversa não passa", () => {
-  const history = [{ fromMe: false, text: "quanto eu ganhei?" }]
-  assert.match(guardDotReply(history, "Você recebeu R$ 18.400 este mês."), /Quanto recebi este mês/)
-  const known = [{ fromMe: true, text: "Você recebeu R$ 18.400 este mês." }, { fromMe: false, text: "repete o valor" }]
-  assert.equal(guardDotReply(known, "Foram R$ 18.400."), "Foram R$ 18.400.")
-  assert.equal(guardDotReply(history, "Pergunte \"Quanto recebi este mês?\"."), "Pergunte \"Quanto recebi este mês?\".")
+test("valor em reais que não veio dos dados nem da conversa não passa", () => {
+  assert.match(guardDotReply("quanto eu ganhei?", "Você recebeu R$ 18.400 este mês."), /Quanto recebi este mês/)
+  assert.equal(guardDotReply("Entradas no mês: R$ 18.400,00", "Foram R$ 18.400,00."), "Foram R$ 18.400,00.")
+  assert.equal(guardDotReply("", "Pergunte \"Quanto recebi este mês?\"."), "Pergunte \"Quanto recebi este mês?\".")
+})
+
+test("se a chave não alcança o Luna, responde com o modelo reserva", async () => {
+  const models: string[] = []
+  const request = (async (_url: string, init: RequestInit) => {
+    const body = JSON.parse(String(init.body))
+    models.push(body.model)
+    if (body.model === "gpt-6-luna") return new Response(JSON.stringify({ error: { code: "model_not_found" } }), { status: 404 })
+    assert.equal(body.reasoning, undefined)
+    return new Response(JSON.stringify(completed("Você tem duas visitas hoje.")), { status: 200 })
+  }) as unknown as typeof fetch
+  const reply = await dotReply([{ fromMe: false, text: "o que tenho hoje?" }], { key: "k", knowledge: "", fallbackModel: "gpt-5-mini", request })
+  assert.deepEqual(models, ["gpt-6-luna", "gpt-5-mini"])
+  assert.equal(reply.model, "gpt-5-mini")
+})
+
+test("os dados da conta vão nas instruções", async () => {
+  const { request, calls } = fakeOpenAI(completed("Sua visita com Clara é às 11h."))
+  await dotReply([{ fromMe: false, text: "o que tenho hoje?" }], { key: "k", knowledge: "", data: "Agenda: Visita Clara 11h", request })
+  assert.match(String(calls[0].body.instructions), /Visita Clara 11h/)
 })
 
 test("o perfil leva o primeiro nome do corretor e as perguntas com dados", () => {
   const instructions = formatDotProfile({ brokerName: "Ana", knowledge: "Clientes reúne os contatos." })
   assert.match(instructions, /"corretor":"Ana"/)
   assert.match(instructions, /Quanto vale minha carteira\?/)
-  assert.match(instructions, /não com o cliente dele/)
+  assert.match(instructions, /colega de escritório/)
 })

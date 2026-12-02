@@ -16,14 +16,18 @@ export async function routeCosLaunch(input: { brokerId: string; userId: string; 
   if (action.startsWith("submit:")) { const kind = action.slice(7) as CosLaunchFormKind; const allowed: CosLaunchFormKind[] = ["property", "client", "proposal", "contract", "agenda", "document", "financial_income", "financial_expense", "financial_commission"]; if (!allowed.includes(kind)) return { message: "Esta ação não está disponível." }; const response = await executeCosLaunchAction({ kind, brokerId: input.brokerId, userId: input.userId, payload: input.request.payload ?? {} }); return { ...response, elapsedMs: Date.now() - startedAt } }
   const intent = intentFromAction(action) ?? resolveCosLaunchIntent(input.request.message ?? "")
   if (intent === "new_conversation") return { message: "Nova conversa iniciada.", elapsedMs: Date.now() - startedAt }
-  const guided = action ? await routeGuidedCosLaunchQuery(action, input.brokerId) : null
+  // Botões são pedidos exatos: seguem direto, sem passar pelo motor.
+  const typed = !action || action.startsWith("ask:")
+  const guided = !typed ? await routeGuidedCosLaunchQuery(action, input.brokerId) : null
   if (guided) return { ...guided, elapsedMs: Date.now() - startedAt }
-  const found = await query(intent, input.brokerId); if (found) return { ...found, elapsedMs: Date.now() - startedAt }
   const kind = formByIntent[intent]; if (kind) return { message: "Preencha os campos abaixo para continuar.", form: await buildCosLaunchForm(input.brokerId, kind), elapsedMs: Date.now() - startedAt }
-  // O que as intenções não reconhecem vai para o motor da Atenda; sem ele, fica a resposta de sempre.
-  if (intent === "unknown" && (!action || action.startsWith("ask:"))) {
-    const answered = await answerWithDot({ brokerId: input.brokerId, conversationId: input.request.conversationId, message: input.request.message ?? "", brokerName: input.brokerName })
+  const found = await query(intent, input.brokerId)
+  // O que o corretor escreve vai para o motor da Atenda, que responde olhando os dados reais da conta.
+  // Os cartões da consulta continuam aparecendo; sem o motor, fica a resposta de sempre.
+  if (typed) {
+    const answered = await answerWithDot({ brokerId: input.brokerId, conversationId: input.request.conversationId, message: input.request.message ?? "", brokerName: input.brokerName, focus: found })
     if (answered) return { ...answered, elapsedMs: Date.now() - startedAt }
   }
+  if (found) return { ...found, elapsedMs: Date.now() - startedAt }
   return { ...getCosLaunchHelp(intent), elapsedMs: Date.now() - startedAt }
 }

@@ -325,7 +325,7 @@ export function CosLaunchPanel() {
                           ? "w-full bg-transparent px-1 py-0.5 text-[15px] leading-6 text-[#636963]"
                           : message.role === "user"
                           ? "ml-auto w-fit rounded-[16px_16px_4px_16px] bg-[#17201b] px-4 py-2.5 text-[15px] text-[#f6f6f3]"
-                          : "w-fit max-w-2xl rounded-[4px_16px_16px_16px] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-3 text-[15px] leading-6 text-[#17201b]"
+                          : "w-fit max-w-2xl whitespace-pre-line rounded-[4px_16px_16px_16px] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-3 text-[15px] leading-6 text-[#17201b]"
                       }
                     >
                       {message.text}

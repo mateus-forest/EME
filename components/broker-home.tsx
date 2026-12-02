@@ -5,7 +5,6 @@ import { useEffect, useState } from "react"
 import { Building2, CalendarDays, ChevronRight, FileSignature, MessageCircle, Plus, RefreshCw, Sparkles, UsersRound, WalletCards } from "lucide-react"
 import { BrokerPageShell } from "@/components/broker-page-shell"
 import { useBrokerProfile } from "@/components/use-broker-profile"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import styles from "./broker-home.module.css"
 
 export type BrokerHomeSummary = {
@@ -49,6 +48,14 @@ type HomeViewProps = {
   onRetry?: () => void
 }
 
+// A capa do Início muda com a hora do dia: sol na sala de manhã, piscina no fim da tarde, casa acesa à noite.
+function homeMoment(now: Date) {
+  const hour = now.getHours()
+  if (hour >= 5 && hour < 12) return { greeting: "Bom dia", photo: "/landing-2026/premium/sala.webp", position: "50% 62%" }
+  if (hour >= 12 && hour < 18) return { greeting: "Boa tarde", photo: "/landing-2026/premium/piscina.webp", position: "50% 58%" }
+  return { greeting: "Boa noite", photo: "/landing-2026/premium/hero-a.webp", position: "50% 62%" }
+}
+
 export function BrokerHomeView({ name, photoUrl, summary, loading = false, error = false, onRetry }: HomeViewProps) {
   const firstName = name.trim().split(/\s+/)[0]
   const ready = !loading && !error && summary !== null
@@ -62,6 +69,7 @@ export function BrokerHomeView({ name, photoUrl, summary, loading = false, error
 
   const todayLabel = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })
   const today = todayLabel.charAt(0).toUpperCase() + todayLabel.slice(1)
+  const moment = homeMoment(new Date())
   const totalPending = priorities.reduce((total, item) => total + item.count, 0)
   const shortcuts = [
     { title: "Meus imóveis", meta: ready ? `${summary.activePropertiesCount} ${summary.activePropertiesCount === 1 ? "ativo" : "ativos"}` : "", href: "/corretor/imoveis", icon: Building2 },
@@ -73,11 +81,24 @@ export function BrokerHomeView({ name, photoUrl, summary, loading = false, error
 
   return <div className={styles.home}>
     <section className={styles.intro} aria-label="Boas-vindas">
-      <div className={styles.identity}>
-        <Avatar className={styles.avatar}><AvatarImage src={photoUrl} alt={name || "Seu perfil"} /><AvatarFallback>{firstName?.slice(0, 1) || "E"}</AvatarFallback></Avatar>
-        <div><h1>{today}</h1><p className={styles.who}>{name ? `${name}, ` : ""}{ready ? (priorities.length > 0 ? `${totalPending} ${totalPending === 1 ? "item" : "itens"} para hoje` : "nada pendente hoje") : "seu dia no EME"}</p></div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={styles.introPhoto} src={moment.photo} alt="" style={{ objectPosition: moment.position }} />
+      <div className={styles.introShade} aria-hidden="true" />
+      <div className={styles.introBody}>
+        <div className={styles.identity}>
+          <div className={styles.portrait}>
+            {photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photoUrl} alt={name || "Seu perfil"} />
+            ) : <span aria-hidden="true">{firstName?.slice(0, 1) || "E"}</span>}
+          </div>
+          <div className={styles.greeting}>
+            <h1>{moment.greeting}{firstName ? `, ${firstName}` : ""}.</h1>
+            <p className={styles.who}>{today}. {ready ? (priorities.length > 0 ? `${totalPending} ${totalPending === 1 ? "item pede" : "itens pedem"} sua atenção.` : "Nada pendente por aqui.") : "Seu dia no EME."}</p>
+          </div>
+        </div>
+        <Link href="/corretor/novo-imovel" className={styles.primary}><Plus size={17} aria-hidden="true" /> Adicionar imóvel</Link>
       </div>
-      <Link href="/corretor/novo-imovel" className={styles.primary}><Plus size={17} aria-hidden="true" /> Adicionar imóvel</Link>
     </section>
 
     <div className={styles.grid}>

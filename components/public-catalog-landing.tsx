@@ -700,16 +700,48 @@ export function PublicCatalogLanding({
         </div> : null}
         {!profileOnly ? (visibleProperties.length > 0 ? (
           <>
-            <section id="imoveis" className={kind === "broker" ? "catalog-grid grid min-w-0 scroll-mt-24 auto-rows-fr grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" : "grid min-w-0 grid-cols-1 gap-7 xl:grid-cols-2"}>
-              {visibleProperties.map(({ property }, index) => (
+            <section id="imoveis" className={kind === "broker" ? "catalog-grid grid min-w-0 scroll-mt-24 grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3" : "grid min-w-0 grid-cols-1 gap-7 xl:grid-cols-2"}>
+              {visibleProperties.map(({ property }, index) => kind === "broker" ? (
+                <article key={property.id} id={`imovel-${property.id}`} className="catalog-card">
+                  <div className="catalog-card-media">
+                    <button type="button" onClick={() => openProperty(property)} className="catalog-card-photo" aria-label={`Ver ${property.title}`}>
+                      {property.images[0]?.trim() ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={property.images[0].trim()} alt="" loading={index < 3 ? "eager" : "lazy"} decoding="async" onError={(event) => { event.currentTarget.style.display = "none" }} />
+                      ) : <CatalogImagePlaceholder />}
+                    </button>
+                    {property.purpose && property.purpose !== "Venda" ? <span className="catalog-card-tag">{property.purpose === "Locação" ? "Para alugar" : property.purpose}</span> : null}
+                    <button
+                      type="button"
+                      onClick={() => toggleFavorite(property.id)}
+                      aria-label={favoriteIds.has(property.id) ? `Remover ${property.title} dos salvos` : `Salvar ${property.title}`}
+                      aria-pressed={favoriteIds.has(property.id)}
+                      className="catalog-card-save"
+                    >
+                      <Heart className={cn("size-[18px]", favoriteIds.has(property.id) && "fill-[#138a3e] text-[#138a3e]")} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="catalog-card-body">
+                    <p className="catalog-card-price">{property.price ? property.price.replace(/,00(?=$|\/)/, "") : "Consulte o valor"}</p>
+                    <h3 className="catalog-card-title"><button type="button" onClick={() => openProperty(property)}>{property.title}</button></h3>
+                    <p className="catalog-card-place">{property.location}</p>
+                    <p className="catalog-card-specs">
+                      {property.area && property.area > 0 ? <span>{property.area} m²</span> : null}
+                      {property.bedrooms > 0 ? <span>{formatPositiveCountLabel(property.bedrooms, "quarto", "quartos")}</span> : null}
+                      {property.parking > 0 ? <span>{formatPositiveCountLabel(property.parking, "vaga", "vagas")}</span> : null}
+                      {property.bedrooms <= 0 && property.type ? <span>{property.type === "Bolsao" ? "Bolsão" : property.type}</span> : null}
+                    </p>
+                  </div>
+                </article>
+              ) : (
                 <article
                   key={property.id}
                   id={`imovel-${property.id}`}
-                  className={kind === "broker" ? "eme-catalog-property-card catalog-property-card" : "min-w-0 overflow-hidden rounded-[1.8rem] border border-[#ece4db] bg-white shadow-[0_18px_42px_rgba(15,23,42,0.055)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(15,23,42,0.09)]"}
+                  className={(kind as string) === "broker" ? "eme-catalog-property-card catalog-property-card" : "min-w-0 overflow-hidden rounded-[1.8rem] border border-[#ece4db] bg-white shadow-[0_18px_42px_rgba(15,23,42,0.055)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(15,23,42,0.09)]"}
                 >
                   <div className="relative">
                   <button type="button" onClick={() => openProperty(property)} className="block w-full text-left">
-                    <div className={kind === "broker" ? "catalog-property-photo relative aspect-[4/3] overflow-hidden bg-[#eef2f0]" : "relative aspect-[2.16/1] overflow-hidden bg-[#eef2f0]"}>
+                    <div className={(kind as string) === "broker" ? "catalog-property-photo relative aspect-[4/3] overflow-hidden bg-[#eef2f0]" : "relative aspect-[2.16/1] overflow-hidden bg-[#eef2f0]"}>
                       {property.images[0]?.trim() ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={property.images[0].trim()} alt={property.title} loading={index === 0 ? "eager" : "lazy"} decoding="async" onError={(event) => { event.currentTarget.style.display = "none" }} className="h-full w-full object-cover transition-transform duration-300 motion-reduce:transition-none" />
@@ -727,16 +759,16 @@ export function PublicCatalogLanding({
                     onClick={() => toggleFavorite(property.id)}
                     aria-label={favoriteIds.has(property.id) ? `Remover ${property.title} dos favoritos` : `Favoritar ${property.title}`}
                     aria-pressed={favoriteIds.has(property.id)}
-                    className={kind === "broker" ? "eme-catalog-card-action absolute right-3 top-3 flex size-11 items-center justify-center rounded-full border border-white/65 bg-white/82 text-[#2f2f2f] shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_5px_12px_rgba(15,23,42,.10)] backdrop-blur-[14px] backdrop-saturate-[1.35] supports-[backdrop-filter]:bg-white/58" : "absolute right-4 top-4 flex size-12 items-center justify-center rounded-full bg-white/96 text-[#2f2f2f] shadow-[0_8px_20px_rgba(15,23,42,0.12)] backdrop-blur-sm"}
+                    className={(kind as string) === "broker" ? "eme-catalog-card-action absolute right-3 top-3 flex size-11 items-center justify-center rounded-full border border-white/65 bg-white/82 text-[#2f2f2f] shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_5px_12px_rgba(15,23,42,.10)] backdrop-blur-[14px] backdrop-saturate-[1.35] supports-[backdrop-filter]:bg-white/58" : "absolute right-4 top-4 flex size-12 items-center justify-center rounded-full bg-white/96 text-[#2f2f2f] shadow-[0_8px_20px_rgba(15,23,42,0.12)] backdrop-blur-sm"}
                   >
-                    <Heart className={cn(kind === "broker" ? "size-4" : "size-5", favoriteIds.has(property.id) && "fill-[#159447] text-[#159447]")} />
+                    <Heart className={cn((kind as string) === "broker" ? "size-4" : "size-5", favoriteIds.has(property.id) && "fill-[#159447] text-[#159447]")} />
                   </button>
                   </div>
 
-                  <div className={kind === "broker" ? "flex flex-1 flex-col gap-4 p-4" : "grid gap-6 p-6 sm:p-7"}>
-                    <div className={kind === "broker" ? "catalog-card-summary grid gap-2" : "grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start"}>
+                  <div className={(kind as string) === "broker" ? "flex flex-1 flex-col gap-4 p-4" : "grid gap-6 p-6 sm:p-7"}>
+                    <div className={(kind as string) === "broker" ? "catalog-card-summary grid gap-2" : "grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start"}>
                       <div className="min-w-0">
-                        <h3 className={kind === "broker" ? "line-clamp-2 text-[17px] font-medium leading-snug tracking-[-0.02em] text-[#111111]" : "line-clamp-2 text-[2rem] font-semibold leading-tight tracking-[-0.05em] text-[#111111]"}>
+                        <h3 className={(kind as string) === "broker" ? "line-clamp-2 text-[17px] font-medium leading-snug tracking-[-0.02em] text-[#111111]" : "line-clamp-2 text-[2rem] font-semibold leading-tight tracking-[-0.05em] text-[#111111]"}>
                           <button type="button" className="text-left" onClick={() => openProperty(property)}>{property.title}</button>
                         </h3>
                         <p className="mt-2.5 flex items-center gap-2 text-sm text-[#838383]">
@@ -745,22 +777,22 @@ export function PublicCatalogLanding({
                         </p>
                       </div>
 
-                      <div className={kind === "broker" ? "" : "sm:text-right"}>
-                        <p className={kind === "broker" ? "break-words text-[23px] font-semibold tracking-tight text-[#172019]" : "break-words whitespace-nowrap text-[2rem] font-semibold tracking-[-0.05em] text-[#2f9c58]"}>
+                      <div className={(kind as string) === "broker" ? "" : "sm:text-right"}>
+                        <p className={(kind as string) === "broker" ? "break-words text-[23px] font-semibold tracking-tight text-[#172019]" : "break-words whitespace-nowrap text-[2rem] font-semibold tracking-[-0.05em] text-[#2f9c58]"}>
                           {property.price || "Consulte valor"}
                         </p>
-                        {kind !== "broker" ? <p className="mt-1.5 text-sm text-[#8a8a8a]">{getShortHighlight(property)}</p> : null}
+                        {(kind as string) !== "broker" ? <p className="mt-1.5 text-sm text-[#8a8a8a]">{getShortHighlight(property)}</p> : null}
                       </div>
                     </div>
 
-                    <div className={kind === "broker" ? "flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#626b66]" : "flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-[#545454]"}>
+                    <div className={(kind as string) === "broker" ? "flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#626b66]" : "flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-[#545454]"}>
                       {property.area && property.area > 0 ? <InlineSpec icon={Maximize2} value={property.area + " m²"} /> : null}
                       {property.bedrooms > 0 ? <InlineSpec icon={Bed} value={formatPositiveCountLabel(property.bedrooms, "quarto", "quartos")} /> : null}
                       {property.parking > 0 ? <InlineSpec icon={Car} value={formatPositiveCountLabel(property.parking, "vaga", "vagas")} /> : null}
                       {property.bathrooms > 0 ? <InlineSpec icon={Bath} value={formatPositiveCountLabel(property.bathrooms, "banheiro", "banheiros")} /> : null}
                     </div>
 
-                    <div className={kind === "broker" ? "mt-auto flex items-center justify-between gap-3" : "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"}>
+                    <div className={(kind as string) === "broker" ? "mt-auto flex items-center justify-between gap-3" : "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"}>
                       <span className="eme-catalog-card-chip inline-flex w-fit rounded-full border border-white/60 bg-white/78 px-3.5 py-1.5 text-xs font-medium text-[#636363] shadow-[inset_0_1px_0_rgba(255,255,255,.86)] backdrop-blur-[12px] supports-[backdrop-filter]:bg-white/55">
                         {property.type === "Bolsao" ? "Bolsão" : property.type}
                       </span>

@@ -9,13 +9,20 @@
   max-width: 1160px; margin: auto; padding: 48px 40px 32px; color: var(--ink); font-family: var(--font-eme-portal), 'Hanken Grotesk', system-ui, sans-serif; }
 .home :is(a, button):focus-visible { outline: 2px solid var(--eme); outline-offset: 3px; }
 
-.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
-.identity { display: flex; gap: 20px; align-items: center; min-width: 0; }
-.avatar { width: 56px; height: 56px; flex-shrink: 0; background: var(--mist); color: var(--ink); }
-.who { margin-top: 8px; font-size: 15px; color: var(--stone); }
-.intro h1 { font-size: 40px; font-weight: 300; letter-spacing: -.035em; line-height: 1.05; overflow-wrap: anywhere; }
-.primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; flex-shrink: 0; background: var(--ink); border-radius: 999px; color: #f6f6f3; font-size: 15px; font-weight: 500; }
-.primary:hover { background: var(--eme); }
+/* Capa do dia: uma foto de casa que muda com a hora, a saudação e o retrato do corretor. */
+.intro { position: relative; isolation: isolate; min-height: 280px; overflow: hidden; border-radius: 24px; background: #2b3a40; color: #f6f6f3; }
+.introPhoto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.introShade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,18,15,.72) 0%, rgba(12,18,15,.5) 45%, rgba(12,18,15,.12) 100%), linear-gradient(0deg, rgba(12,18,15,.45) 0%, rgba(12,18,15,0) 55%); }
+.introBody { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; min-height: 280px; padding: 32px; }
+.identity { display: flex; gap: 24px; align-items: flex-end; min-width: 0; }
+.portrait { width: 112px; height: 136px; flex-shrink: 0; overflow: hidden; border-radius: 20px; background: #e8ebe6; box-shadow: 0 0 0 3px rgba(246,246,243,.9), 0 12px 28px rgba(12,18,15,.35); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.portrait span { display: grid; place-items: center; height: 100%; color: var(--ink); font-size: 40px; font-weight: 300; }
+.greeting { min-width: 0; padding-bottom: 4px; }
+.intro h1 { font-size: 44px; font-weight: 300; letter-spacing: -.035em; line-height: 1.05; overflow-wrap: anywhere; text-shadow: 0 1px 16px rgba(12,18,15,.35); }
+.who { margin-top: 10px; font-size: 16px; color: rgba(246,246,243,.9); }
+.primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; flex-shrink: 0; background: #f6f6f3; border-radius: 999px; color: var(--ink); font-size: 15px; font-weight: 500; }
+.primary:hover { background: #fff; }
 
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; margin-top: 40px; }
 .heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -90,3 +97,14 @@
   .catalog h2 { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .home * { transition: none !important; } }
+
+@media (max-width: 767px) {
+  .intro, .introBody { min-height: 0; }
+  .intro { padding: 0; }
+  .introBody { flex-direction: column; align-items: stretch; gap: 20px; padding: 120px 20px 20px; }
+  .identity { gap: 16px; }
+  .portrait { width: 80px; height: 96px; border-radius: 16px; }
+  .intro h1 { font-size: 30px; }
+  .who { font-size: 15px; }
+  .primary { width: 100%; }
+}

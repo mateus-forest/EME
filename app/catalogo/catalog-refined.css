@@ -194,3 +194,49 @@ html[data-eme-catalog-theme='dark'] .catalog-property-contact-bar { background: 
 .catalog-facts dd { margin-top: 4px; font-size: 24px; font-weight: 300; line-height: 1.2; letter-spacing: -.02em; color: var(--catalog-ink); font-variant-numeric: tabular-nums; }
 @media(max-width:767px) { .catalog-facts { grid-template-columns: 1fr 1fr; } .catalog-facts dd { font-size: 20px; } }
 @media(max-width:767px) { .catalog-facts > div:last-child:nth-child(odd) { grid-column: span 2; } }
+
+/* Topo do catálogo: a capa do corretor fica limpa (muitas já trazem o próprio letreiro)
+   e o retrato, o nome e o CRECI vêm logo abaixo, sobre o papel. */
+.catalog-hero { display: block; min-height: 0; overflow: visible; color: var(--catalog-ink); background: var(--catalog-paper); }
+.catalog-hero-photo { position: relative; inset: auto; z-index: auto; display: block; width: 100%; height: clamp(180px, 24vw, 320px); object-position: center 45%; }
+.catalog-hero-shade { display: none; }
+.catalog-hero-body { position: relative; z-index: 1; align-items: flex-end; padding: 0 24px 8px; }
+.catalog-hero .catalog-profile-main { align-items: flex-end; gap: 24px; }
+.catalog-hero .catalog-portrait { width: 136px; height: 136px; margin-top: -68px; border-radius: 28px; border: 4px solid var(--catalog-paper); box-shadow: 0 10px 24px rgba(23,32,27,.16); }
+.catalog-hero .catalog-portrait img { object-position: 50% 20%; }
+.catalog-hero .catalog-profile-copy { padding-top: 20px; }
+.catalog-hero h1 { color: var(--catalog-ink); font-size: clamp(30px, 3.6vw, 44px); }
+.catalog-hero .catalog-profile-meta { margin-top: 8px; color: var(--catalog-muted); }
+.catalog-creci.is-verified::before { background: #138a3e; }
+.catalog-hero .catalog-specialty { max-width: 72ch; color: var(--catalog-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.catalog-hero .catalog-profile-link { border-color: #c9cdc7; color: var(--catalog-ink); }
+.catalog-hero .catalog-profile-link:hover { background: var(--catalog-ink); border-color: var(--catalog-ink); color: var(--catalog-paper); }
+
+/* Cartão de imóvel: a foto é o assunto; embaixo, preço, nome, bairro e medidas, sem moldura. */
+.catalog-card { display: flex; min-width: 0; flex-direction: column; }
+.catalog-card-media { position: relative; }
+.catalog-card-photo { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: var(--catalog-line); cursor: pointer; }
+.catalog-card-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) { .catalog-card:hover .catalog-card-photo img { transform: scale(1.03); } }
+.catalog-card-tag { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(246,246,243,.94); color: #17201b; font-size: 13px; font-weight: 500; }
+.catalog-card-save { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(246,246,243,.94); color: #17201b; }
+.catalog-card-save:hover { background: #fff; }
+.catalog-card-body { display: grid; gap: 4px; padding-top: 16px; }
+.catalog-card-price { font-size: 22px; font-weight: 500; letter-spacing: -.02em; color: var(--catalog-ink); font-variant-numeric: tabular-nums; }
+.catalog-card-title { font-size: 16px; font-weight: 400; line-height: 1.4; color: var(--catalog-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.catalog-card-title button { text-align: left; }
+.catalog-card-title button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.catalog-card-place { font-size: 14px; color: var(--catalog-muted); }
+.catalog-card-specs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 14px; color: var(--catalog-ink); font-variant-numeric: tabular-nums; }
+.catalog-card-specs:empty { display: none; }
+
+@media (max-width: 767px) {
+  .catalog-hero { min-height: 0; }
+  .catalog-hero-photo { height: 168px; }
+  .catalog-hero-body { align-items: flex-start; padding: 0 16px 4px; gap: 16px; }
+  .catalog-hero .catalog-profile-main { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .catalog-hero .catalog-portrait { width: 104px; height: 104px; margin-top: -52px; border-radius: 22px; }
+  .catalog-hero .catalog-profile-copy { padding-top: 0; }
+  .catalog-hero h1 { font-size: 30px; }
+  .catalog-card-price { font-size: 20px; }
+}
