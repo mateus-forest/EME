@@ -37,6 +37,7 @@ export function BrokerPartnersPage() {
     setLoading(true); setError("")
     try {
       const data = await api<ReferralList>(`${base}?offset=${offset}`)
+      if (!Array.isArray(data?.items) || !data.metrics) throw new Error("As indicações vieram incompletas. Tente novamente em instantes.")
       setResult(current => offset && current ? { ...data, items: [...current.items, ...data.items.filter(item => !current.items.some(old => old.id === item.id))] } : data)
     } catch (e) { setError(e instanceof Error ? e.message : "Falha ao carregar indicações.") }
     finally { setLoading(false) }
@@ -46,10 +47,10 @@ export function BrokerPartnersPage() {
   const metricsCards = [["Indicações registradas", metrics?.registered], ["Contatos registrados", metrics?.contacted], ["Em acompanhamento", metrics?.open], ["Adesões informadas", metrics?.reported]] as const
   function card(item: Referral) { return <article key={item.id} className={styles.referral}>
     <div className={styles.sectionHeading}><h3>{item.name}</h3><span className={styles.badge}>{stageNames[item.stage]}</span></div>
-    <p className={styles.muted}>{offerNames[item.offer]}{item.offer === "TEAM" ? ` · ${item.seats} acessos` : ""}{item.company ? ` · ${item.company}` : ""}</p>
+    <p className={styles.muted}>{offerNames[item.offer]}{item.offer === "TEAM" ? `, ${item.seats} acessos` : ""}{item.company ? `, ${item.company}` : ""}</p>
     {item.doNotContact && <p className={styles.error}>Não deseja contato</p>}
     {item.nextAction && <p>Próxima ação: {item.nextAction}</p>}
-    {item.followUpAt && <p className={styles.note}>Retorno: {date(item.followUpAt)} · Brasília</p>}
+    {item.followUpAt && <p className={styles.note}>Retorno: {date(item.followUpAt)}, Brasília</p>}
     <Button variant="outline" size="sm" onClick={() => setSelected(item)} aria-label={`Acompanhar ${item.name}`}>Acompanhar <ArrowRight className="size-4" /></Button>
   </article> }
   return <BrokerPageShell title="Parceiros EME"><div className={styles.root}>
@@ -130,7 +131,7 @@ function ReferralDialog({ referral, close, saved }: { referral: Referral | null;
           {!referral && <label className={styles.checkbox}><input required type="checkbox" checked={form.contactPermission} onChange={e => field("contactPermission", e.target.checked)} />Tenho autorização para registrar os dados e tratar desta indicação.</label>}
           {referral && <Field label="Registrar atividade / contexto da atualização"><Textarea maxLength={1200} value={form.activityNote} onChange={e => field("activityNote", e.target.value)} placeholder="Ex.: conversa realizada e próximo passo combinado." /></Field>}
         </fieldset>
-        {referral && <section><h3 className="mb-3 font-semibold">Histórico — últimas 30 atividades</h3><ol className={styles.history}>{referral.activities.map(a => <li key={a.id}><time dateTime={a.createdAt}>{date(a.createdAt)} · Brasília</time>{a.note}</li>)}</ol></section>}
+        {referral && <section><h3 className="mb-3 font-semibold">Histórico — últimas 30 atividades</h3><ol className={styles.history}>{referral.activities.map(a => <li key={a.id}><time dateTime={a.createdAt}>{date(a.createdAt)}, Brasília</time>{a.note}</li>)}</ol></section>}
         </div>
         {error && <p role="alert" className={styles.error}>{error}</p>}
         <div className={styles.dialogFooter}><Button type="button" variant="outline" disabled={busy} onClick={close}>Cancelar</Button><Button type="submit" disabled={busy}>{busy ? "Salvando…" : referral ? "Salvar acompanhamento" : "Salvar indicação"}</Button></div>

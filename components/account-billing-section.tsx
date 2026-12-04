@@ -205,7 +205,7 @@ export function AccountBillingSection() {
     return (
       <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
         <CardContent className="grid justify-items-center gap-3 px-5 py-10 text-center">
-          <span className="flex size-11 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-red-600">
+          <span className="flex size-11 items-center justify-center rounded-[14px] border border-red-200 bg-red-50 text-red-600">
             <CreditCard className="size-5" />
           </span>
           <p className="font-semibold text-[#111111]">Não foi possível carregar o faturamento.</p>
@@ -235,10 +235,10 @@ export function AccountBillingSection() {
         <CardHeader className="border-b border-[var(--broker-border)] px-4 py-4 sm:px-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#009b3a]">Assinatura</p>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#009b3a]">Assinatura</p>
               <CardTitle className="mt-1 text-xl text-[#111111]">{billing.plan.name}</CardTitle>
             </div>
-            <span className={`w-fit rounded-full border px-3 py-1 text-xs font-semibold ${getStatusTone(billing.plan.status)}`}>
+            <span className={`w-fit rounded-full border px-3 py-1 text-[13px] font-semibold ${getStatusTone(billing.plan.status)}`}>
               {subscriptionStatusLabels[billing.plan.status] ?? "Status indisponível"}
             </span>
           </div>
@@ -270,14 +270,14 @@ export function AccountBillingSection() {
 
           {billing.capacityAddon ? (
             <div className="rounded-[var(--broker-radius-md)] border border-[#009b3a]/15 bg-[#f2fbf5] p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#008832]">Capacidade adicional mensal</p>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#008832]">Capacidade adicional mensal</p>
               <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                 <p className="text-base font-semibold text-[#050505]">+{billing.capacityAddon.quantity} imóveis</p>
                 <p className="text-sm font-semibold text-[#009b3a]">
                   {formatCurrency(billing.capacityAddon.amount, billing.capacityAddon.currency)}/mês
                 </p>
               </div>
-              <p className="mt-1 text-xs text-[#55705f]">
+              <p className="mt-1 text-[13px] text-[#55705f]">
                 {billing.capacityAddon.status === "active" || billing.capacityAddon.status === "trialing"
                   ? "Ativa na mesma assinatura do seu plano."
                   : "Status sincronizado com sua assinatura Stripe."}
@@ -286,7 +286,7 @@ export function AccountBillingSection() {
           ) : null}
 
           {billing.plan.cancelAtPeriodEnd && billing.plan.endsAt ? (
-            <div className="rounded-[1rem] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <div className="rounded-[12px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
               <p className="font-semibold">Cancelamento agendado</p>
               <p className="mt-1">Seu plano permanecerá ativo até {formatDate(billing.plan.endsAt)}.</p>
             </div>
@@ -315,7 +315,7 @@ export function AccountBillingSection() {
               </Button>
             </div>
           ) : (
-            <p className="border-t border-[var(--broker-border)] pt-4 text-xs leading-5 text-[#7B8491]">
+            <p className="border-t border-[var(--broker-border)] pt-4 text-[13px] leading-5 text-[#7B8491]">
               {billing.plan.amount === 0
                 ? "O Plano Free não possui cobrança recorrente nem exige forma de pagamento cadastrada."
                 : "Não há uma assinatura recorrente ativa vinculada a esta conta."}
@@ -336,7 +336,7 @@ export function AccountBillingSection() {
         </CardHeader>
         <CardContent className="p-3 sm:p-4">
           {billing.invoices.length === 0 ? (
-            <div className="rounded-[1rem] border border-dashed border-black/[0.08] px-4 py-8 text-center text-sm text-[#7B8491]">
+            <div className="rounded-[12px] border border-dashed border-black/[0.08] px-4 py-8 text-center text-sm text-[#7B8491]">
               Nenhuma cobrança encontrada.
             </div>
           ) : (
@@ -344,27 +344,27 @@ export function AccountBillingSection() {
               {billing.invoices.map((invoice) => (
                 <div
                   key={invoice.id}
-                  className="grid gap-3 rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-center"
+                  className="grid gap-3 rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-center"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-[#111111]">{invoice.description}</p>
-                    <p className="mt-1 text-xs text-[#7B8491]">
-                      {invoice.type} · {formatDate(invoice.createdAt)}
+                    <p className="mt-1 text-[13px] text-[#7B8491]">
+                      {invoice.type}, {formatDate(invoice.createdAt)}
                     </p>
                   </div>
                   <p className="text-sm font-semibold text-[#111111]">{formatCurrency(invoice.amount, invoice.currency)}</p>
-                  <span className={`w-fit rounded-full border px-2.5 py-1 text-xs font-semibold ${getStatusTone(invoice.status)}`}>
+                  <span className={`w-fit rounded-full border px-2.5 py-1 text-[13px] font-semibold ${getStatusTone(invoice.status)}`}>
                     {invoiceStatusLabels[invoice.status ?? ""] ?? "Status indisponível"}
                   </span>
                   {invoice.receiptUrl ? (
-                    <Button asChild type="button" variant="ghost" className="h-9 w-fit rounded-xl border border-black/[0.06] bg-white px-3 text-xs text-[#4B5563]">
+                    <Button asChild type="button" variant="ghost" className="h-9 w-fit rounded-xl border border-black/[0.06] bg-white px-3 text-[13px] text-[#4B5563]">
                       <a href={invoice.receiptUrl} target="_blank" rel="noreferrer">
                         {invoice.documentLabel}
                         <ExternalLink className="size-3.5" />
                       </a>
                     </Button>
                   ) : (
-                    <span className="text-xs text-[#98A2B3]">Fatura indisponível</span>
+                    <span className="text-[13px] text-[#98A2B3]">Fatura indisponível</span>
                   )}
                 </div>
               ))}
@@ -377,7 +377,7 @@ export function AccountBillingSection() {
         <div className="flex flex-col gap-2 rounded-[var(--broker-radius-lg)] border border-[var(--broker-border)] bg-[var(--broker-surface)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#7B8491]" />
-            <p className="max-w-2xl text-xs leading-5 text-[#7B8491]">
+            <p className="max-w-2xl text-[13px] leading-5 text-[#7B8491]">
               O cancelamento é realizado com segurança no Stripe. O EME não recebe nem armazena os dados do seu cartão.
             </p>
           </div>
@@ -385,7 +385,7 @@ export function AccountBillingSection() {
             type="button"
             onClick={() => void openCustomerPortal(billing.plan.cancelAtPeriodEnd ? "resume" : "cancel")}
             disabled={!billing.portalAvailable || portalAction !== null}
-            className="w-fit shrink-0 text-xs font-medium text-[#7B8491] underline-offset-4 hover:text-red-600 hover:underline disabled:opacity-50"
+            className="w-fit shrink-0 text-[13px] font-medium text-[#7B8491] underline-offset-4 hover:text-red-600 hover:underline disabled:opacity-50"
           >
             {billing.plan.cancelAtPeriodEnd
               ? (portalAction === "resume" ? "Mantendo assinatura..." : "Manter assinatura")
@@ -399,10 +399,10 @@ export function AccountBillingSection() {
 
 function BillingDetail({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] p-3.5">
+    <div className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-3.5">
       <div className="flex items-center gap-2 text-[#009b3a]">
         {icon}
-        <p className="text-xs font-semibold uppercase tracking-[0.14em]">{label}</p>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.14em]">{label}</p>
       </div>
       <p className="mt-2 text-sm font-semibold text-[#111111]">{value}</p>
     </div>

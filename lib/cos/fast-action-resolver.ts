@@ -124,7 +124,7 @@ function buildCurrentEntityEditAction(
 }
 
 const NAVIGATION_COMMANDS = [
-  { href: "/corretor", label: "COS", commands: ["cos", "abrir cos", "voltar para o cos"] },
+  { href: "/corretor/cos", label: "Dot", commands: ["cos", "abrir cos", "voltar para o cos", "dot", "abrir dot", "abrir o dot"] },
   { href: "/corretor/clientes", label: "Clientes", commands: ["clientes", "abrir clientes", "mostrar clientes", "minha carteira de clientes", "meus clientes"] },
   { href: "/corretor/imoveis", label: "Imóveis", commands: ["imoveis", "abrir imoveis", "mostrar imoveis", "meus imoveis", "minha carteira de imoveis"] },
   { href: "/corretor/catalogo", label: "Catálogo", commands: ["catalogo", "abrir catalogo", "meu catalogo", "catalogo publico"] },

@@ -111,7 +111,7 @@ export function NotificationCenter({
           >
             <Bell className="size-4.5" />
             {unreadCount > 0 ? (
-              <span className="absolute -right-1.5 -top-1.5 flex min-w-5 items-center justify-center rounded-full bg-[#009b3a] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+              <span className="absolute -right-1.5 -top-1.5 flex min-w-5 items-center justify-center rounded-full bg-[#009b3a] px-1.5 py-0.5 text-[13px] font-semibold text-white">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             ) : null}
@@ -122,15 +122,15 @@ export function NotificationCenter({
           sideOffset={10}
           className={
             isLight
-              ? "w-[calc(100vw-2rem)] max-w-[340px] overflow-hidden rounded-[1.25rem] border border-black/[0.06] bg-white/95 p-0 text-[#050505] shadow-[0_20px_60px_rgba(15,23,42,0.12)] backdrop-blur-2xl"
-              : "w-[calc(100vw-2rem)] max-w-[340px] overflow-hidden rounded-[1.25rem] border border-white/[0.08] bg-[#101010]/96 p-0 text-white shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-2xl"
+              ? "w-[calc(100vw-2rem)] max-w-[340px] overflow-hidden rounded-[14px] border border-black/[0.06] bg-white/95 p-0 text-[#050505] backdrop-blur-2xl"
+              : "w-[calc(100vw-2rem)] max-w-[340px] overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#101010]/96 p-0 text-white backdrop-blur-2xl"
           }
         >
           <div className={`${isLight ? "border-b border-black/[0.06]" : "border-b border-white/[0.08]"} px-4 py-3`}>
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className={`text-sm font-semibold ${isLight ? "text-[#050505]" : "text-white"}`}>{title}</p>
-                <p className={`mt-0.5 text-[11px] ${isLight ? "text-[#7B8491]" : "text-white/45"}`}>
+                <p className={`mt-0.5 text-[13px] ${isLight ? "text-[#7B8491]" : "text-white/45"}`}>
                   {unreadCount > 0
                     ? `${unreadCount} não lida${unreadCount === 1 ? "" : "s"}`
                     : "Tudo em ordem por aqui"}
@@ -140,17 +140,17 @@ export function NotificationCenter({
                 <BellRing className="size-4" />
               </div>
             </div>
-            {feedback ? <p className="mt-2 text-[11px] text-[#009b3a]">{feedback}</p> : null}
+            {feedback ? <p className="mt-2 text-[13px] text-[#009b3a]">{feedback}</p> : null}
           </div>
 
           <div className="max-h-[340px] space-y-1.5 overflow-y-auto p-2">
             {recentNotifications.length > 0 ? recentNotifications.map((notification) => (
               <article
                 key={notification.id}
-                className={`rounded-2xl border px-3 py-2.5 ${
+                className={`rounded-[14px] border px-3 py-2.5 ${
                   notification.lida
                     ? isLight
-                      ? "border-black/[0.05] bg-[#fbfbf8]"
+                      ? "border-black/[0.05] bg-[#fafaf8]"
                       : "border-white/[0.07] bg-white/[0.03]"
                     : "border-[#009b3a]/16 bg-[#009b3a]/[0.05]"
                 }`}
@@ -159,21 +159,21 @@ export function NotificationCenter({
                   <StatusIcon status={notification.financialStatus} tone={tone} compact />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className={`min-w-0 flex-1 truncate text-xs font-semibold ${isLight ? "text-[#111]" : "text-white"}`}>{notification.title}</p>
+                      <p className={`min-w-0 flex-1 truncate text-[13px] font-semibold ${isLight ? "text-[#111]" : "text-white"}`}>{notification.title}</p>
                       {!notification.lida ? <span className="size-1.5 shrink-0 rounded-full bg-[#009b3a]" aria-label="Não lida" /> : null}
                     </div>
-                    <p className={`mt-1 line-clamp-2 text-[11px] leading-4 ${isLight ? "text-[#667085]" : "text-white/55"}`}>{notification.message}</p>
-                    <p className={`mt-1.5 text-[10px] ${isLight ? "text-[#98a2b3]" : "text-white/35"}`}>
-                      {notificationCategoryLabels[notification.category]} · {notification.date}
+                    <p className={`mt-1 line-clamp-2 text-[13px] leading-4 ${isLight ? "text-[#667085]" : "text-white/55"}`}>{notification.message}</p>
+                    <p className={`mt-1.5 text-[13px] ${isLight ? "text-[#98a2b3]" : "text-white/35"}`}>
+                      {notificationCategoryLabels[notification.category]}, {notification.date}
                     </p>
                   </div>
                 </div>
                 <div className={`mt-2 flex items-center gap-1 border-t pt-1.5 ${isLight ? "border-black/[0.04]" : "border-white/[0.06]"}`}>
-                  <Button type="button" variant="ghost" onClick={() => handleOpenDetails(notification.id)} className={`h-7 rounded-lg px-2 text-[11px] ${isLight ? "text-[#4b5563]" : "text-white/70"}`}>
+                  <Button type="button" variant="ghost" onClick={() => handleOpenDetails(notification.id)} className={`h-7 rounded-lg px-2 text-[13px] ${isLight ? "text-[#4b5563]" : "text-white/70"}`}>
                     <Eye className="size-3" /> Detalhes
                   </Button>
                   {!notification.lida ? (
-                    <Button type="button" variant="ghost" onClick={() => handleMarkAsRead(notification.id)} className="h-7 rounded-lg px-2 text-[11px] text-[#008633]">
+                    <Button type="button" variant="ghost" onClick={() => handleMarkAsRead(notification.id)} className="h-7 rounded-lg px-2 text-[13px] text-[#008633]">
                       Marcar lida
                     </Button>
                   ) : null}
@@ -183,7 +183,7 @@ export function NotificationCenter({
                 </div>
               </article>
             )) : (
-              <div className={isLight ? "rounded-2xl bg-[#fbfbf8] px-4 py-7 text-center text-sm text-[#6B7280]" : "rounded-2xl bg-white/[0.03] px-4 py-7 text-center text-sm text-white/55"}>
+              <div className={isLight ? "rounded-[14px] bg-[#fafaf8] px-4 py-7 text-center text-sm text-[#6B7280]" : "rounded-[14px] bg-white/[0.03] px-4 py-7 text-center text-sm text-white/55"}>
                 Nenhuma notificação recente.
               </div>
             )}
@@ -191,7 +191,7 @@ export function NotificationCenter({
 
           {historyHref ? (
             <div className={`${isLight ? "border-t border-black/[0.06]" : "border-t border-white/[0.08]"} p-2`}>
-              <Button asChild variant="ghost" className="h-9 w-full justify-between rounded-xl px-3 text-xs">
+              <Button asChild variant="ghost" className="h-9 w-full justify-between rounded-xl px-3 text-[13px]">
                 <Link href={historyHref}>Ver todas <ArrowRight className="size-3.5" /></Link>
               </Button>
             </div>
@@ -229,13 +229,13 @@ export function NotificationDetailDialog({
   const isLight = tone === "light"
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={isLight ? "max-w-lg rounded-[1.5rem] border-black/[0.06] bg-white text-[#050505]" : "max-w-lg rounded-[1.5rem] border-white/[0.08] bg-[#111111] text-white"}>
+      <DialogContent className={isLight ? "max-w-lg rounded-[14px] border-black/[0.06] bg-white text-[#050505]" : "max-w-lg rounded-[14px] border-white/[0.08] bg-[#111111] text-white"}>
         {notification ? (
           <>
             <DialogHeader className="pr-8">
               <div className="mb-2 flex items-center gap-2">
                 <StatusIcon status={notification.financialStatus} tone={tone} />
-                <span className={`rounded-full px-2.5 py-1 text-[11px] ${notification.lida ? "bg-black/[0.05] text-[#667085]" : "bg-[#eaf7ee] text-[#008633]"}`}>
+                <span className={`rounded-full px-2.5 py-1 text-[13px] ${notification.lida ? "bg-black/[0.05] text-[#667085]" : "bg-[#eaf7ee] text-[#008633]"}`}>
                   {notification.lida ? "Lida" : "Não lida"}
                 </span>
               </div>
@@ -243,19 +243,19 @@ export function NotificationDetailDialog({
               <DialogDescription className={isLight ? "text-[#6B7280]" : "text-white/55"}>{notification.date}</DialogDescription>
             </DialogHeader>
 
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className={isLight ? "rounded-xl bg-[#f7f8f5] p-3" : "rounded-xl bg-white/[0.04] p-3"}>
+            <div className="grid grid-cols-2 gap-2 text-[13px]">
+              <div className={isLight ? "rounded-xl bg-[#fafaf8] p-3" : "rounded-xl bg-white/[0.04] p-3"}>
                 <p className={isLight ? "text-[#98a2b3]" : "text-white/40"}>Origem</p>
                 <p className="mt-1 font-medium">Portal EME</p>
               </div>
-              <div className={isLight ? "rounded-xl bg-[#f7f8f5] p-3" : "rounded-xl bg-white/[0.04] p-3"}>
+              <div className={isLight ? "rounded-xl bg-[#fafaf8] p-3" : "rounded-xl bg-white/[0.04] p-3"}>
                 <p className={isLight ? "text-[#98a2b3]" : "text-white/40"}>Tipo</p>
                 <p className="mt-1 font-medium">{notificationCategoryLabels[notification.category]}</p>
               </div>
             </div>
 
-            <div className={isLight ? "rounded-2xl border border-black/[0.06] bg-[#fbfbf8] p-4" : "rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4"}>
-              <p className={`text-[11px] uppercase tracking-[0.14em] ${isLight ? "text-[#98a2b3]" : "text-white/40"}`}>Contexto</p>
+            <div className={isLight ? "rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4" : "rounded-[14px] border border-white/[0.08] bg-white/[0.03] p-4"}>
+              <p className={`text-[13px] uppercase tracking-[0.14em] ${isLight ? "text-[#98a2b3]" : "text-white/40"}`}>Contexto</p>
               <p className={`mt-2 break-words text-sm leading-6 ${isLight ? "text-[#475467]" : "text-white/70"}`}>{notification.contextMessage || notification.message}</p>
             </div>
 

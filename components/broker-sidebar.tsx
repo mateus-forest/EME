@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation"
 import {
   BarChart3,
   BookOpenText,
+  BriefcaseBusiness,
   Bot,
   Building2,
   CalendarDays,
@@ -25,7 +26,6 @@ import {
 } from "lucide-react"
 
 import { useBrokerProfile } from "@/components/use-broker-profile"
-import { BrokerSidebarConversations } from "@/components/broker-sidebar-conversations"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -47,18 +47,19 @@ type MenuItem = {
   label: string
   icon: LucideIcon
   href: string
+  image?: string
 }
 
 const menuSections: Array<{ label: string; items: MenuItem[] }> = [
   {
-    label: "PRINCIPAL",
+    label: "Principal",
     items: [
       { label: "Início", icon: LayoutDashboard, href: "/corretor" },
-      { label: "Assistente EME", icon: Bot, href: "/corretor/cos" },
+      { label: "Dot", icon: Bot, href: "/corretor/cos", image: "/dot/dot-eme-avatar.webp" },
     ],
   },
   {
-    label: "CARTEIRA",
+    label: "Carteira",
     items: [
       { label: "Clientes", icon: UserRound, href: "/corretor/clientes" },
       { label: "Imóveis", icon: Building2, href: "/corretor/imoveis" },
@@ -66,7 +67,7 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
     ],
   },
   {
-    label: "VENDER",
+    label: "Vender",
     items: [
       { label: "Marketplace", icon: Store, href: "/corretor/marketplace" },
       { label: "Catálogo", icon: BookOpenText, href: "/corretor/catalogo" },
@@ -74,14 +75,15 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
     ],
   },
   {
-    label: "DOCUMENTOS",
+    label: "Documentos",
     items: [
+      { label: "Negócios", icon: BriefcaseBusiness, href: "/corretor/negocios" },
       { label: "Propostas", icon: FileSignature, href: "/corretor/documentos" },
       { label: "Contratos", icon: FileSignature, href: "/corretor/documentos/contratos" },
     ],
   },
   {
-    label: "OPERAÇÃO",
+    label: "Operação",
     items: [
       { label: "Compromissos", icon: CalendarDays, href: "/corretor/agenda" },
       { label: "Financeiro", icon: CircleDollarSign, href: "/corretor/financeiro" },
@@ -90,7 +92,7 @@ const menuSections: Array<{ label: string; items: MenuItem[] }> = [
     ],
   },
   {
-    label: "CONFIGURAÇÕES",
+    label: "Configurações",
     items: [
       { label: "Plano", icon: CreditCard, href: "/corretor/plano" },
       { label: "Conta", icon: UserRound, href: "/corretor/conta" },
@@ -171,7 +173,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
 
   const sidebarInner = (
     <div
-      className={`flex h-full min-w-0 max-w-full flex-col overflow-hidden border border-[var(--broker-border)] bg-[var(--broker-surface)] shadow-[var(--broker-shadow-sm)] backdrop-blur-xl ${
+      className={`eme-sidebar-ink flex h-full min-w-0 max-w-full flex-col overflow-hidden border border-[var(--broker-border)] bg-[var(--broker-surface)] ${
         variant === "cos"
           ? "rounded-[var(--broker-radius-lg)] md:rounded-l-none md:rounded-r-[var(--broker-radius-lg)]"
           : "rounded-[var(--broker-radius-lg)]"
@@ -183,11 +185,11 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
           className={`flex min-w-0 items-center rounded-[var(--broker-radius-sm)] bg-transparent transition-colors hover:bg-[var(--broker-surface-inset)] ${collapsed && !isMobile ? "size-9 justify-center px-0" : "h-9 flex-1 px-2"}`}
         >
           <Image
-            src="/images/eme-logo-official.png"
+            src="/landing-2026/premium/eme-logo-claro.png"
             alt="EME"
-            width={96}
-            height={36}
-            className={`${collapsed && !isMobile ? "size-6" : "size-7"} object-contain`}
+            width={240}
+            height={80}
+            className={`${collapsed && !isMobile ? "h-5 w-auto" : "h-6 w-auto"} object-contain`}
             priority
           />
         </Link>
@@ -214,7 +216,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
                   <button
                     type="button"
                     onClick={() => toggleSection(section.label)}
-                    className="flex h-11 items-center justify-between rounded-lg px-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--broker-muted-soft)] transition-colors hover:bg-[var(--broker-surface-inset)] hover:text-[var(--broker-ink)] md:h-5.5 md:text-[9px]"
+                    className="flex h-11 items-center justify-between rounded-lg px-2.5 text-left text-[13px] font-medium text-[var(--broker-muted)] transition-colors hover:bg-[var(--broker-surface-inset)] hover:text-[var(--broker-ink)] md:h-8"
                     aria-expanded={sectionOpen}
                   >
                     <span>{section.label}</span>
@@ -238,7 +240,12 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
                             aria-current={item.href === activeHref ? "page" : undefined}
                             className={`flex w-full items-center ${collapsed && !isMobile ? "justify-center gap-0" : "gap-2.5"}`}
                           >
-                            <item.icon className="size-4 shrink-0" />
+                            {item.image ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={item.image} alt="" width={20} height={20} className="-my-0.5 size-5 shrink-0 object-contain" />
+                            ) : (
+                              <item.icon className="size-4 shrink-0" />
+                            )}
                             <span className={collapsed && !isMobile ? "hidden" : "min-w-0 truncate"}>{item.label}</span>
                           </Link>
                         </SidebarMenuButton>
@@ -250,14 +257,6 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
             )
           })}
         </div>
-        <BrokerSidebarConversations
-          collapsed={collapsed}
-          isMobile={isMobile}
-          onCollapsedClick={toggleSidebar}
-          onNavigate={() => {
-            if (isMobile) setOpenMobile(false)
-          }}
-        />
       </div>
 
       <div className="mt-auto px-2.5 pb-2.5">
@@ -265,7 +264,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
           <div className={`flex items-center gap-2.5 ${collapsed && !isMobile ? "justify-center" : ""}`}>
             <Avatar className={`${collapsed && !isMobile ? "size-7" : "size-9"} shrink-0 border border-[var(--broker-border-strong)] transition-all`}>
               <AvatarImage src={profile.photoUrl} alt={profile.fullName} />
-              <AvatarFallback className="bg-[#009b3a]/10 font-semibold text-[#009b3a]">
+              <AvatarFallback className="bg-[#138a3e] font-semibold text-white">
                 {initials || "EM"}
               </AvatarFallback>
             </Avatar>
@@ -281,10 +280,10 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
                 variant="ghost"
                 size="icon"
                 onClick={handleLogout}
-                className="size-8 shrink-0 rounded-[var(--broker-radius-sm)] text-[var(--broker-muted)] hover:bg-white hover:text-[var(--broker-ink)]"
+                className="size-9 shrink-0 rounded-full text-[var(--broker-muted)] hover:bg-[var(--broker-surface-inset)] hover:text-[var(--broker-ink)]"
               >
                 <LogOut className="size-4" />
-                <span className="sr-only">Logout</span>
+                <span className="sr-only">Sair do portal</span>
               </Button>
             )}
           </div>
@@ -298,7 +297,7 @@ export function BrokerSidebar({ variant = "default" }: { variant?: "default" | "
       <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent
           side="left"
-          className="broker-portal-scope w-[17rem] border-[var(--broker-border)] bg-[var(--broker-canvas)] px-2.5 pb-[max(env(safe-area-inset-bottom,0px),0.625rem)] pt-[max(env(safe-area-inset-top,0px),0.625rem)] text-[var(--broker-ink)] [&>button]:hidden"
+          className="broker-portal-scope w-[17rem] border-0 bg-[#17201b] px-2.5 pb-[max(env(safe-area-inset-bottom,0px),0.625rem)] pt-[max(env(safe-area-inset-top,0px),0.625rem)] text-[var(--broker-ink)] [&>button]:hidden"
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Portal do corretor</SheetTitle>

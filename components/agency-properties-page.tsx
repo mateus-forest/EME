@@ -506,14 +506,14 @@ export function AgencyPropertiesPage() {
       primaryActionLabel="Novo imóvel"
       primaryActionOnClick={handleOpenCreateChoice}
       headerControls={
-        <Button type="button" variant="ghost" onClick={() => setFiltersOpen((current) => !current)} className="h-8.5 rounded-xl border border-white/10 bg-white/5 px-4 text-white/75 hover:bg-white/10 hover:text-white">
+        <Button type="button" variant="ghost" onClick={() => setFiltersOpen((current) => !current)} className="h-8.5 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
           <SlidersHorizontal className="size-4" />
           Filtros
         </Button>
       }
     >
       {billingBypassEnabled ? (
-        <section className="rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+        <section className="rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#0f6e31]">
           Ambiente local com billing em modo de teste. A criação de imóveis está liberada sem bloqueio de plano.
         </section>
       ) : null}
@@ -524,7 +524,7 @@ export function AgencyPropertiesPage() {
           <div>
             <Button
               asChild
-              className="h-9 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30"
+              className="h-9 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30"
             >
               <Link href="/imobiliaria/plano">Ativar assinatura</Link>
             </Button>
@@ -533,7 +533,7 @@ export function AgencyPropertiesPage() {
       ) : null}
 
       {actionFeedback ? (
-        <section className="rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+        <section className="rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#0f6e31]">
           {actionFeedback}
         </section>
       ) : null}
@@ -546,7 +546,7 @@ export function AgencyPropertiesPage() {
       </section>
 
       {filtersOpen && (
-        <section className="rounded-[1.5rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.94),rgba(14,14,14,0.9))] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.16)]">
+        <section className="rounded-[1.5rem] border border-[#dfe2dc] bg-white p-5 shadow-none">
           <div className="grid gap-4 xl:grid-cols-[repeat(4,minmax(0,1fr))]">
             <FilterGroup title="Status">
               {statusFilters.map((filter) => (
@@ -559,7 +559,7 @@ export function AgencyPropertiesPage() {
               ))}
             </FilterGroup>
             <div className="grid gap-2">
-              <p className="text-sm font-medium text-white/65">Corretor</p>
+              <p className="text-sm font-medium text-[#636963]">Corretor</p>
               <div className="flex flex-wrap gap-2">
                 {brokers.map((broker) => (
                   <FilterButton key={broker} active={brokerFilter === broker} onClick={() => setBrokerFilter(broker)} label={broker} />
@@ -567,7 +567,7 @@ export function AgencyPropertiesPage() {
               </div>
             </div>
             <div className="grid gap-2">
-              <p className="text-sm font-medium text-white/65">Faixa de preço</p>
+              <p className="text-sm font-medium text-[#636963]">Faixa de preço</p>
               <div className="flex flex-wrap gap-2">
                 {priceFilters.map((filter) => (
                   <FilterButton key={filter} active={priceFilter === filter} onClick={() => setPriceFilter(filter)} label={filter} />
@@ -577,7 +577,7 @@ export function AgencyPropertiesPage() {
           </div>
           {hasActiveFilters && (
             <div className="mt-4 flex justify-end">
-              <Button type="button" variant="ghost" onClick={clearFilters} className="h-9 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-sm text-white/75 hover:bg-white/[0.08] hover:text-white">
+              <Button type="button" variant="ghost" onClick={clearFilters} className="h-9 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-sm text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
                 Limpar filtros
               </Button>
             </div>
@@ -586,31 +586,31 @@ export function AgencyPropertiesPage() {
       )}
 
       {filteredProperties.length === 0 ? (
-        <section className="rounded-[1.75rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] p-8 text-center shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
-          <h3 className="text-2xl font-semibold text-white">Você ainda não cadastrou imóveis</h3>
-          <p className="mt-3 text-sm leading-7 text-white/55">Adicione imóveis para começar a operar e alimentar seu catálogo institucional.</p>
-          <Button onClick={handleOpenCreateChoice} className="mt-6 h-10 rounded-xl bg-[#00C853] px-5 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30">
+        <section className="rounded-[1.75rem] border border-[#dfe2dc] bg-white p-8 text-center shadow-none">
+          <h3 className="text-2xl font-semibold text-[#17201b]">Você ainda não cadastrou imóveis</h3>
+          <p className="mt-3 text-sm leading-7 text-[#636963]">Adicione imóveis para começar a operar e alimentar seu catálogo institucional.</p>
+          <Button onClick={handleOpenCreateChoice} className="mt-6 h-10 rounded-xl bg-[#17201b] px-5 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30">
             Adicionar primeiro imóvel
           </Button>
         </section>
       ) : (
         <section className="grid items-start gap-6 md:grid-cols-2 2xl:grid-cols-2">
           {filteredProperties.map((property) => (
-            <Card key={property.id} className="min-w-0 overflow-hidden rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <Card key={property.id} className="min-w-0 overflow-hidden rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <div className="relative h-60">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={property.image} alt={property.title} className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute left-4 bottom-4">
-                  <p className="text-lg font-bold text-white">{property.price}</p>
+                  <p className="text-lg font-semibold text-white">{property.price}</p>
                 </div>
-                {property.marketplacePublished ? <span className="absolute top-4 right-4 inline-flex items-center gap-1 rounded-full border border-[#69F0AE]/20 bg-black/65 px-2.5 py-1 text-xs text-[#69F0AE] backdrop-blur"><Store className="size-3" /> Marketplace</span> : null}
+                {property.marketplacePublished ? <span className="absolute top-4 right-4 inline-flex items-center gap-1 rounded-full border border-[#138a3e]/20 bg-white px-2.5 py-1 text-xs text-[#0f6e31]"><Store className="size-3" /> Marketplace</span> : null}
               </div>
               <CardContent className="grid gap-4 p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-lg font-semibold text-white">{property.title}</p>
-                    <p className="mt-1 text-sm text-white/45">{property.location}</p>
+                    <p className="text-lg font-semibold text-[#17201b]">{property.title}</p>
+                    <p className="mt-1 text-sm text-[#636963]">{property.location}</p>
                   </div>
                   <StatusBadge status={property.status} />
                 </div>
@@ -621,37 +621,37 @@ export function AgencyPropertiesPage() {
                   <Feature icon={Car} value={property.parking} />
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-[1rem] border border-white/[0.08] bg-black/20 px-3 py-3">
+                <div className="flex items-center justify-between gap-3 rounded-[1rem] border border-[#dfe2dc] bg-[#17201b]/5 px-3 py-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-full bg-[#00C853]/15 text-xs font-semibold text-[#69F0AE]">
+                    <div className="flex size-9 items-center justify-center rounded-full bg-[#138a3e]/15 text-xs font-semibold text-[#0f6e31]">
                       {property.broker.initials}
                     </div>
                     <div>
-                      <p className="text-xs text-white/40">Publicado por</p>
-                      <p className="text-sm font-medium text-white">{property.broker.name}</p>
+                      <p className="text-xs text-[#636963]">Publicado por</p>
+                      <p className="text-sm font-medium text-[#17201b]">{property.broker.name}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs text-white/40">Visualizações</p>
-                    <p className="text-sm font-semibold text-white">{property.views}</p>
+                    <p className="text-xs text-[#636963]">Visualizações</p>
+                    <p className="text-sm font-semibold text-[#17201b]">{property.views}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs text-white/40">Leads</p>
-                    <p className="text-sm font-semibold text-white">{property.leads}</p>
+                    <p className="text-xs text-[#636963]">Leads</p>
+                    <p className="text-sm font-semibold text-[#17201b]">{property.leads}</p>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <Button type="button" onClick={() => setSelectedProperty(property)} className="h-9 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30">
+                  <Button type="button" onClick={() => setSelectedProperty(property)} className="h-9 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30">
                     Ver detalhes
                   </Button>
-                  <Button type="button" variant="ghost" onClick={() => handleEdit(property)} className="h-9 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">
+                  <Button type="button" variant="ghost" onClick={() => handleEdit(property)} className="h-9 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
                     Editar
                   </Button>
-                  <Button type="button" variant="ghost" onClick={() => handleTogglePublish(property)} className="h-9 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">
+                  <Button type="button" variant="ghost" onClick={() => handleTogglePublish(property)} className="h-9 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
                     {property.status === "Publicado" ? "Despublicar" : "Publicar"}
                   </Button>
-                  <Button type="button" variant="ghost" onClick={() => void handleToggleMarketplace(property)} className="h-9 rounded-xl border border-[#69F0AE]/15 bg-[#69F0AE]/[0.06] px-4 text-[#69F0AE] hover:bg-[#69F0AE]/10 hover:text-[#8ff7bd]">
+                  <Button type="button" variant="ghost" onClick={() => void handleToggleMarketplace(property)} className="h-9 rounded-xl border border-[#138a3e]/15 bg-[#138a3e]/[0.06] px-4 text-[#0f6e31] hover:bg-[#138a3e]/10 hover:text-[#8ff7bd]">
                     <Store className="size-4" /> {property.marketplacePublished ? "Remover do Marketplace" : "Publicar no Marketplace"}
                   </Button>
                   <Button type="button" variant="ghost" onClick={() => handleDelete(property)} className="h-9 rounded-xl border border-[#ff6b6b]/15 bg-[#ff6b6b]/8 px-4 text-[#ff9b9b] hover:bg-[#ff6b6b]/12 hover:text-[#ffc1c1]">
@@ -665,9 +665,9 @@ export function AgencyPropertiesPage() {
       )}
 
       <Dialog open={isCreateChoiceOpen} onOpenChange={setIsCreateChoiceOpen}>
-        <DialogContent showCloseButton className="max-w-[calc(100%-1.5rem)] rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.98),rgba(11,11,11,0.96))] p-6 text-white shadow-[0_30px_80px_rgba(0,0,0,0.4)] sm:max-w-4xl">
-          <DialogTitle className="text-2xl text-white">Como você quer criar este imóvel?</DialogTitle>
-          <DialogDescription className="mt-2 text-white/55">
+        <DialogContent showCloseButton className="max-w-[calc(100%-1.5rem)] rounded-[1.75rem] border-[#dfe2dc] bg-white p-6 text-[#17201b] shadow-none sm:max-w-4xl">
+          <DialogTitle className="text-2xl text-[#17201b]">Como você quer criar este imóvel?</DialogTitle>
+          <DialogDescription className="mt-2 text-[#636963]">
             Escolha o melhor ponto de partida. Você sempre poderá revisar antes de publicar.
           </DialogDescription>
           {creationMode === "import" ? (
@@ -718,16 +718,16 @@ export function AgencyPropertiesPage() {
       </Dialog>
 
       <Dialog open={!!selectedProperty} onOpenChange={(open) => !open && setSelectedProperty(null)}>
-        <DialogContent showCloseButton className="max-h-[92vh] max-w-[calc(100%-1.5rem)] overflow-hidden rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.98),rgba(11,11,11,0.96))] p-0 text-white shadow-[0_30px_80px_rgba(0,0,0,0.4)] sm:max-w-4xl">
+        <DialogContent showCloseButton className="max-h-[92vh] max-w-[calc(100%-1.5rem)] overflow-hidden rounded-[1.75rem] border-[#dfe2dc] bg-white p-0 text-[#17201b] shadow-none sm:max-w-4xl">
           {selectedProperty && (
             <div className="grid max-h-[92vh] overflow-y-auto lg:grid-cols-[320px_minmax(0,1fr)]">
-              <div className="border-b border-white/[0.08] lg:border-r lg:border-b-0">
+              <div className="border-b border-[#dfe2dc] lg:border-r lg:border-b-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={selectedProperty.image} alt={selectedProperty.title} className="h-full w-full object-cover" />
               </div>
               <div className="p-5 lg:p-6">
-                <DialogTitle className="text-2xl font-semibold text-white">{selectedProperty.title}</DialogTitle>
-                <DialogDescription className="mt-2 text-sm leading-6 text-white/55">
+                <DialogTitle className="text-2xl font-semibold text-[#17201b]">{selectedProperty.title}</DialogTitle>
+                <DialogDescription className="mt-2 text-sm leading-6 text-[#636963]">
                   Visão resumida do imóvel para gestão da operação.
                 </DialogDescription>
 
@@ -740,26 +740,26 @@ export function AgencyPropertiesPage() {
                   <InfoBlock label="Leads" value={String(selectedProperty.leads)} />
                 </div>
 
-                <div className="mt-6 rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4">
+                <div className="mt-6 rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex size-10 items-center justify-center rounded-full bg-[#00C853]/15 text-sm font-semibold text-[#69F0AE]">
+                    <div className="flex size-10 items-center justify-center rounded-full bg-[#138a3e]/15 text-sm font-semibold text-[#0f6e31]">
                       {selectedProperty.broker.initials}
                     </div>
                     <div>
-                      <p className="text-sm text-white/45">Publicado por</p>
-                      <p className="font-medium text-white">{selectedProperty.broker.name}</p>
+                      <p className="text-sm text-[#636963]">Publicado por</p>
+                      <p className="font-medium text-[#17201b]">{selectedProperty.broker.name}</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  <Button onClick={() => handleEdit(selectedProperty)} className="h-10 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30">
+                  <Button onClick={() => handleEdit(selectedProperty)} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30">
                     Editar imóvel
                   </Button>
-                  <Button variant="ghost" onClick={() => handleTogglePublish(selectedProperty)} className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">
+                  <Button variant="ghost" onClick={() => handleTogglePublish(selectedProperty)} className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
                     {selectedProperty.status === "Publicado" ? "Despublicar" : "Publicar"}
                   </Button>
-                  <Button variant="ghost" onClick={() => void handleToggleMarketplace(selectedProperty)} className="h-10 rounded-xl border border-[#69F0AE]/15 bg-[#69F0AE]/[0.06] px-4 text-[#69F0AE] hover:bg-[#69F0AE]/10 hover:text-[#8ff7bd]">
+                  <Button variant="ghost" onClick={() => void handleToggleMarketplace(selectedProperty)} className="h-10 rounded-xl border border-[#138a3e]/15 bg-[#138a3e]/[0.06] px-4 text-[#0f6e31] hover:bg-[#138a3e]/10 hover:text-[#8ff7bd]">
                     <Store className="size-4" /> {selectedProperty.marketplacePublished ? "Remover do Marketplace" : "Publicar no Marketplace"}
                   </Button>
                   <Button variant="ghost" onClick={() => handleDelete(selectedProperty)} className="h-10 rounded-xl border border-[#ff6b6b]/15 bg-[#ff6b6b]/8 px-4 text-[#ff9b9b] hover:bg-[#ff6b6b]/12 hover:text-[#ffc1c1]">
@@ -773,12 +773,12 @@ export function AgencyPropertiesPage() {
       </Dialog>
 
       <Dialog open={isEditModalOpen} onOpenChange={closeEditModal}>
-        <DialogContent className="max-h-[92vh] max-w-[calc(100%-1.5rem)] overflow-hidden rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.98),rgba(11,11,11,0.96))] p-0 text-white shadow-[0_30px_80px_rgba(0,0,0,0.4)] sm:max-w-3xl">
+        <DialogContent className="max-h-[92vh] max-w-[calc(100%-1.5rem)] overflow-hidden rounded-[1.75rem] border-[#dfe2dc] bg-white p-0 text-[#17201b] shadow-none sm:max-w-3xl">
           {editingProperty && (
             <>
-              <div className="border-b border-white/[0.08] px-6 py-5">
-                <DialogTitle className="text-xl text-white">{editingProperty.id ? "Editar imóvel" : "Novo imóvel"}</DialogTitle>
-                <DialogDescription className="mt-2 text-white/50">
+              <div className="border-b border-[#dfe2dc] px-6 py-5">
+                <DialogTitle className="text-xl text-[#17201b]">{editingProperty.id ? "Editar imóvel" : "Novo imóvel"}</DialogTitle>
+                <DialogDescription className="mt-2 text-[#636963]">
                   {editingProperty.id
                     ? "Atualize os dados principais do imóvel sem sair da operação da imobiliária."
                     : "Preencha os dados principais para cadastrar um novo imóvel da imobiliária."}
@@ -789,8 +789,8 @@ export function AgencyPropertiesPage() {
                 <div className="grid gap-6">
                   <section className="grid gap-4">
                     <div className="flex items-center justify-between gap-4">
-                      <h3 className="text-lg font-semibold text-white">Mídia</h3>
-                      <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white">
+                      <h3 className="text-lg font-semibold text-[#17201b]">Mídia</h3>
+                      <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] transition-colors hover:bg-[#eef0ec] hover:text-[#17201b]">
                         <input
                           type="file"
                           multiple
@@ -812,7 +812,7 @@ export function AgencyPropertiesPage() {
                     {(editingProperty.id ? editingProperty.images : draftImagePreviews).length > 0 ? (
                       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                         {(editingProperty.id ? editingProperty.images : draftImagePreviews).map((image, index) => (
-                          <div key={`${image}-${index}`} className="group relative overflow-hidden rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03]">
+                          <div key={`${image}-${index}`} className="group relative overflow-hidden rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8]">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={image} alt={`Imagem ${index + 1}`} className="h-36 w-full object-cover" />
                             <button
@@ -824,7 +824,7 @@ export function AgencyPropertiesPage() {
                                   removeDraftPropertyPhoto(image)
                                 }
                               }}
-                              className="absolute top-2 right-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white opacity-0 transition-opacity hover:bg-red-500/30 group-hover:opacity-100"
+                              className="absolute top-2 right-2 rounded-full bg-[#17201b]/5 px-2 py-1 text-xs text-[#17201b] opacity-0 transition-opacity hover:bg-red-500/30 group-hover:opacity-100"
                             >
                               Remover
                             </button>
@@ -832,27 +832,27 @@ export function AgencyPropertiesPage() {
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-6 text-sm text-white/55">
+                      <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-6 text-sm text-[#636963]">
                         Nenhuma imagem selecionada ainda para este imóvel.
                       </div>
                     )}
                   </section>
 
                   <section className="grid gap-4">
-                    <h3 className="text-lg font-semibold text-white">Informações principais</h3>
+                    <h3 className="text-lg font-semibold text-[#17201b]">Informações principais</h3>
                     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                       <Field label="Título">
-                        <Input value={editingProperty.title} onChange={(event) => updateEditingField("title", event.target.value)} className="h-10 rounded-xl border-white/[0.08] bg-white/[0.04] text-white" />
+                        <Input value={editingProperty.title} onChange={(event) => updateEditingField("title", event.target.value)} className="h-10 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b]" />
                       </Field>
                       <Field label="Preço">
-                        <Input value={editingProperty.price} onChange={(event) => updateEditingField("price", formatCurrencyInput(event.target.value))} className="h-10 rounded-xl border-white/[0.08] bg-white/[0.04] text-white" />
+                        <Input value={editingProperty.price} onChange={(event) => updateEditingField("price", formatCurrencyInput(event.target.value))} className="h-10 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b]" />
                       </Field>
                       <Field label="Tipo">
                         <Select value={editingProperty.type} onValueChange={(value) => updateEditingField("type", value as EditableAgencyProperty["type"])}>
-                          <SelectTrigger className="h-10 w-full rounded-xl border-white/[0.08] bg-white/[0.04] text-white">
+                          <SelectTrigger className="h-10 w-full rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b]">
                             <SelectValue />
                           </SelectTrigger>
-                          <SelectContent className="border-white/[0.08] bg-[#121212] text-white">
+                          <SelectContent className="border-[#dfe2dc] bg-[#f6f6f3] text-[#17201b]">
                             <SelectItem value="Apartamento">Apartamento</SelectItem>
                             <SelectItem value="Casa">Casa</SelectItem>
                             <SelectItem value="Comercial">Comercial</SelectItem>
@@ -869,25 +869,25 @@ export function AgencyPropertiesPage() {
                         <CounterInput value={editingProperty.parking} onChange={(value) => updateEditingField("parking", value)} />
                       </Field>
                       <Field label="Bairro">
-                        <Input value={editingProperty.neighborhood} onChange={(event) => updateEditingField("neighborhood", event.target.value)} className="h-10 rounded-xl border-white/[0.08] bg-white/[0.04] text-white" />
+                        <Input value={editingProperty.neighborhood} onChange={(event) => updateEditingField("neighborhood", event.target.value)} className="h-10 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b]" />
                       </Field>
                       <Field label="Cidade">
-                        <Input value={editingProperty.city} onChange={(event) => updateEditingField("city", event.target.value)} className="h-10 rounded-xl border-white/[0.08] bg-white/[0.04] text-white" />
+                        <Input value={editingProperty.city} onChange={(event) => updateEditingField("city", event.target.value)} className="h-10 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b]" />
                       </Field>
                     </div>
                   </section>
 
                   <section className="grid gap-4">
-                    <h3 className="text-lg font-semibold text-white">Descrição</h3>
-                    <Textarea value={editingProperty.description} onChange={(event) => updateEditingField("description", event.target.value)} placeholder="Descreva os principais diferenciais do imóvel..." className="min-h-32 rounded-[1.25rem] border-white/[0.08] bg-white/[0.04] text-white placeholder:text-white/30" />
+                    <h3 className="text-lg font-semibold text-[#17201b]">Descrição</h3>
+                    <Textarea value={editingProperty.description} onChange={(event) => updateEditingField("description", event.target.value)} placeholder="Descreva os principais diferenciais do imóvel..." className="min-h-32 rounded-[1.25rem] border-[#dfe2dc] bg-[#fafaf8] text-[#17201b] placeholder:text-[#636963]" />
                   </section>
 
                   {!editingProperty.id ? <AgencyDraftPreview property={editingProperty} /> : null}
 
                   <section className="grid gap-4">
-                    <h3 className="text-lg font-semibold text-white">Áudio</h3>
+                    <h3 className="text-lg font-semibold text-[#17201b]">Áudio</h3>
                     {editingProperty.id && (
-                      <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white">
+                      <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] transition-colors hover:bg-[#eef0ec] hover:text-[#17201b]">
                         <input
                           type="file"
                           accept="audio/*"
@@ -906,12 +906,12 @@ export function AgencyPropertiesPage() {
                         <audio controls src={editingProperty.audioUrl} className="w-full">
                           Seu navegador não suporta reprodução de áudio.
                         </audio>
-                        <Button type="button" variant="ghost" onClick={() => void removePropertyAudio()} className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">
+                        <Button type="button" variant="ghost" onClick={() => void removePropertyAudio()} className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
                           Remover áudio
                         </Button>
                       </>
                     ) : (
-                      <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-4 text-sm text-white/55">
+                      <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-4 text-sm text-[#636963]">
                         {editingProperty.id
                           ? "Nenhum áudio enviado ainda para este imóvel."
                           : "Cadastre o imóvel primeiro para enviar áudio."}
@@ -921,19 +921,19 @@ export function AgencyPropertiesPage() {
 
                   {(editingProperty.id || creationMode === "ai") ? (
                   <section className="grid gap-3">
-                    <div className="flex items-center justify-between gap-3 rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4">
+                    <div className="flex items-center justify-between gap-3 rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4">
                       <div>
-                        <h3 className="text-lg font-semibold text-white">IA para anúncio</h3>
-                        <p className="mt-1 text-sm text-white/50">Gere uma descrição comercial com os dados atuais do imóvel.</p>
+                        <h3 className="text-lg font-semibold text-[#17201b]">IA para anúncio</h3>
+                        <p className="mt-1 text-sm text-[#636963]">Gere uma descrição comercial com os dados atuais do imóvel.</p>
                       </div>
-                      <Button type="button" variant="ghost" onClick={generateDescriptionWithAi} disabled={isGeneratingAi} className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white disabled:opacity-60">
+                      <Button type="button" variant="ghost" onClick={generateDescriptionWithAi} disabled={isGeneratingAi} className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b] disabled:opacity-60">
                         {isGeneratingAi ? "Gerando..." : "Gerar descrição com IA"}
                       </Button>
                     </div>
                     {aiHighlights.length > 0 ? (
                       <div className="flex flex-wrap gap-2">
                         {aiHighlights.map((highlight) => (
-                          <span key={highlight} className="rounded-full border border-[#00C853]/20 bg-[#00C853]/10 px-3 py-1 text-xs text-[#69F0AE]">
+                          <span key={highlight} className="rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1 text-xs text-[#0f6e31]">
                             {highlight}
                           </span>
                         ))}
@@ -943,19 +943,19 @@ export function AgencyPropertiesPage() {
                   ) : null}
 
                   {saveFeedback && (
-                    <div className="rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+                    <div className="rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#0f6e31]">
                       {saveFeedback}
                     </div>
                   )}
                 </div>
               </div>
 
-              <DialogFooter className="sticky bottom-0 border-t border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.98),rgba(11,11,11,0.98))] px-6 py-4 sm:justify-end">
+              <DialogFooter className="sticky bottom-0 border-t border-[#dfe2dc] bg-white px-6 py-4 sm:justify-end">
                 <div className="flex flex-col-reverse gap-2 sm:flex-row">
-                  <Button variant="ghost" onClick={() => closeEditModal(false)} className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">
+                  <Button variant="ghost" onClick={() => closeEditModal(false)} className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
                     Cancelar
                   </Button>
-                  <Button onClick={saveChanges} className="h-10 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30">
+                  <Button onClick={saveChanges} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30">
                     {editingProperty.id ? "Salvar alterações" : "Cadastrar imóvel"}
                   </Button>
                 </div>
@@ -983,13 +983,13 @@ function AgencyCreationOption({
     <button
       type="button"
       onClick={onClick}
-      className="min-h-48 rounded-[1.5rem] border border-white/[0.08] bg-white/[0.03] p-5 text-left transition-colors hover:border-[#00C853]/30 hover:bg-[#00C853]/[0.06]"
+      className="min-h-48 rounded-[1.5rem] border border-[#dfe2dc] bg-[#fafaf8] p-5 text-left transition-colors hover:border-[#138a3e]/30 hover:bg-[#138a3e]/[0.06]"
     >
-      <div className="flex size-12 items-center justify-center rounded-2xl border border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]">
+      <div className="flex size-12 items-center justify-center rounded-2xl border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]">
         <Icon className="size-5" />
       </div>
-      <h3 className="mt-5 text-lg font-semibold text-white">{title}</h3>
-      <p className="mt-3 text-sm leading-6 text-white/55">{description}</p>
+      <h3 className="mt-5 text-lg font-semibold text-[#17201b]">{title}</h3>
+      <p className="mt-3 text-sm leading-6 text-[#636963]">{description}</p>
     </button>
   )
 }
@@ -1039,7 +1039,7 @@ function AgencyImportPanel({
 
   return (
     <div className="mt-6 grid gap-4">
-      <Button type="button" variant="ghost" onClick={onBack} className="h-10 w-fit rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">
+      <Button type="button" variant="ghost" onClick={onBack} className="h-10 w-fit rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
         Voltar
       </Button>
       <AdImportPanel onImported={onImported} />
@@ -1061,36 +1061,36 @@ function AgencyXmlImportPreview({
   onConfirmImport: () => void | Promise<void>
 }) {
   return (
-    <div className="grid gap-4 rounded-[1.5rem] border border-white/[0.08] bg-white/[0.03] p-4">
+    <div className="grid gap-4 rounded-[1.5rem] border border-[#dfe2dc] bg-[#fafaf8] p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold text-white">Preview da importação</h3>
-          <p className="mt-1 text-sm text-white/55">
+          <h3 className="text-lg font-semibold text-[#17201b]">Preview da importação</h3>
+          <p className="mt-1 text-sm text-[#636963]">
             {summary.total} encontrados · {summary.ready} prontos · {summary.needsReview} para revisar · {summary.invalid} inválidos
           </p>
         </div>
-        <Button type="button" onClick={() => void onConfirmImport()} disabled={isImporting || summary.ready + summary.needsReview === 0} className="h-10 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black hover:bg-[#00E676] disabled:opacity-60">
+        <Button type="button" onClick={() => void onConfirmImport()} disabled={isImporting || summary.ready + summary.needsReview === 0} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white hover:bg-[#138a3e] disabled:opacity-60">
           {isImporting ? "Importando..." : "Confirmar importação"}
         </Button>
       </div>
       <div className="grid gap-3">
         {preview.slice(0, 12).map((property, index) => (
-          <div key={`${property.title}-${index}`} className="rounded-[1rem] border border-white/[0.08] bg-black/20 p-3">
+          <div key={`${property.title}-${index}`} className="rounded-[1rem] border border-[#dfe2dc] bg-[#17201b]/5 p-3">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-medium text-white">{property.title || "Imóvel sem título"}</p>
-                <p className="mt-1 text-sm text-white/50">{[property.neighborhood, property.city].filter(Boolean).join(", ") || "Localização pendente"}</p>
+                <p className="font-medium text-[#17201b]">{property.title || "Imóvel sem título"}</p>
+                <p className="mt-1 text-sm text-[#636963]">{[property.neighborhood, property.city].filter(Boolean).join(", ") || "Localização pendente"}</p>
               </div>
               <AgencyImportStatusBadge status={property.status} />
             </div>
-            <p className="mt-2 text-sm text-white/70">{property.price || "Preço pendente"}</p>
-            {property.images.length > 0 ? <p className="mt-1 text-xs text-white/45">{property.images.length} imagem(ns) por URL</p> : null}
-            {property.issues.length > 0 ? <p className="mt-2 text-xs text-white/45">Revisar: {property.issues.join(", ")}</p> : null}
+            <p className="mt-2 text-sm text-[#636963]">{property.price || "Preço pendente"}</p>
+            {property.images.length > 0 ? <p className="mt-1 text-xs text-[#636963]">{property.images.length} imagem(ns) por URL</p> : null}
+            {property.issues.length > 0 ? <p className="mt-2 text-xs text-[#636963]">Revisar: {property.issues.join(", ")}</p> : null}
           </div>
         ))}
       </div>
       {report ? (
-        <div className="rounded-[1rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+        <div className="rounded-[1rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#0f6e31]">
           Importados: {report.imported}. Duplicados ignorados: {report.duplicates}. Com erro: {report.errors}.
         </div>
       ) : null}
@@ -1103,7 +1103,7 @@ function AgencyImportStatusBadge({ status }: { status: ParsedXmlProperty["status
     status === "ready" ? "Pronto para importar" : status === "needs_review" ? "Precisa revisar" : "Inválido"
 
   return (
-    <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs text-white/70">
+    <span className="rounded-full border border-[#dfe2dc] bg-[#fafaf8] px-3 py-1 text-xs text-[#636963]">
       {label}
     </span>
   )
@@ -1115,17 +1115,17 @@ function AgencyDraftPreview({ property }: { property: EditableAgencyProperty }) 
 
   return (
     <section className="grid gap-3">
-      <h3 className="text-lg font-semibold text-white">Preview</h3>
+      <h3 className="text-lg font-semibold text-[#17201b]">Preview</h3>
       {!hasData ? (
-        <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-6 text-sm text-white/55">
+        <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-6 text-sm text-[#636963]">
           Preencha os dados para visualizar o anúncio.
         </div>
       ) : (
-        <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4">
-          {property.title.trim() ? <p className="text-lg font-semibold text-white">{property.title}</p> : null}
-          {location ? <p className="mt-1 text-sm text-white/50">{location}</p> : null}
-          <p className="mt-3 text-xl font-semibold text-white">{property.price || "Consulte valor"}</p>
-          {property.description.trim() ? <p className="mt-3 text-sm leading-6 text-white/60">{property.description}</p> : null}
+        <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4">
+          {property.title.trim() ? <p className="text-lg font-semibold text-[#17201b]">{property.title}</p> : null}
+          {location ? <p className="mt-1 text-sm text-[#636963]">{location}</p> : null}
+          <p className="mt-3 text-xl font-semibold text-[#17201b]">{property.price || "Consulte valor"}</p>
+          {property.description.trim() ? <p className="mt-3 text-sm leading-6 text-[#636963]">{property.description}</p> : null}
         </div>
       )}
     </section>
@@ -1134,13 +1134,13 @@ function AgencyDraftPreview({ property }: { property: EditableAgencyProperty }) 
 
 function SummaryCard({ label, value, icon: Icon }: { label: string; value: string; icon: typeof Building2 }) {
   return (
-    <Card className="rounded-[1.5rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+    <Card className="rounded-[1.5rem] border-[#dfe2dc] bg-white py-0 shadow-none">
       <CardContent className="flex items-start justify-between gap-4 p-4">
         <div>
-          <p className="text-sm text-white/55">{label}</p>
-          <p className="mt-2.5 text-3xl font-semibold tracking-tight text-white">{value}</p>
+          <p className="text-sm text-[#636963]">{label}</p>
+          <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#17201b]">{value}</p>
         </div>
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]">
           <Icon className="size-5" />
         </div>
       </CardContent>
@@ -1151,7 +1151,7 @@ function SummaryCard({ label, value, icon: Icon }: { label: string; value: strin
 function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="grid gap-2">
-      <p className="text-sm font-medium text-white/65">{title}</p>
+      <p className="text-sm font-medium text-[#636963]">{title}</p>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   )
@@ -1159,7 +1159,7 @@ function FilterGroup({ title, children }: { title: string; children: ReactNode }
 
 function FilterButton({ active, onClick, label }: { active: boolean; onClick: () => void; label: string }) {
   return (
-    <Button type="button" variant="ghost" onClick={onClick} className={`h-9 rounded-full border px-4 text-sm ${active ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE] hover:bg-[#00C853]/14" : "border-white/[0.08] bg-white/[0.04] text-white/70 hover:bg-white/[0.08] hover:text-white"}`}>
+    <Button type="button" variant="ghost" onClick={onClick} className={`h-9 rounded-full border px-4 text-sm ${active ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31] hover:bg-[#138a3e]/14" : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"}`}>
       {label}
     </Button>
   )
@@ -1168,8 +1168,8 @@ function FilterButton({ active, onClick, label }: { active: boolean; onClick: ()
 function Feature({ icon: Icon, value }: { icon: typeof Bed; value: number }) {
   return (
     <div className="flex items-center gap-1.5">
-      <Icon className="h-3.5 w-3.5 text-white/40" />
-      <span className="text-xs text-white/55">{value}</span>
+      <Icon className="h-3.5 w-3.5 text-[#636963]" />
+      <span className="text-xs text-[#636963]">{value}</span>
     </div>
   )
 }
@@ -1177,19 +1177,19 @@ function Feature({ icon: Icon, value }: { icon: typeof Bed; value: number }) {
 function StatusBadge({ status }: { status: AgencyProperty["status"] }) {
   const tone =
     status === "Publicado"
-      ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]"
+      ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]"
       : status === "Rascunho"
-        ? "border-[#ffd54f]/20 bg-[#ffd54f]/10 text-[#ffe082]"
-        : "border-white/[0.08] bg-white/[0.04] text-white/65"
+        ? "border-[#ffd54f]/20 bg-[#ffd54f]/10 text-[#7a5200]"
+        : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963]"
 
   return <span className={`rounded-full border px-3 py-1 text-xs ${tone}`}>{status}</span>
 }
 
 function InfoBlock({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[1rem] border border-white/[0.08] bg-white/[0.03] p-4">
-      <p className="text-sm text-white/45">{label}</p>
-      <p className="mt-2 text-base font-semibold text-white">{value}</p>
+    <div className="rounded-[1rem] border border-[#dfe2dc] bg-[#fafaf8] p-4">
+      <p className="text-sm text-[#636963]">{label}</p>
+      <p className="mt-2 text-base font-semibold text-[#17201b]">{value}</p>
     </div>
   )
 }
@@ -1197,7 +1197,7 @@ function InfoBlock({ label, value }: { label: string; value: string }) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="grid gap-2">
-      <span className="text-sm font-medium text-white/70">{label}</span>
+      <span className="text-sm font-medium text-[#636963]">{label}</span>
       {children}
     </label>
   )
@@ -1205,12 +1205,12 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 function CounterInput({ value, onChange }: { value: number; onChange: (value: number) => void }) {
   return (
-    <div className="flex h-10 items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.04] px-2">
-      <Button type="button" variant="ghost" size="icon" onClick={() => onChange(Math.max(0, value - 1))} className="size-7 rounded-lg text-white/70 hover:bg-white/[0.08] hover:text-white">
+    <div className="flex h-10 items-center justify-between rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-2">
+      <Button type="button" variant="ghost" size="icon" onClick={() => onChange(Math.max(0, value - 1))} className="size-7 rounded-lg text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
         -
       </Button>
-      <span className="text-sm font-semibold text-white">{value}</span>
-      <Button type="button" variant="ghost" size="icon" onClick={() => onChange(value + 1)} className="size-7 rounded-lg text-white/70 hover:bg-white/[0.08] hover:text-white">
+      <span className="text-sm font-semibold text-[#17201b]">{value}</span>
+      <Button type="button" variant="ghost" size="icon" onClick={() => onChange(value + 1)} className="size-7 rounded-lg text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
         +
       </Button>
     </div>

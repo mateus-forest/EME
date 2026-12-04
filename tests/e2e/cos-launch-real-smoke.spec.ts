@@ -24,9 +24,9 @@ test.describe("COS Launch — smoke real", () => {
 
     const send = async (message: string) => {
       const responsePromise = page.waitForResponse((response) => response.url().includes("/api/cos-launch") && response.request().method() === "POST")
-      const composer = page.getByPlaceholder("Fale com o COS...")
+      const composer = page.getByPlaceholder("Fale com o Dot...")
       await composer.fill(message)
-      await page.getByRole("button", { name: "Enviar mensagem ao COS" }).click()
+      await page.getByRole("button", { name: "Enviar mensagem ao Dot" }).click()
       const response = await responsePromise
       expect(response.status()).toBe(200)
       return response

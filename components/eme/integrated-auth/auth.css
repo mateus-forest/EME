@@ -145,3 +145,48 @@
   cursor: not-allowed;
   opacity: .65;
 }
+
+/* Sistema visual premium do EME: papel frio, tinta, uma foto plana, botões em pílula.
+   Sobrepõe o estudo anterior (papel creme, cartões girados, gradientes). */
+.eme-integrated-auth{--ink:#17201b;--green:#138a3e;--muted:#636963;--ivory:#f6f6f3;--line:#c9cdc7;font-family:var(--font-eme-portal),"Hanken Grotesk",system-ui,sans-serif;background:#f6f6f3}
+.eme-integrated-auth .auth-shell{grid-template-columns:minmax(0,1fr) minmax(480px,.9fr)}
+.eme-integrated-auth .auth-story{background:#e8ebe6;min-height:0;padding:40px clamp(28px,4vw,64px)}
+.eme-integrated-auth .auth-story:before,.eme-integrated-auth .auth-story:after{content:none}
+.eme-integrated-auth .auth-brand{mix-blend-mode:normal}
+.eme-integrated-auth .story-copy{margin-top:64px;max-width:520px}
+.eme-integrated-auth .story-copy h2{margin:0 0 16px;font-size:clamp(36px,3.4vw,54px);font-weight:300;line-height:1.06;letter-spacing:-.035em}
+.eme-integrated-auth .story-copy>p:last-child{font-size:17px;line-height:1.55;color:#636963;max-width:420px}
+.eme-integrated-auth .story-photo{margin:auto 0 0;padding-top:40px}
+.eme-integrated-auth .story-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.eme-integrated-auth .story-photo figcaption{margin-top:10px;font-size:13px;color:#636963}
+.eme-integrated-auth .auth-panel{background:#f6f6f3}
+.eme-integrated-auth .panel-top{font-size:14px}
+.eme-integrated-auth .back-link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c9cdc7}
+.eme-integrated-auth .mode-switch{gap:8px;padding:0;background:none;border:0;box-shadow:none}
+.eme-integrated-auth .mode-switch a{min-height:44px;border:1px solid #c9cdc7;border-radius:999px;font-size:14px;font-weight:500;color:#17201b}
+.eme-integrated-auth .mode-switch a[aria-current=page]{background:#17201b;border-color:#17201b;color:#f6f6f3;box-shadow:none}
+.eme-integrated-auth .auth-heading h1{margin:0 0 10px;font-size:40px;font-weight:300;letter-spacing:-.03em;line-height:1.08}
+.eme-integrated-auth .auth-heading>p:last-child{font-size:16px;line-height:1.55}
+.eme-integrated-auth .field-label{font-size:14px;font-weight:500}
+.eme-integrated-auth .field input,.eme-integrated-auth .field select{background:#fff;border:1px solid #c9cdc7;border-radius:10px;box-shadow:none;min-height:48px}
+.eme-integrated-auth .field input::placeholder{color:#7a807a}
+.eme-integrated-auth .field input:focus,.eme-integrated-auth .field select:focus{border-color:#17201b;box-shadow:none}
+.eme-integrated-auth :is(button,a,input,select):focus-visible{outline:2px solid #138a3e;outline-offset:2px}
+.eme-integrated-auth .password-toggle{font-size:13px;font-weight:500;color:#17201b}
+.eme-integrated-auth .text-link,.eme-integrated-auth .form-switch a,.eme-integrated-auth .back-step{font-size:14px;font-weight:500;color:#17201b;text-decoration:underline;text-underline-offset:4px}
+.eme-integrated-auth .form-switch{font-size:14px}
+.eme-integrated-auth .primary-action{justify-content:center;min-height:52px;border:0;border-radius:999px;background:#17201b;color:#f6f6f3;font-size:15px;font-weight:500;box-shadow:none;transition:background-color .2s}
+.eme-integrated-auth .primary-action:disabled{opacity:.55}
+.eme-integrated-auth .method-button{background:#fff;border-color:#c9cdc7;border-radius:999px;color:#17201b;font-size:14px;font-weight:500}
+.eme-integrated-auth .account-steps{font-size:13px}
+.eme-integrated-auth .account-steps b{background:#e8ebe6}
+.eme-integrated-auth .account-steps .current{color:#17201b}
+.eme-integrated-auth .account-steps .current b{background:#17201b;color:#f6f6f3}
+.eme-integrated-auth .status-box{background:#fff;border-color:#c9cdc7;color:#17201b;font-size:14px}
+.eme-integrated-auth .context-note{border-left-color:#17201b;background:#fff;color:#17201b;font-size:14px}
+.eme-integrated-auth .auth-footer{font-size:13px;color:#636963}
+.eme-integrated-auth .field-hint{font-size:13px}
+@media(hover:hover) and (pointer:fine){.eme-integrated-auth .primary-action:hover{transform:none;background:#138a3e;box-shadow:none}.eme-integrated-auth .mode-switch a:not([aria-current=page]):hover{border-color:#17201b}}
+@media(max-width:1050px){.eme-integrated-auth .auth-shell{grid-template-columns:minmax(0,.9fr) minmax(430px,1.1fr)}.eme-integrated-auth .story-copy h2{font-size:38px}}
+@media(max-width:760px){.eme-integrated-auth .auth-heading h1{font-size:32px}}
+.eme-integrated-auth .method-button[aria-pressed="true"]{border-color:#17201b;background:#17201b;color:#f6f6f3;box-shadow:none}

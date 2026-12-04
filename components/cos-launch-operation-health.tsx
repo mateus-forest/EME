@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { Activity, CalendarDays, ChevronDown, CircleAlert, FileText, House, RefreshCw, Users, WalletCards } from "lucide-react"
+import { CalendarDays, ChevronDown, CircleAlert, FileText, House, RefreshCw, Users, WalletCards } from "lucide-react"
 
 type OperationHealth = {
   score: number
@@ -48,16 +48,16 @@ function PendingBreakdown({ items, showAll, onToggleAll }: { items: PendingItem[
 
   return (
     <div className="space-y-2.5">
-      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-800">
+      <div className="flex items-center gap-1.5 text-[13px] font-medium text-[#17201b]">
         <CircleAlert className="size-3.5 text-amber-600" />
         <span>Pendências</span>
       </div>
       {items.length === 0 ? (
-        <p className="text-[11px] text-slate-500">Nenhuma pendência encontrada.</p>
+        <p className="text-[13px] text-[#636963]">Nenhuma pendência encontrada.</p>
       ) : (
         <div className="space-y-1.5">
           {visibleItems.map((item) => (
-            <div key={item.key} className="flex min-w-0 items-start gap-2 text-[11px] leading-4 text-slate-500">
+            <div key={item.key} className="flex min-w-0 items-start gap-2 text-[13px] leading-4 text-[#636963]">
               <span className="mt-1.5 size-1 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
               <span>{item.count} {item.label}</span>
             </div>
@@ -65,7 +65,7 @@ function PendingBreakdown({ items, showAll, onToggleAll }: { items: PendingItem[
         </div>
       )}
       {items.length > 6 ? (
-        <button type="button" onClick={onToggleAll} className="text-[11px] font-medium text-emerald-700 transition hover:text-emerald-800">
+        <button type="button" onClick={onToggleAll} className="min-h-11 text-[14px] font-medium text-[#17201b] underline underline-offset-4 transition-colors hover:text-[#138a3e]">
           {showAll ? "Mostrar principais" : "Ver todas as pendências"}
         </button>
       ) : null}
@@ -91,25 +91,25 @@ function HealthDetails({ scores, financial, pendingItems, showAllPending, onTogg
 }) {
   return (
     <div>
-      <div className="grid gap-1.5">
+      <div className="grid">
         {(Object.entries(scores) as Array<[keyof OperationHealth["scores"], number]>).map(([section, value]) => (
-          <div key={section} className="flex min-h-8 items-center gap-2 rounded-xl bg-white/58 px-2 text-[11px] text-slate-700">
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+          <div key={section} className="flex min-h-9 items-center gap-2.5 border-b border-[#e8ebe6] text-[14px] text-[#636963] last:border-b-0">
+            <span className="shrink-0 text-[#636963]" aria-hidden="true">
               <ScoreIcon section={section} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate">{scoreLabels[section]}</span>
               {section === "finance" ? (
-                <span className="block truncate text-[9px] text-slate-400">
+                <span className="block truncate text-[13px] text-[#636963]">
                   {financial.expectedReceipts} previsto{financial.expectedReceipts === 1 ? "" : "s"}
                 </span>
               ) : null}
             </span>
-            <span className="shrink-0 font-semibold text-slate-900">{value}%</span>
+            <span className="shrink-0 font-medium tabular-nums text-[#17201b]">{value}%</span>
           </div>
         ))}
       </div>
-      <div className="mt-3 border-t border-slate-100 pt-3">
+      <div className="mt-3 border-t border-[#e8ebe6] pt-3">
         <PendingBreakdown items={pendingItems} showAll={showAllPending} onToggleAll={onToggleAllPending} />
       </div>
     </div>
@@ -130,7 +130,7 @@ export function CosLaunchOperationHealth() {
         if (!response.ok) throw new Error("health_unavailable")
         return response.json() as Promise<OperationHealth>
       })
-      .then(setHealth)
+      .then((data) => setHealth(typeof data?.score === "number" && data.pending ? data : null))
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") return
         setHealth(null)
@@ -155,9 +155,9 @@ export function CosLaunchOperationHealth() {
 
   return (
     <>
-      <aside className="absolute bottom-[5.5rem] right-4 z-20 lg:hidden">
+      <aside className="absolute right-4 top-4 z-20 lg:hidden">
         {expanded && health ? (
-          <div className="absolute bottom-[calc(100%+8px)] right-0 max-h-[min(31rem,calc(100dvh-9rem))] w-60 overflow-y-auto rounded-2xl border border-white/90 bg-white/92 p-3 shadow-[0_16px_40px_rgba(15,23,42,.10)] backdrop-blur-2xl [scrollbar-width:thin]">
+          <div className="absolute right-0 top-[calc(100%+8px)] max-h-[min(31rem,calc(100dvh-9rem))] w-64 overflow-y-auto rounded-[14px] border border-[#dfe2dc] bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)] [scrollbar-width:thin]">
             <HealthDetails scores={health.scores} financial={health.financial} pendingItems={pendingItems} showAllPending={showAllPending} onToggleAllPending={() => setShowAllPending((current) => !current)} />
           </div>
         ) : null}
@@ -165,41 +165,38 @@ export function CosLaunchOperationHealth() {
           type="button"
           disabled={!health}
           onClick={() => setExpanded((current) => !current)}
-          className="flex min-h-11 items-center gap-2 rounded-full border border-white/90 bg-white/90 px-3.5 shadow-[0_12px_32px_rgba(15,23,42,.09)] backdrop-blur-2xl disabled:cursor-not-allowed disabled:opacity-70"
+          className="flex min-h-11 items-center gap-2 rounded-full border border-[#c9cdc7] bg-white px-4 transition-colors hover:border-[#17201b] disabled:cursor-not-allowed disabled:opacity-70"
           aria-expanded={expanded}
           aria-label={expanded ? "Ocultar detalhes da saúde da operação" : "Ver detalhes da saúde da operação"}
         >
-          <span className="size-2.5 rounded-full bg-emerald-500" aria-hidden="true" />
-          <span className="text-sm font-medium text-slate-900">Saúde</span>
-          <strong className="text-base font-semibold tracking-tight text-slate-950">
+          <span className="size-[7px] rounded-full bg-[#138a3e]" aria-hidden="true" />
+          <span className="text-[14px] font-medium text-[#17201b]">Saúde</span>
+          <strong className="text-[14px] font-medium tabular-nums text-[#17201b]">
             {loading ? "—" : health ? `${health.score}%` : "—"}
           </strong>
-          <span className="grid min-w-8 place-items-center rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">
+          <span className="text-[14px] tabular-nums text-[#636963]">
             {loading ? "—" : health ? pendingCount : "!"}
           </span>
         </button>
       </aside>
 
-      <aside className="hidden max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl border border-white/90 bg-white/72 p-3.5 shadow-[0_16px_40px_rgba(15,23,42,.07)] backdrop-blur-2xl [scrollbar-width:thin] lg:absolute lg:right-5 lg:top-4 lg:z-10 lg:block lg:w-56">
+      <aside className="hidden max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[14px] border border-[#dfe2dc] bg-white p-4 [scrollbar-width:thin] lg:absolute lg:right-6 lg:top-6 lg:z-10 lg:block lg:w-60">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-700 lg:size-8 lg:rounded-xl">
-            <Activity className="size-3.5 lg:size-4" />
-          </span>
           <div className="min-w-0">
-            <p className="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.07em] text-slate-500 lg:text-[9px] lg:tracking-[0.09em]">Saúde da operação</p>
-            <p className="text-[11px] text-slate-500 lg:mt-0.5 lg:text-xs">{loading ? "Consultando..." : health ? `${pendingCount} pendência${pendingCount === 1 ? "" : "s"}` : "Resumo indisponível"}</p>
+            <p className="whitespace-nowrap text-[14px] font-medium text-[#17201b]">Saúde da operação</p>
+            <p className="mt-0.5 text-[14px] text-[#636963]">{loading ? "Consultando" : health ? `${pendingCount} pendência${pendingCount === 1 ? "" : "s"}` : "Resumo indisponível"}</p>
           </div>
         </div>
-        <strong className="text-lg font-semibold tracking-tight text-slate-900 lg:text-xl">{loading ? "—" : health ? `${health.score}%` : "—"}</strong>
+        <strong className="text-[1.75rem] font-light leading-none tracking-[-0.02em] tabular-nums text-[#17201b]">{loading ? "—" : health ? `${health.score}%` : "—"}</strong>
       </div>
 
-      <div className="mt-2 h-1 overflow-hidden rounded-full bg-slate-100 lg:mt-3 lg:h-1.5" aria-hidden="true">
-        <div className="h-full rounded-full bg-emerald-500 transition-[width] duration-500" style={{ width: `${health?.score ?? 0}%` }} />
+      <div className="mt-3 h-1 overflow-hidden rounded-full bg-[#eef0ec]" aria-hidden="true">
+        <div className="h-full rounded-full bg-[#138a3e] transition-[width] duration-500" style={{ width: `${health?.score ?? 0}%` }} />
       </div>
 
       {expanded && health ? (
-        <div className="mt-3 border-t border-slate-100 pt-3">
+        <div className="mt-3 border-t border-[#e8ebe6] pt-3">
           <HealthDetails scores={health.scores} financial={health.financial} pendingItems={pendingItems} showAllPending={showAllPending} onToggleAllPending={() => setShowAllPending((current) => !current)} />
         </div>
       ) : null}
@@ -208,12 +205,12 @@ export function CosLaunchOperationHealth() {
         type="button"
         disabled={!health}
         onClick={() => setExpanded((current) => !current)}
-        className="mt-2 flex min-h-7 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-100 bg-white/70 px-3 text-[10px] font-semibold text-slate-600 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 lg:mt-3 lg:min-h-8 lg:rounded-xl lg:text-[11px]"
+        className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] transition-colors hover:border-[#17201b] disabled:cursor-not-allowed disabled:opacity-50"
         aria-expanded={expanded}
       >
-        {!health && !loading ? <RefreshCw className="size-3" /> : null}
+        {!health && !loading ? <RefreshCw className="size-4" aria-hidden="true" /> : null}
         {expanded ? "Ocultar detalhes" : "Ver detalhes"}
-        {health ? <ChevronDown className={`size-3 transition-transform ${expanded ? "rotate-180" : ""}`} /> : null}
+        {health ? <ChevronDown className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" /> : null}
       </button>
       </aside>
     </>

@@ -69,7 +69,7 @@ export function BrokerAnalyticsPage() {
     fetch(`/api/brokers/analytics?${params.toString()}`, { credentials: "include", cache: "no-store" })
       .then(async (response) => {
         const data = (await response.json().catch(() => null)) as BrokerAnalytics | null
-        if (!ignore && response.ok && data) setAnalytics(data)
+        if (!ignore && response.ok && data && Array.isArray(data.mostAccessed) && Array.isArray(data.leadOrigins) && Array.isArray(data.sources) && Array.isArray(data.recentSearches)) setAnalytics(data)
       })
       .catch(() => null)
       .finally(() => {
@@ -90,15 +90,15 @@ export function BrokerAnalyticsPage() {
     >
       <div className="grid gap-4">
         {!hasProperties && !isLoading ? (
-          <section className="rounded-[1.75rem] border border-[#009b3a]/20 bg-[#009b3a]/10 p-6 text-center shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
-            <div className="mx-auto flex size-14 items-center justify-center rounded-full border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+          <section className="rounded-[14px] border border-[#138a3e]/20 bg-[#138a3e]/10 p-6 text-center">
+            <div className="mx-auto flex size-14 items-center justify-center rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#138a3e]">
               <BarChart3 className="size-6" />
             </div>
-            <h3 className="mt-4 text-2xl font-semibold text-[#050505]">Desempenho pronto para acompanhar</h3>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#5F6B7A]">
+            <h3 className="mt-4 text-2xl font-semibold text-[#17201b]">Desempenho pronto para acompanhar</h3>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#636963]">
               Cadastre imóveis para acompanhar visualizações do Catálogo e Marketplace, cliques no WhatsApp, leads recebidos e imóveis mais acessados.
             </p>
-            <Button asChild className="mt-6 h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30">
+            <Button asChild className="mt-6 h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]">
               <Link href="/corretor/novo-imovel">Cadastrar imóvel</Link>
             </Button>
           </section>
@@ -139,8 +139,8 @@ export function BrokerAnalyticsPage() {
           <ResponsiveCollapsibleSection title="Imóveis mais acessados" defaultMobileOpen variant="broker">
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
             <CardHeader className="px-4 py-4 sm:px-5">
-              <CardTitle className="flex items-center gap-2 text-lg text-[#050505]">
-                <BarChart3 className="size-5 text-[#009b3a]" />
+              <CardTitle className="flex items-center gap-2 text-lg text-[#17201b]">
+                <BarChart3 className="size-5 text-[#138a3e]" />
                 Imóveis mais acessados
               </CardTitle>
             </CardHeader>
@@ -149,15 +149,15 @@ export function BrokerAnalyticsPage() {
                 <div className="divide-y divide-[var(--broker-border)] overflow-hidden rounded-[var(--broker-radius-md)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)]">
                   {mostAccessed.map((property, index) => (
                     <div key={property.id} className="grid gap-2 px-3.5 py-3 sm:grid-cols-[2rem_minmax(0,1fr)_auto_auto] sm:items-center">
-                      <span className="hidden size-7 items-center justify-center rounded-full bg-[var(--broker-accent-soft)] text-xs font-semibold text-[var(--broker-accent)] sm:flex">{index + 1}</span>
-                      <p className="truncate text-sm font-medium text-[#050505]">{property.title}</p>
-                      <span className="text-xs text-[#5F6B7A] sm:text-sm">{typeof property.views === "number" ? property.views : toNumber(property.views)} visualizações</span>
-                      <span className="text-xs font-medium text-[#009b3a] sm:text-sm">{typeof property.leads === "number" ? property.leads : toNumber(property.leads)} leads</span>
+                      <span className="hidden size-7 items-center justify-center rounded-full bg-[#eef0ec] text-[13px] font-semibold text-[#17201b] sm:flex">{index + 1}</span>
+                      <p className="truncate text-sm font-medium text-[#17201b]">{property.title}</p>
+                      <span className="text-[13px] text-[#636963] sm:text-sm">{typeof property.views === "number" ? property.views : toNumber(property.views)} visualizações</span>
+                      <span className="text-[13px] font-medium text-[#138a3e] sm:text-sm">{typeof property.leads === "number" ? property.leads : toNumber(property.leads)} leads</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm text-[#6B7280]">
+                <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm text-[#636963]">
                   Nenhum imóvel cadastrado para ranquear.
                 </div>
               )}
@@ -168,14 +168,14 @@ export function BrokerAnalyticsPage() {
           <ResponsiveCollapsibleSection title="Filtros e origem" variant="broker">
           <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
             <CardHeader className="px-4 py-4 sm:px-5">
-              <CardTitle className="flex items-center gap-2 text-lg text-[#050505]">
-                <SlidersHorizontal className="size-5 text-[#009b3a]" />
+              <CardTitle className="flex items-center gap-2 text-lg text-[#17201b]">
+                <SlidersHorizontal className="size-5 text-[#138a3e]" />
                 Filtros e origem
               </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2.5 px-4 pb-4 pt-0 sm:px-5">
               <InfoBlock label="Filtro atual" value="Todos os imóveis" />
-              <InfoBlock label="Origem dos leads" value={analytics?.leadOrigins.length ? analytics.leadOrigins.map((item) => `${formatSourceLabel(item.source)}: ${item.count}`).join(" · ") : "Sem origem registrada"} />
+              <InfoBlock label="Origem dos leads" value={analytics?.leadOrigins.length ? analytics.leadOrigins.map((item) => `${formatSourceLabel(item.source)}: ${item.count}`).join(", ") : "Sem origem registrada"} />
               <InfoBlock label="WhatsApp" value={`${whatsappClicks} cliques registrados`} />
             </CardContent>
           </Card>
@@ -185,8 +185,8 @@ export function BrokerAnalyticsPage() {
         <ResponsiveCollapsibleSection title="Origem dos resultados" variant="broker">
         <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
           <CardHeader className="px-4 py-4 sm:px-5">
-            <CardTitle className="flex items-center gap-2 text-lg text-[#050505]">
-              <MessageCircle className="size-5 text-[#009b3a]" />
+            <CardTitle className="flex items-center gap-2 text-lg text-[#17201b]">
+              <MessageCircle className="size-5 text-[#138a3e]" />
               Origem dos resultados
             </CardTitle>
           </CardHeader>
@@ -202,8 +202,8 @@ export function BrokerAnalyticsPage() {
         <ResponsiveCollapsibleSection title="Buscas recentes" variant="broker">
         <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow-xs)]">
           <CardHeader className="px-4 py-4 sm:px-5">
-            <CardTitle className="flex items-center gap-2 text-lg text-[#050505]">
-              <Search className="size-5 text-[#009b3a]" />
+            <CardTitle className="flex items-center gap-2 text-lg text-[#17201b]">
+              <Search className="size-5 text-[#138a3e]" />
               Buscas recentes
             </CardTitle>
           </CardHeader>
@@ -213,17 +213,17 @@ export function BrokerAnalyticsPage() {
                 {analytics.recentSearches.map((item) => (
                   <div key={item.id} className="grid gap-2 px-3.5 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-[#050505]">{item.query}</p>
-                      <p className="mt-0.5 text-xs text-[#7B8491]">{formatSearchTime(item.createdAt)} · {formatSourceLabel(item.source)}</p>
+                      <p className="truncate text-sm font-medium text-[#17201b]">{item.query}</p>
+                      <p className="mt-0.5 text-[13px] text-[#636963]">{formatSearchTime(item.createdAt)}, {formatSourceLabel(item.source)}</p>
                     </div>
-                    <span className="rounded-full border border-[#009b3a]/16 bg-[#009b3a]/10 px-3 py-1 text-xs text-[#009b3a]">
+                    <span className="rounded-full border border-[#138a3e]/16 bg-[#138a3e]/10 px-3 py-1 text-[13px] text-[#138a3e]">
                       {item.resultCount} resultado{item.resultCount === 1 ? "" : "s"}
                     </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm text-[#6B7280]">
+              <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm text-[#636963]">
                 As buscas feitas no catálogo público aparecerão aqui.
               </div>
             )}
@@ -266,8 +266,8 @@ function SelectFilter({
 }) {
   return (
     <label className="grid min-w-0 gap-2">
-      <span className="text-sm text-[#6B7280]">{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)} className="h-10 min-w-0 w-full rounded-xl border border-black/[0.06] bg-white/80 px-3 text-sm font-semibold text-[#050505] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#009b3a]/35">
+      <span className="text-sm text-[#636963]">{label}</span>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className="h-10 min-w-0 w-full rounded-xl border border-black/[0.06] bg-white px-3 text-sm font-semibold text-[#17201b] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#138a3e]/35">
         {options.map((option) => (
           <option key={option.value} value={option.value} className="bg-white">
             {option.label}
@@ -296,11 +296,11 @@ function MetricSkeleton() {
 function InfoBlock({ label, value, progress }: { label: string; value: string; progress?: number }) {
   return (
     <div className="rounded-[var(--broker-radius-md)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)] p-3.5">
-      <p className="text-xs text-[#6B7280]">{label}</p>
-      <p className="mt-1.5 text-sm font-semibold text-[#050505]">{value}</p>
+      <p className="text-[13px] text-[#636963]">{label}</p>
+      <p className="mt-1.5 text-sm font-semibold text-[#17201b]">{value}</p>
       {typeof progress === "number" ? (
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
-          <div className="h-full rounded-full bg-[#009b3a]" style={{ width: `${progress}%` }} />
+          <div className="h-full rounded-full bg-[#138a3e]" style={{ width: `${progress}%` }} />
         </div>
       ) : null}
     </div>

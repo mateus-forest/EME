@@ -76,11 +76,11 @@ function StatusPill({ status }: { status: StudioCampaignRecord["status"] | Studi
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium",
+        "inline-flex items-center rounded-full px-2.5 py-1 text-[13px] font-medium",
         tone === "success" && "bg-[#eef9f1] text-[#0a8f3d]",
         tone === "danger" && "bg-[#fff1f1] text-[#c24141]",
         tone === "default" && "bg-[#f1f5f9] text-[#475569]",
-        tone === "muted" && "bg-[#f6f7f9] text-[#667085]",
+        tone === "muted" && "bg-[#f6f7f9] text-[#636963]",
       )}
     >
       {formatStudioCampaignStatus(status)}
@@ -267,11 +267,11 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
           eyebrow="Biblioteca"
           title={isLoading ? "Carregando campanha..." : error ? "Campanha indisponível" : campaign ? formatStudioDisplayText(campaign.title) : "Campanha"}
           description={campaign
-            ? `${formatStudioCampaignKind(campaign.kind)} · ${getCampaignPropertyLabel(campaign)}`
+            ? `${formatStudioCampaignKind(campaign.kind)}, ${getCampaignPropertyLabel(campaign)}`
             : error ?? "Conteúdos, revisões e arquivos desta geração."}
           actions={(
             <>
-              <Button asChild variant="outline" className="h-8 rounded-lg border-[var(--broker-border)] px-3 text-xs text-[var(--broker-muted)]">
+              <Button asChild variant="outline" className="h-8 rounded-lg border-[var(--broker-border)] px-3 text-[13px] text-[var(--broker-muted)]">
                 <Link href="/corretor/studio-ia/biblioteca">
                   <ChevronLeft className="size-3.5" />
                   Voltar
@@ -286,18 +286,18 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
           <div className="flex min-w-0 flex-wrap gap-2">
             <BrokerStatusPill tone="positive">{campaign.assets.length} itens</BrokerStatusPill>
             <BrokerStatusPill>Criada em {formatStudioCampaignDate(campaign.createdAt)}</BrokerStatusPill>
-            <BrokerStatusPill>IA · {formatStudioProvider(campaign.provider)}</BrokerStatusPill>
+            <BrokerStatusPill>IA, {formatStudioProvider(campaign.provider)}</BrokerStatusPill>
           </div>
         ) : null}
 
         {notice ? (
-          <section className="rounded-[1.25rem] border border-[#009b3a]/16 bg-[#eef9f1] px-4 py-3 text-sm text-[#0a8f3d]">
+          <section className="rounded-[14px] border border-[#138a3e]/16 bg-[#eef9f1] px-4 py-3 text-sm text-[#0a8f3d]">
             {notice}
           </section>
         ) : null}
 
         {error && !isLoading ? (
-          <section className="rounded-[1.25rem] border border-[#f2caca] bg-[#fff5f5] px-4 py-3 text-sm text-[#c24141]">
+          <section className="rounded-[14px] border border-[#f2caca] bg-[#fff5f5] px-4 py-3 text-sm text-[#c24141]">
             {error}
           </section>
         ) : null}
@@ -309,9 +309,9 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
                 <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--broker-border)] bg-[linear-gradient(135deg,#f7faf7,#eef6f1)] sm:aspect-[1.85/1]">
                   <img src={getCampaignCoverUrl(campaign)} alt={formatStudioDisplayText(campaign.title)} className="h-full w-full object-cover" />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-4 py-4 text-white sm:px-5 sm:py-5">
-                    <p className="text-[9px] uppercase tracking-[0.16em] text-white/78">{formatStudioCampaignKind(campaign.kind)}</p>
+                    <p className="text-[13px] text-white/78">{formatStudioCampaignKind(campaign.kind)}</p>
                     <h3 className="mt-1.5 line-clamp-2 text-lg font-semibold tracking-tight sm:text-xl">{formatStudioDisplayText(campaign.title)}</h3>
-                    <p className="mt-1.5 line-clamp-1 text-xs text-white/82">{getCampaignPropertyLabel(campaign)}</p>
+                    <p className="mt-1.5 line-clamp-1 text-[13px] text-white/82">{getCampaignPropertyLabel(campaign)}</p>
                   </div>
                 </div>
                 <CardContent className="grid gap-3 p-3.5 sm:p-4">
@@ -327,7 +327,7 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
               <div className="grid content-start gap-3">
                 <BrokerSurface padding="compact">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--broker-muted-soft)]">Orientação da criação</p>
+                      <p className="text-[13px] font-semibold text-[var(--broker-muted-soft)]">Orientação da criação</p>
                       <p className="eme-subtle-scrollbar mt-2 max-h-72 overflow-y-auto whitespace-pre-wrap pr-2 text-sm leading-6 text-[var(--broker-muted)]">{campaignPrompt}</p>
                     </div>
                 </BrokerSurface>
@@ -346,12 +346,12 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
               </div>
 
               {campaign.assets.length === 0 ? (
-                <div className="rounded-[1.75rem] border border-dashed border-black/[0.08] bg-white/80 px-6 py-14 text-center">
-                  <div className="mx-auto flex size-14 items-center justify-center rounded-[1.25rem] border border-[#009b3a]/12 bg-[#eef9f1] text-[#009b3a]">
+                <div className="rounded-[14px] border border-dashed border-black/[0.08] bg-white px-6 py-14 text-center">
+                  <div className="mx-auto flex size-14 items-center justify-center rounded-[14px] border border-[#138a3e]/12 bg-[#eef9f1] text-[#138a3e]">
                     <BookOpen className="size-6" />
                   </div>
-                  <h4 className="mt-5 text-xl font-semibold tracking-tight text-[#050505]">Nenhum conteúdo disponível</h4>
-                  <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#667085]">
+                  <h4 className="mt-5 text-xl font-semibold tracking-tight text-[#17201b]">Nenhum conteúdo disponível</h4>
+                  <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#636963]">
                     Esta campanha permanece no histórico, mas no momento não possui conteúdos ativos.
                   </p>
                 </div>
@@ -381,31 +381,31 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
       </div>
 
       <Dialog open={Boolean(previewAsset)} onOpenChange={(open) => !open && setPreviewAsset(null)}>
-        <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-[1.75rem] border-black/[0.06] bg-white text-[#050505]">
+        <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-[14px] border-black/[0.06] bg-white text-[#17201b]">
           {previewAsset ? (
             <>
               <DialogHeader>
                 <DialogTitle>{previewAsset.label || formatStudioCampaignAssetType(previewAsset.type)}</DialogTitle>
-                <DialogDescription className="text-[#667085]">
+                <DialogDescription className="text-[#636963]">
                   {formatStudioCampaignAssetType(previewAsset.type)} | {formatStudioCampaignStatus(previewAsset.status)}
                 </DialogDescription>
               </DialogHeader>
 
               {campaign && getAssetPreviewSource(campaign, previewAsset) ? (
                 previewAsset.type === "VIDEO" && previewAsset.fileUrl ? (
-                  <video src={previewAsset.fileUrl} controls preload="metadata" className="max-h-[60vh] w-full rounded-[1.25rem] bg-black" />
+                  <video src={previewAsset.fileUrl} controls preload="metadata" className="max-h-[60vh] w-full rounded-[14px] bg-black" />
                 ) : (
                   <img
                     src={getAssetPreviewSource(campaign, previewAsset) || ""}
                     alt={previewAsset.label || "Asset"}
                     className={cn(
-                      "rounded-[1.25rem] object-contain bg-[#f8faf8]",
+                      "rounded-[14px] object-contain bg-[#fafaf8]",
                       isPortraitStudioAsset(previewAsset) ? "mx-auto max-h-[72vh] w-auto max-w-full" : "max-h-[60vh] w-full",
                     )}
                   />
                 )
               ) : (
-                <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbfa] p-4 text-sm leading-6 whitespace-pre-wrap text-[#44505f]">
+                <div className="rounded-[14px] border border-black/[0.06] bg-[#fbfbfa] p-4 text-sm leading-6 whitespace-pre-wrap text-[#44505f]">
                   {getAssetDisplayText(previewAsset)}
                 </div>
               )}
@@ -415,12 +415,12 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
       </Dialog>
 
       <Dialog open={Boolean(editingAsset)} onOpenChange={(open) => !open && !isSavingEdit && setEditingAsset(null)}>
-        <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto rounded-[1.75rem] border-black/[0.06] bg-white text-[#050505]">
+        <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto rounded-[14px] border-black/[0.06] bg-white text-[#17201b]">
           {editingAsset ? (
             <>
               <DialogHeader>
                 <DialogTitle>Editar conteúdos textuais</DialogTitle>
-                <DialogDescription className="text-[#667085]">
+                <DialogDescription className="text-[#636963]">
                   Ajuste somente os textos. A identidade visual, o grid e a renderização oficial permanecem preservados.
                 </DialogDescription>
               </DialogHeader>
@@ -473,7 +473,7 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
                     </label>
                   ))
                 ) : (
-                  <div className="rounded-[1.25rem] border border-dashed border-black/[0.08] bg-[#fbfbfa] px-4 py-5 text-sm text-[#667085]">
+                  <div className="rounded-[14px] border border-dashed border-black/[0.08] bg-[#fbfbfa] px-4 py-5 text-sm text-[#636963]">
                     Este asset não possui campos textuais editáveis nesta etapa.
                   </div>
                 )}
@@ -493,7 +493,7 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
                   type="button"
                   onClick={handleSaveEdit}
                   disabled={isSavingEdit || editableFields.length === 0}
-                  className="h-9 rounded-xl bg-[#009b3a] px-4 text-white hover:bg-[#008633]"
+                  className="h-9 rounded-xl bg-[#17201b] px-4 text-[#f6f6f3] hover:bg-[#138a3e]"
                 >
                   {isSavingEdit ? "Salvando..." : "Salvar textos"}
                 </Button>
@@ -509,8 +509,8 @@ export function BrokerStudioIaLibraryDetailPage({ campaignId }: { campaignId: st
 function InfoBlock({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)] px-3 py-2.5">
-      <p className="text-[9px] uppercase tracking-[0.15em] text-[var(--broker-muted-soft)]">{label}</p>
-      <p className="mt-1 text-xs leading-5 text-[var(--broker-muted)]">{value}</p>
+      <p className="text-[13px] text-[var(--broker-muted-soft)]">{label}</p>
+      <p className="mt-1 text-[13px] leading-5 text-[var(--broker-muted)]">{value}</p>
     </div>
   )
 }
@@ -567,7 +567,7 @@ function AssetCard({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full border border-black/[0.06] bg-white/80 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b8491]">
+              <span className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-2.5 py-1 text-[13px] font-medium text-[#636963]">
                 {formatStudioCampaignAssetType(asset.type)}
               </span>
               <StatusPill status={asset.status} />
@@ -575,17 +575,17 @@ function AssetCard({
             <h4 className="mt-2 line-clamp-2 text-sm font-semibold leading-5 tracking-tight text-[var(--broker-ink)] sm:text-[15px]">
               {asset.label || formatStudioCampaignAssetType(asset.type)}
             </h4>
-            <p className="mt-1 text-[10px] leading-5 text-[var(--broker-muted-soft)]">{formatStudioCampaignDate(asset.createdAt)}</p>
+            <p className="mt-1 text-[13px] leading-5 text-[var(--broker-muted-soft)]">{formatStudioCampaignDate(asset.createdAt)}</p>
           </div>
 
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[#009b3a]/12 bg-white/80 text-[#009b3a]">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[#138a3e]/12 bg-white text-[#138a3e]">
             {asset.type === "VIDEO" ? <Film className="size-4" /> : <ImageIcon className="size-4" />}
           </div>
         </div>
       </div>
 
       <CardContent className="grid gap-3 p-3.5">
-        {illustrative ? <div className="rounded-xl border border-[#009b3a]/14 bg-[#f4fbf6] px-3 py-2 text-xs text-[#356047]">Representação ilustrativa gerada por IA</div> : null}
+        {illustrative ? <div className="rounded-xl border border-[#138a3e]/14 bg-[#f3f7f4] px-3 py-2 text-[13px] text-[#356047]">Representação ilustrativa gerada por IA</div> : null}
         {isVisualAsset(campaign, asset) && previewSrc ? (
           <button
             type="button"
@@ -596,11 +596,11 @@ function AssetCard({
             )}
           >
             {asset.type === "VIDEO" && asset.fileUrl ? (
-                <div className="relative flex aspect-[4/3] items-center justify-center bg-[#111111] text-white">
+                <div className="relative flex aspect-[4/3] items-center justify-center bg-[#17201b] text-white">
                 {asset.thumbnailUrl ? (
                   <img src={asset.thumbnailUrl} alt={asset.label || "Preview do asset"} className="absolute inset-0 h-full w-full object-cover opacity-80" />
                 ) : null}
-                <div className="relative z-10 flex size-14 items-center justify-center rounded-full bg-white/18 backdrop-blur">
+                <div className="relative z-10 flex size-14 items-center justify-center rounded-full bg-white/18">
                   <Film className="size-6" />
                 </div>
               </div>
@@ -609,14 +609,14 @@ function AssetCard({
                 src={previewSrc}
                 alt={asset.label || "Preview do asset"}
                 className={cn(
-                  "w-full bg-[#f8faf8]",
+                  "w-full bg-[#fafaf8]",
                   isPortrait ? "aspect-[9/16] object-contain" : "aspect-[4/3] object-cover",
                 )}
               />
             )}
           </button>
         ) : (
-          <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbfa] p-4 text-sm leading-6 whitespace-pre-wrap text-[#44505f]">
+          <div className="rounded-[14px] border border-black/[0.06] bg-[#fbfbfa] p-4 text-sm leading-6 whitespace-pre-wrap text-[#44505f]">
             {textPreview.slice(0, 280)}
             {textPreview.length > 280 ? "..." : ""}
           </div>
@@ -633,7 +633,7 @@ function AssetCard({
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-8 rounded-xl border-black/[0.06] bg-white/72 px-3 text-sm text-[#44505f] transition-colors hover:border-[#009b3a]/16 hover:bg-[#f5faf6] hover:text-[#0a8f3d]"
+                  className="h-8 rounded-xl border-black/[0.06] bg-white px-3 text-sm text-[#44505f] transition-colors hover:border-[#138a3e]/16 hover:bg-[#f3f7f4] hover:text-[#0a8f3d]"
                 >
                   <MoreHorizontal className="size-4" />
                   Mais
@@ -641,22 +641,22 @@ function AssetCard({
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-56 rounded-2xl border-black/[0.06] bg-white/95 p-2 text-[#050505] shadow-[0_18px_60px_rgba(15,23,42,0.10)] backdrop-blur-xl"
+                className="w-56 rounded-[14px] border-black/[0.06] bg-white/95 p-2 text-[#17201b]"
               >
                 <DropdownMenuItem
                   onSelect={canOpen ? onOpen : undefined}
                   disabled={!canOpen}
-                  className="rounded-xl text-[#44505f] focus:bg-[#f5faf6] focus:text-[#0a8f3d]"
+                  className="rounded-xl text-[#44505f] focus:bg-[#f3f7f4] focus:text-[#0a8f3d]"
                 >
-                  <ArrowUpRight className="size-4 text-[#7b8491]" />
+                  <ArrowUpRight className="size-4 text-[#636963]" />
                   {actionLabels.open}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={canCopyText ? onCopyCaption : undefined}
                   disabled={!canCopyText}
-                  className="rounded-xl text-[#44505f] focus:bg-[#f5faf6] focus:text-[#0a8f3d]"
+                  className="rounded-xl text-[#44505f] focus:bg-[#f3f7f4] focus:text-[#0a8f3d]"
                 >
-                  <Copy className="size-4 text-[#7b8491]" />
+                  <Copy className="size-4 text-[#636963]" />
                   {actionLabels.copy}
                 </DropdownMenuItem>
                 <DropdownMenuItem
@@ -664,9 +664,9 @@ function AssetCard({
                     window.location.href = regenerateHref
                   } : undefined}
                   disabled={!regenerateHref}
-                  className="rounded-xl text-[#44505f] focus:bg-[#f5faf6] focus:text-[#0a8f3d]"
+                  className="rounded-xl text-[#44505f] focus:bg-[#f3f7f4] focus:text-[#0a8f3d]"
                 >
-                  <RefreshCcw className="size-4 text-[#7b8491]" />
+                  <RefreshCcw className="size-4 text-[#636963]" />
                   Regenerar
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -679,18 +679,18 @@ function AssetCard({
             type="button"
             onClick={onApprove}
             disabled={isUpdating || asset.status === "APPROVED"}
-            className="h-8.5 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(0,155,58,0.16)] hover:bg-[#008633] hover:shadow-[0_12px_28px_rgba(0,155,58,0.2)]"
+            className="h-8.5 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e]"
           >
             <Check className="size-4" />
             {asset.status === "APPROVED" ? "Aprovado" : "Aprovar"}
           </Button>
-          {nextActions.map((action) => <Button key={action.href} asChild variant="outline" className="h-8 rounded-xl border-[#009b3a]/18 bg-[#f7fbf8] px-3 text-sm text-[#174c2f]"><Link href={action.href}>{action.label}<ArrowUpRight className="size-4" /></Link></Button>)}
+          {nextActions.map((action) => <Button key={action.href} asChild variant="outline" className="h-8 rounded-xl border-[#138a3e]/18 bg-[#f7fbf8] px-3 text-sm text-[#174c2f]"><Link href={action.href}>{action.label}<ArrowUpRight className="size-4" /></Link></Button>)}
           <Button
             type="button"
             variant="outline"
             onClick={onReject}
             disabled={isUpdating}
-            className="h-8 rounded-xl border-black/[0.08] bg-white/70 px-3 text-sm text-[#44505f] hover:border-[#009b3a]/18 hover:bg-[#eef9f1] hover:text-[#0a8f3d]"
+            className="h-8 rounded-xl border-black/[0.08] bg-white px-3 text-sm text-[#44505f] hover:border-[#138a3e]/18 hover:bg-[#eef9f1] hover:text-[#0a8f3d]"
           >
             <X className="size-4" />
             Rejeitar
@@ -700,7 +700,7 @@ function AssetCard({
             variant="outline"
             onClick={onDelete}
             disabled={isUpdating}
-            className="h-8 rounded-xl border-[#f3d0d0] bg-white/70 px-3 text-sm text-[#c24141] hover:border-[#e8b5b5] hover:bg-[#fff5f5] hover:text-[#c24141]"
+            className="h-8 rounded-xl border-[#f3d0d0] bg-white px-3 text-sm text-[#c24141] hover:border-[#e8b5b5] hover:bg-[#fff5f5] hover:text-[#c24141]"
           >
             <Trash2 className="size-4" />
             Excluir
@@ -733,9 +733,9 @@ function ActionButton({
       className={cn(
         "h-8 rounded-xl px-3 text-sm transition-colors",
         tone === "primary" &&
-          "border border-[#009b3a]/14 bg-[#f7fbf8] text-[#174c2f] shadow-[0_8px_20px_rgba(15,23,42,0.04)] hover:border-[#009b3a]/24 hover:bg-[#eef9f1] hover:text-[#0a8f3d]",
+          "border border-[#138a3e]/14 bg-[#f7fbf8] text-[#174c2f] hover:border-[#138a3e]/24 hover:bg-[#eef9f1] hover:text-[#0a8f3d]",
         tone === "secondary" &&
-          "border border-black/[0.06] bg-white/72 text-[#44505f] hover:border-[#009b3a]/16 hover:bg-[#f5faf6] hover:text-[#0a8f3d]",
+          "border border-black/[0.06] bg-white text-[#44505f] hover:border-[#138a3e]/16 hover:bg-[#f3f7f4] hover:text-[#0a8f3d]",
       )}
     >
       <Icon className="size-4" />

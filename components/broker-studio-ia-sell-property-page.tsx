@@ -348,15 +348,15 @@ export function BrokerStudioIaSellPropertyPage() {
   return (
     <BrokerPageShell title="Studio IA">
       <div className="min-w-0 grid gap-4 sm:gap-5">
-        <section className="rounded-[1.75rem] border border-black/[0.06] bg-white/90 p-4 shadow-[0_18px_60px_rgba(15,23,42,0.06)] sm:p-5 lg:p-6">
+        <section className="rounded-[14px] border border-black/[0.06] bg-white p-4 sm:p-5 lg:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#009b3a]/18 bg-[#eef9f1] px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-[#009b3a]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#138a3e]/18 bg-[#eef9f1] px-3 py-1 text-[13px] font-medium text-[#138a3e]">
                 <PlayCircle className="size-3.5" />
                 Orquestrador Studio IA
               </div>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#050505]">Vender este imóvel</h2>
-              <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F6B7A]">
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#17201b]">Vender este imóvel</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-[#636963]">
                 Centralize a preparação comercial do imóvel, acompanhe os fluxos disponíveis e gere um plano comercial consolidado antes de iniciar a divulgação.
               </p>
             </div>
@@ -364,7 +364,7 @@ export function BrokerStudioIaSellPropertyPage() {
               <Button
                 asChild
                 variant="ghost"
-                className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
               >
                 <Link href="/corretor/studio-ia">
                   <ChevronLeft className="size-4" />
@@ -383,10 +383,10 @@ export function BrokerStudioIaSellPropertyPage() {
             return (
               <div
                 key={step.id}
-                className={`rounded-[1.15rem] border px-4 py-3 text-sm ${isActive ? "border-[#009b3a]/25 bg-[#eef9f1] text-[#009b3a]" : isComplete ? "border-black/[0.06] bg-white text-[#050505]" : "border-black/[0.06] bg-[#fbfbf8] text-[#7B8491]"}`}
+                className={`rounded-[12px] border px-4 py-3 text-sm ${isActive ? "border-[#138a3e]/25 bg-[#eef9f1] text-[#138a3e]" : isComplete ? "border-black/[0.06] bg-white text-[#17201b]" : "border-black/[0.06] bg-[#fafaf8] text-[#636963]"}`}
               >
                 <div className="flex items-center gap-3">
-                  <span className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold ${isActive ? "bg-[#009b3a] text-white" : isComplete ? "bg-[#050505] text-white" : "bg-white text-[#7B8491]"}`}>
+                  <span className={`inline-flex size-6 items-center justify-center rounded-full text-[13px] font-semibold ${isActive ? "bg-[#17201b] text-[#f6f6f3]" : isComplete ? "bg-[#17201b] text-white" : "bg-white text-[#636963]"}`}>
                     {isComplete ? <CheckCircle2 className="size-3.5" /> : index + 1}
                   </span>
                   <span>{step.label}</span>
@@ -397,32 +397,32 @@ export function BrokerStudioIaSellPropertyPage() {
         </section>
 
         <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.15fr)_24rem]">
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-xl text-[#050505]">Fluxo visual</CardTitle>
-              <p className="text-sm leading-6 text-[#6B7280]">
+              <CardTitle className="text-xl text-[#17201b]">Fluxo visual</CardTitle>
+              <p className="text-sm leading-6 text-[#636963]">
                 O Studio organiza a venda do imóvel em uma trilha única e agora consolida o plano comercial real no servidor.
               </p>
             </CardHeader>
             <CardContent className="grid gap-4 p-5 pt-0">
-              <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+              <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex size-11 items-center justify-center rounded-2xl border border-[#009b3a]/16 bg-white text-[#009b3a]">
+                  <div className="flex size-11 items-center justify-center rounded-[14px] border border-[#138a3e]/16 bg-white text-[#138a3e]">
                     <Home className="size-5" />
                   </div>
                   <div>
-                    <p className="text-base font-semibold text-[#050505]">Vender este imóvel</p>
-                    <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+                    <p className="text-base font-semibold text-[#17201b]">Vender este imóvel</p>
+                    <p className="mt-1 text-sm leading-6 text-[#636963]">
                       Centralize todos os materiais e fluxos essenciais para preparar a operação comercial do ativo.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+              <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">1. Selecionar imóvel</p>
-                  <span className="text-xs text-[#7B8491]">{formatCountLabel(propertyOptions.length, "imóvel disponível", "imóveis disponíveis")}</span>
+                  <p className="text-[13px] font-semibold text-[#636963]">1. Selecionar imóvel</p>
+                  <span className="text-[13px] text-[#636963]">{formatCountLabel(propertyOptions.length, "imóvel disponível", "imóveis disponíveis")}</span>
                 </div>
 
                 {isLoading ? (
@@ -433,7 +433,7 @@ export function BrokerStudioIaSellPropertyPage() {
                       aria-label="Imóvel para plano comercial"
                       value={selectedPropertyId}
                       onChange={(event) => handlePropertyChange(event.target.value)}
-                      className="h-11 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#050505] outline-none focus:ring-2 focus:ring-[#009b3a]/25"
+                      className="h-11 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#17201b] outline-none focus:ring-2 focus:ring-[#138a3e]/25"
                     >
                       {propertyOptions.map((property) => (
                         <option key={property.id} value={property.id}>
@@ -443,16 +443,16 @@ export function BrokerStudioIaSellPropertyPage() {
                     </select>
 
                     {selectedProperty ? (
-                      <div className="overflow-hidden rounded-[1.15rem] border border-black/[0.06] bg-white">
+                      <div className="overflow-hidden rounded-[12px] border border-black/[0.06] bg-white">
                         <div className="grid gap-0 lg:grid-cols-[12rem_minmax(0,1fr)]">
-                          <div className="relative aspect-[4/3] bg-[#f2f4f7]">
+                          <div className="relative aspect-[4/3] bg-[#fafaf8]">
                             {selectedProperty.images[0] ? (
                               <>
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={selectedProperty.images[0]} alt={selectedProperty.title} className="h-full w-full object-cover" />
                               </>
                             ) : (
-                              <div className="flex h-full items-center justify-center text-[#98A2B3]">
+                              <div className="flex h-full items-center justify-center text-[#636963]">
                                 <ImagePlus className="size-6" />
                               </div>
                             )}
@@ -460,10 +460,10 @@ export function BrokerStudioIaSellPropertyPage() {
                           <div className="grid gap-3 p-4">
                             <div className="flex items-start justify-between gap-3">
                               <div>
-                                <p className="font-semibold text-[#050505]">{selectedProperty.title}</p>
-                                <p className="mt-1 text-sm text-[#6B7280]">{selectedProperty.location}</p>
+                                <p className="font-semibold text-[#17201b]">{selectedProperty.title}</p>
+                                <p className="mt-1 text-sm text-[#636963]">{selectedProperty.location}</p>
                               </div>
-                              <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${selectedProperty.status === "Publicado" ? "bg-[#eef9f1] text-[#009b3a]" : "bg-[#f2f4f7] text-[#667085]"}`}>
+                              <span className={`rounded-full px-2.5 py-1 text-[13px] font-medium ${selectedProperty.status === "Publicado" ? "bg-[#eef9f1] text-[#138a3e]" : "bg-[#fafaf8] text-[#636963]"}`}>
                                 {selectedProperty.status}
                               </span>
                             </div>
@@ -480,7 +480,7 @@ export function BrokerStudioIaSellPropertyPage() {
                       type="button"
                       onClick={() => setCurrentStep("checklist")}
                       disabled={!selectedProperty}
-                      className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633] disabled:opacity-60"
+                      className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e] disabled:opacity-60"
                     >
                       Avançar para checklist
                       <ArrowRight className="size-4" />
@@ -491,10 +491,10 @@ export function BrokerStudioIaSellPropertyPage() {
                 )}
               </div>
 
-              <div className={`rounded-[1.25rem] border p-4 ${currentStep === "selection" ? "border-black/[0.06] bg-[#f6f7f4] opacity-65" : "border-black/[0.06] bg-[#fbfbf8]"}`}>
+              <div className={`rounded-[14px] border p-4 ${currentStep === "selection" ? "border-black/[0.06] bg-[#fafaf8] opacity-65" : "border-black/[0.06] bg-[#fafaf8]"}`}>
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">2. Checklist de preparação comercial</p>
-                  <span className="text-xs text-[#7B8491]">{availableCompletedCount} concluído(s)</span>
+                  <p className="text-[13px] font-semibold text-[#636963]">2. Checklist de preparação comercial</p>
+                  <span className="text-[13px] text-[#636963]">{availableCompletedCount} concluído(s)</span>
                 </div>
 
                 <div className="mt-3 grid gap-3">
@@ -513,7 +513,7 @@ export function BrokerStudioIaSellPropertyPage() {
                     type="button"
                     onClick={() => setCurrentStep("operation")}
                     disabled={!selectedProperty}
-                    className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633] disabled:opacity-60"
+                    className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e] disabled:opacity-60"
                   >
                     Abrir Central de Operação
                     <ArrowRight className="size-4" />
@@ -523,7 +523,7 @@ export function BrokerStudioIaSellPropertyPage() {
                     variant="ghost"
                     onClick={startCommercialPlan}
                     disabled={!selectedProperty || isSubmitting}
-                    className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505] disabled:opacity-60"
+                    className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b] disabled:opacity-60"
                   >
                     {isSubmitting ? "Gerando plano" : resultVersion > 0 ? "Gerar nova versão" : "Gerar plano comercial"}
                   </Button>
@@ -532,15 +532,15 @@ export function BrokerStudioIaSellPropertyPage() {
             </CardContent>
           </Card>
 
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-xl text-[#050505]">Resumo do fluxo</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Resumo do fluxo</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 p-5 pt-0">
               {visualSummary.map((item) => (
-                <div key={item.label} className="rounded-[1.15rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">{item.label}</p>
-                  <p className="mt-2 text-sm font-semibold text-[#050505]">{item.value}</p>
+                <div key={item.label} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                  <p className="text-[13px] font-semibold text-[#636963]">{item.label}</p>
+                  <p className="mt-2 text-sm font-semibold text-[#17201b]">{item.value}</p>
                 </div>
               ))}
             </CardContent>
@@ -548,10 +548,10 @@ export function BrokerStudioIaSellPropertyPage() {
         </section>
 
         <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.1fr)_24rem]">
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-xl text-[#050505]">Central de Operação</CardTitle>
-              <p className="text-sm leading-6 text-[#6B7280]">
+              <CardTitle className="text-xl text-[#17201b]">Central de Operação</CardTitle>
+              <p className="text-sm leading-6 text-[#636963]">
                 Painel para acompanhar o preparo comercial e revisar o plano consolidado antes da operação.
               </p>
             </CardHeader>
@@ -584,11 +584,11 @@ export function BrokerStudioIaSellPropertyPage() {
                 />
               </div>
 
-              <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+              <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <div>
-                    <p className="text-base font-semibold text-[#050505]">Validação da operação comercial</p>
-                    <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+                    <p className="text-base font-semibold text-[#17201b]">Validação da operação comercial</p>
+                    <p className="mt-1 text-sm leading-6 text-[#636963]">
                       {isReadyForOperation
                         ? "Todos os fluxos disponíveis já foram concluídos. O imóvel pode avançar para prontidão comercial."
                         : "Conclua os fluxos disponíveis e aprove o plano comercial para liberar a etapa final de prontidão."}
@@ -600,7 +600,7 @@ export function BrokerStudioIaSellPropertyPage() {
                       variant="ghost"
                       onClick={startCommercialPlan}
                       disabled={!selectedProperty || isSubmitting}
-                      className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505] disabled:opacity-60"
+                      className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b] disabled:opacity-60"
                     >
                       {isSubmitting ? "Gerando plano" : resultVersion > 0 ? "Gerar nova versão" : "Gerar plano"}
                     </Button>
@@ -608,7 +608,7 @@ export function BrokerStudioIaSellPropertyPage() {
                       type="button"
                       onClick={() => setCurrentStep("readiness")}
                       disabled={!isReadyForOperation}
-                      className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633] disabled:opacity-60"
+                      className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e] disabled:opacity-60"
                     >
                       Validar prontidão
                       <ArrowRight className="size-4" />
@@ -618,7 +618,7 @@ export function BrokerStudioIaSellPropertyPage() {
               </div>
 
               {generationError ? (
-                <div className="rounded-[1.15rem] border border-[#F3C7C7] bg-[#FFF7F7] px-4 py-3 text-sm text-[#B42318]">
+                <div className="rounded-[12px] border border-[#F3C7C7] bg-[#FFF7F7] px-4 py-3 text-sm text-[#B42318]">
                   {generationError}
                 </div>
               ) : null}
@@ -627,7 +627,7 @@ export function BrokerStudioIaSellPropertyPage() {
                 <EmeLoading
                   message="Gerando plano comercial com IA"
                   description="Consolidando estratégia de venda, público, campanha principal, cronograma e próximas ações para este imóvel."
-                  className="min-h-[20rem] border border-[#009b3a]/18 bg-[#eef9f1]"
+                  className="min-h-[20rem] border border-[#138a3e]/18 bg-[#eef9f1]"
                 />
               ) : plan ? (
                 <div className="grid gap-4">
@@ -661,8 +661,8 @@ export function BrokerStudioIaSellPropertyPage() {
                       approved={approvedBlocks.cta}
                       onApprove={() => togglePlanBlock("cta")}
                       content={
-                        <div className="rounded-[1.15rem] border border-black/[0.06] bg-white p-4">
-                          <div className="inline-flex rounded-full bg-[#009b3a] px-4 py-2 text-sm font-semibold text-white">
+                        <div className="rounded-[12px] border border-black/[0.06] bg-white p-4">
+                          <div className="inline-flex rounded-full bg-[#17201b] px-4 py-2 text-sm font-semibold text-[#f6f6f3]">
                             {plan.cta}
                           </div>
                         </div>
@@ -688,36 +688,36 @@ export function BrokerStudioIaSellPropertyPage() {
                     />
                   </div>
 
-                  <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">Fluxos orquestrados</p>
+                  <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                    <p className="text-[13px] font-semibold text-[#636963]">Fluxos orquestrados</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {plan.applicableFlows.map((flow) => (
-                        <span key={flow} className="rounded-full bg-[#eef9f1] px-3 py-1.5 text-sm text-[#009b3a]">
+                        <span key={flow} className="rounded-full bg-[#eef9f1] px-3 py-1.5 text-sm text-[#138a3e]">
                           {flow}
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  <div className={`rounded-[1.25rem] border p-4 ${approvedVersion === resultVersion && resultVersion > 0 ? "border-[#009b3a]/22 bg-[#eef9f1]" : "border-black/[0.06] bg-[#fbfbf8]"}`}>
+                  <div className={`rounded-[14px] border p-4 ${approvedVersion === resultVersion && resultVersion > 0 ? "border-[#138a3e]/22 bg-[#eef9f1]" : "border-black/[0.06] bg-[#fafaf8]"}`}>
                     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                       <div>
-                        <p className="text-base font-semibold text-[#050505]">
+                        <p className="text-base font-semibold text-[#17201b]">
                           {approvedVersion === resultVersion && resultVersion > 0 ? "Plano comercial aprovado" : "Plano comercial pronto para revisão"}
                         </p>
-                        <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+                        <p className="mt-1 text-sm leading-6 text-[#636963]">
                           {approvedVersion === resultVersion && resultVersion > 0
                             ? `A versão ${approvedVersion} foi aprovada para conduzir a operação comercial deste imóvel.`
                             : "Revise o plano consolidado, aprove os blocos desejados e finalize ou gere outra versão."}
                         </p>
-                        <p className="mt-2 text-sm text-[#6B7280]">{approvedBlocksCount} de 8 blocos revisados</p>
+                        <p className="mt-2 text-sm text-[#636963]">{approvedBlocksCount} de 8 blocos revisados</p>
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {approvedVersion !== resultVersion || resultVersion === 0 ? (
                           <Button
                             type="button"
                             onClick={approvePlan}
-                            className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633]"
+                            className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e]"
                           >
                             Aprovar plano
                             <CheckCircle2 className="size-4" />
@@ -727,7 +727,7 @@ export function BrokerStudioIaSellPropertyPage() {
                           type="button"
                           variant="ghost"
                           onClick={generateAnotherVersion}
-                          className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                          className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                         >
                           Gerar nova versão
                         </Button>
@@ -738,9 +738,9 @@ export function BrokerStudioIaSellPropertyPage() {
               ) : null}
 
               {currentStep === "readiness" ? (
-                <div className="rounded-[1.35rem] border border-[#009b3a]/22 bg-[#eef9f1] p-5">
-                  <p className="text-lg font-semibold text-[#050505]">Este imóvel está pronto para iniciar sua operação comercial.</p>
-                  <p className="mt-2 text-sm leading-6 text-[#5F6B7A]">
+                <div className="rounded-[14px] border border-[#138a3e]/22 bg-[#eef9f1] p-5">
+                  <p className="text-lg font-semibold text-[#17201b]">Este imóvel está pronto para iniciar sua operação comercial.</p>
+                  <p className="mt-2 text-sm leading-6 text-[#636963]">
                     Todos os fluxos disponíveis do Studio IA foram organizados para este ativo nesta simulação do orquestrador.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -748,7 +748,7 @@ export function BrokerStudioIaSellPropertyPage() {
                       type="button"
                       variant="ghost"
                       onClick={() => setCurrentStep("operation")}
-                      className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                      className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                     >
                       Abrir fluxo novamente
                     </Button>
@@ -756,7 +756,7 @@ export function BrokerStudioIaSellPropertyPage() {
                       asChild
                       type="button"
                       variant="ghost"
-                      className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                      className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                     >
                       <Link href="/corretor/studio-ia">
                         Voltar ao Studio IA
@@ -765,10 +765,10 @@ export function BrokerStudioIaSellPropertyPage() {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-[1.35rem] border border-dashed border-black/[0.08] bg-[#fbfbf8] px-6 py-10 text-center">
-                  <Clock3 className="mx-auto size-8 text-[#8B95A1]" />
-                  <p className="mt-4 text-lg font-semibold text-[#050505]">Prontidão comercial em preparação</p>
-                  <p className="mt-2 text-sm leading-6 text-[#6B7280]">
+                <div className="rounded-[14px] border border-dashed border-black/[0.08] bg-[#fafaf8] px-6 py-10 text-center">
+                  <Clock3 className="mx-auto size-8 text-[#636963]" />
+                  <p className="mt-4 text-lg font-semibold text-[#17201b]">Prontidão comercial em preparação</p>
+                  <p className="mt-2 text-sm leading-6 text-[#636963]">
                     Conclua as ações disponíveis do checklist e aprove o plano comercial para liberar a mensagem final deste orquestrador.
                   </p>
                 </div>
@@ -776,16 +776,16 @@ export function BrokerStudioIaSellPropertyPage() {
             </CardContent>
           </Card>
 
-          <Card className="min-w-0 overflow-hidden rounded-[1.5rem] border-black/[0.06] bg-white/90 py-0">
+          <Card className="min-w-0 overflow-hidden rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-5 py-5">
-              <CardTitle className="text-xl text-[#050505]">Estado atual</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Estado atual</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 p-5 pt-0">
               {buildStatusItems(currentStep, isReadyForOperation, approvedVersion === resultVersion && resultVersion > 0).map((item) => (
-                <div key={item.title} className="rounded-[1.15rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">{item.title}</p>
-                  <p className="mt-2 text-sm font-semibold text-[#050505]">{item.value}</p>
-                  <p className="mt-2 text-sm leading-6 text-[#6B7280]">{item.description}</p>
+                <div key={item.title} className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                  <p className="text-[13px] font-semibold text-[#636963]">{item.title}</p>
+                  <p className="mt-2 text-sm font-semibold text-[#17201b]">{item.value}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#636963]">{item.description}</p>
                 </div>
               ))}
 
@@ -793,7 +793,7 @@ export function BrokerStudioIaSellPropertyPage() {
                 type="button"
                 variant="ghost"
                 onClick={restartFlow}
-                className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
               >
                 Reiniciar fluxo
               </Button>
@@ -817,20 +817,20 @@ function CommercialActionCard({
   const Icon = flow.icon
 
   return (
-    <div className="rounded-[1.15rem] border border-black/[0.06] bg-white p-4">
+    <div className="rounded-[12px] border border-black/[0.06] bg-white p-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3">
-          <div className={`flex size-10 items-center justify-center rounded-2xl border ${flow.isAvailable ? "border-[#009b3a]/16 bg-[#eef9f1] text-[#009b3a]" : "border-black/[0.06] bg-[#fbfbf8] text-[#8B95A1]"}`}>
+          <div className={`flex size-10 items-center justify-center rounded-[14px] border ${flow.isAvailable ? "border-transparent bg-[#eef0ec] text-[#17201b]" : "border-black/[0.06] bg-[#fafaf8] text-[#636963]"}`}>
             <Icon className="size-4.5" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="font-semibold text-[#050505]">{flow.title}</p>
-              <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${completed ? "bg-[#eef9f1] text-[#009b3a]" : flow.isAvailable ? "bg-[#f4f6f8] text-[#4B5563]" : "bg-[#f2f4f7] text-[#667085]"}`}>
+              <p className="font-semibold text-[#17201b]">{flow.title}</p>
+              <span className={`rounded-full px-2.5 py-1 text-[13px] font-medium ${completed ? "bg-[#eef9f1] text-[#138a3e]" : flow.isAvailable ? "bg-[#fafaf8] text-[#636963]" : "bg-[#fafaf8] text-[#636963]"}`}>
                 {completed ? "Concluído" : flow.isAvailable ? "Disponível" : "Em breve"}
               </span>
             </div>
-            <p className="mt-1 text-sm leading-6 text-[#6B7280]">{flow.description}</p>
+            <p className="mt-1 text-sm leading-6 text-[#636963]">{flow.description}</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -838,7 +838,7 @@ function CommercialActionCard({
             <Button
               asChild
               variant="ghost"
-              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
             >
               <Link href={flow.href}>
                 Abrir fluxo
@@ -849,7 +849,7 @@ function CommercialActionCard({
               type="button"
               variant="ghost"
               disabled
-              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#98A2B3] disabled:opacity-100"
+              className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] disabled:opacity-100"
             >
               Em breve
             </Button>
@@ -858,7 +858,7 @@ function CommercialActionCard({
             <Button
               type="button"
               onClick={onToggleComplete}
-              className={`h-10 rounded-xl px-4 text-sm font-semibold ${completed ? "border border-black/[0.06] bg-white text-[#4B5563] hover:bg-white hover:text-[#050505]" : "bg-[#009b3a] text-white hover:bg-[#008633]"}`}
+              className={`h-10 rounded-xl px-4 text-sm font-semibold ${completed ? "border border-black/[0.06] bg-white text-[#636963] hover:bg-white hover:text-[#17201b]" : "bg-[#17201b] text-[#f6f6f3] hover:bg-[#138a3e]"}`}
             >
               {completed ? "Marcar pendente" : "Marcar concluído"}
             </Button>
@@ -871,19 +871,19 @@ function CommercialActionCard({
 
 function InfoTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] p-3">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">{label}</p>
-      <p className="mt-2 text-sm font-semibold text-[#050505]">{value}</p>
+    <div className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-3">
+      <p className="text-[13px] font-semibold text-[#636963]">{label}</p>
+      <p className="mt-2 text-sm font-semibold text-[#17201b]">{value}</p>
     </div>
   )
 }
 
 function InfoMetric({ label, value, description }: { label: string; value: string; description: string }) {
   return (
-    <div className="rounded-[1.15rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B95A1]">{label}</p>
-      <p className="mt-2 text-lg font-semibold text-[#050505]">{value}</p>
-      <p className="mt-2 text-sm leading-6 text-[#6B7280]">{description}</p>
+    <div className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] p-4">
+      <p className="text-[13px] font-semibold text-[#636963]">{label}</p>
+      <p className="mt-2 text-lg font-semibold text-[#17201b]">{value}</p>
+      <p className="mt-2 text-sm leading-6 text-[#636963]">{description}</p>
     </div>
   )
 }
@@ -900,16 +900,16 @@ function PlanPreviewCard({
   content: React.ReactNode
 }) {
   return (
-    <div className="rounded-[1.35rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+    <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[#050505]">{title}</p>
+        <p className="text-sm font-semibold text-[#17201b]">{title}</p>
         <Button
           type="button"
           variant={approved ? "default" : "ghost"}
           onClick={onApprove}
           className={approved
-            ? "h-9 rounded-xl bg-[#009b3a] px-3 text-sm font-semibold text-white hover:bg-[#008633]"
-            : "h-9 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#4B5563] hover:bg-white hover:text-[#050505]"}
+            ? "h-9 rounded-xl bg-[#17201b] px-3 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e]"
+            : "h-9 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#636963] hover:bg-white hover:text-[#17201b]"}
         >
           {approved ? "Aprovado" : "Aprovar"}
         </Button>
@@ -920,18 +920,18 @@ function PlanPreviewCard({
 }
 
 function ParagraphCard({ text }: { text: string }) {
-  return <p className="rounded-[1.15rem] border border-black/[0.06] bg-white p-4 text-sm leading-6 text-[#5F6B7A]">{text}</p>
+  return <p className="rounded-[12px] border border-black/[0.06] bg-white p-4 text-sm leading-6 text-[#636963]">{text}</p>
 }
 
 function ListCard({ items, prefix }: { items: string[]; prefix: string }) {
   return (
     <div className="grid gap-3">
       {items.map((item, index) => (
-        <div key={`${prefix}-${index}-${item}`} className="rounded-[1rem] border border-black/[0.06] bg-white p-4">
-          <span className="rounded-full bg-[#eef9f1] px-2.5 py-1 text-[11px] font-medium text-[#009b3a]">
+        <div key={`${prefix}-${index}-${item}`} className="rounded-[12px] border border-black/[0.06] bg-white p-4">
+          <span className="rounded-full bg-[#eef9f1] px-2.5 py-1 text-[13px] font-medium text-[#138a3e]">
             {prefix} {index + 1}
           </span>
-          <p className="mt-3 text-sm leading-6 text-[#5F6B7A]">{item}</p>
+          <p className="mt-3 text-sm leading-6 text-[#636963]">{item}</p>
         </div>
       ))}
     </div>
@@ -980,17 +980,17 @@ function buildStatusItems(step: StudioStep, isReadyForOperation: boolean, isPlan
 
 function EmptyPropertiesState() {
   return (
-    <div className="mt-3 rounded-[1.15rem] border border-dashed border-black/[0.08] bg-white p-4">
+    <div className="mt-3 rounded-[12px] border border-dashed border-black/[0.08] bg-white p-4">
       <div className="flex items-start gap-3">
-        <div className="flex size-10 items-center justify-center rounded-2xl border border-black/[0.06] bg-[#fbfbf8] text-[#8B95A1]">
+        <div className="flex size-10 items-center justify-center rounded-[14px] border border-black/[0.06] bg-[#fafaf8] text-[#636963]">
           <ImagePlus className="size-4.5" />
         </div>
         <div>
-          <p className="font-semibold text-[#050505]">Nenhum imóvel disponível</p>
-          <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+          <p className="font-semibold text-[#17201b]">Nenhum imóvel disponível</p>
+          <p className="mt-1 text-sm leading-6 text-[#636963]">
             Cadastre ou publique um imóvel para iniciar este fluxo do Studio IA.
           </p>
-          <Button asChild className="mt-3 h-9 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633]">
+          <Button asChild className="mt-3 h-9 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e]">
             <Link href="/corretor/novo-imovel">Cadastrar imóvel</Link>
           </Button>
         </div>

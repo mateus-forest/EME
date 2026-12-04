@@ -34,7 +34,7 @@ export function resolveCosLaunchIntent(message: string): CosLaunchIntent {
   if (wantsHelp && includesAny(value, ["studio", "campanha"])) return "help_studio"
   if (wantsHelp && value.includes("catalogo")) return "help_catalog"
   if (wantsHelp && value.includes("marketplace")) return "help_marketplace"
-  if (wantsHelp || includesAny(value, ["o que voce faz", "o que o cos faz"])) return "help_cos"
+  if (wantsHelp || includesAny(value, ["o que voce faz", "o que o cos faz", "o que o dot faz", "como usar o dot"])) return "help_cos"
   if (includesAny(value, ["proximos recebimentos", "recebimentos dos proximos", "previsao de recebimentos"])) return "financial_upcoming"
   if (includesAny(value, ["valor da carteira", "quanto vale minha carteira"])) return "financial_portfolio"
   if (includesAny(value, ["minhas comissoes", "listar comissoes", "ver comissoes", "comissoes atrasadas"])) return "financial_commissions"

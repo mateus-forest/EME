@@ -68,7 +68,7 @@ export function AdminAiConsumptionPage() {
             {data.truncated ? <p className="mb-3 text-xs text-amber-700">O histórico exibido foi limitado aos 3.000 registros mais recentes; os totais preservam a contagem real do período.</p> : null}
             <div className="overflow-x-auto rounded-2xl border border-slate-200">
               <table className="w-full min-w-[980px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <thead className="bg-slate-50 text-xs tracking-wide text-slate-500">
                   <tr><th className="px-4 py-3">Data</th><th className="px-4 py-3">Provider / modelo</th><th className="px-4 py-3">Módulo</th><th className="px-4 py-3">Operação</th><th className="px-4 py-3">Usuário</th><th className="px-4 py-3">Créditos</th><th className="px-4 py-3">Custo</th><th className="px-4 py-3">Status</th></tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">

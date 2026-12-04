@@ -76,9 +76,9 @@ export function PropertyCard({
       onClick={onClick}
       onKeyDown={handleKeyDown}
       className={cn(
-        "flex h-full flex-col justify-between overflow-hidden rounded-[1.6rem] border border-black/[0.06] bg-[linear-gradient(180deg,#fffefc,#f8f6f1)] text-left shadow-[0_18px_36px_rgba(15,23,42,0.08)]",
+        "flex h-full flex-col justify-between overflow-hidden rounded-[14px] border border-black/[0.06] bg-[linear-gradient(180deg,#fffefc,#f8f6f1)] text-left",
         interactive &&
-          "cursor-pointer transition-all hover:-translate-y-0.5 hover:border-[#009b3a]/18 hover:shadow-[0_24px_50px_rgba(15,23,42,0.12)] focus:outline-none focus:ring-2 focus:ring-[#009b3a]/20",
+          "cursor-pointer transition-all hover:-translate-y-0.5 hover:border-[#009b3a]/18 focus:outline-none focus:ring-2 focus:ring-[#009b3a]/20",
         className,
       )}
     >
@@ -134,9 +134,9 @@ export function PropertyCard({
             {metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-3 py-2.5"
+                className="rounded-[12px] border border-black/[0.06] bg-[#fafaf8] px-3 py-2.5"
               >
-                <p className="text-xs text-[#8b95a1]">{metric.label}</p>
+                <p className="text-[13px] text-[#8b95a1]">{metric.label}</p>
                 <p className="mt-1.5 text-sm font-semibold text-[#111111]">{metric.value}</p>
               </div>
             ))}
@@ -158,7 +158,7 @@ function PropertySpec({
   value: number
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-[#fbfbf8] px-3 py-1.5">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-[#fafaf8] px-3 py-1.5">
       <Icon className="size-4 text-[#009b3a]" />
       <span>{value}</span>
     </span>
@@ -186,10 +186,10 @@ function PropertyStatusBadge({
       ? "border-[#009b3a]/20 bg-[#eef9f1] text-[#009b3a]"
       : tone === "draft"
         ? "border-[#f2d48f]/30 bg-[#fff8e8] text-[#a16207]"
-        : "border-black/[0.06] bg-[#f8faf8] text-[#5f6b7a]"
+        : "border-black/[0.06] bg-[#fafaf8] text-[#5f6b7a]"
 
   return (
-    <span className={cn("rounded-full border px-3 py-1 text-[11px] font-medium", toneClassName)}>
+    <span className={cn("rounded-full border px-3 py-1 text-[13px] font-medium", toneClassName)}>
       {status}
     </span>
   )

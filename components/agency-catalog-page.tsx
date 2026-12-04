@@ -117,9 +117,9 @@ export function AgencyCatalogPage() {
     <AgencyPageShell title="Catálogo da imobiliária" subtitle="Gerencie o catálogo institucional da sua operação">
       <div className="grid gap-6">
         <section className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
-          <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.9))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.14)]">
+          <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="text-xl text-white">Gestão do catálogo institucional</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Gestão do catálogo institucional</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-5 p-6 pt-0">
               <div className="grid gap-5 lg:grid-cols-[auto_minmax(0,1fr)]">
@@ -131,7 +131,7 @@ export function AgencyCatalogPage() {
                     className="sr-only"
                     onChange={(event) => handleLogoChange(event.target.files?.[0] ?? null)}
                   />
-                  <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-[#00C853]/15 text-xl font-semibold text-[#69F0AE]">
+                  <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-[#138a3e]/15 text-xl font-semibold text-[#0f6e31]">
                     {draftSettings.logoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={draftSettings.logoUrl} alt={draftSettings.displayName} className="h-full w-full object-cover" />
@@ -142,7 +142,7 @@ export function AgencyCatalogPage() {
                   <Button
                     variant="ghost"
                     onClick={() => fileInputRef.current?.click()}
-                    className="h-9 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 text-white/75 hover:bg-white/[0.08] hover:text-white"
+                    className="h-9 rounded-full border border-[#dfe2dc] bg-[#fafaf8] px-3 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
                   >
                     Trocar logo
                   </Button>
@@ -151,40 +151,40 @@ export function AgencyCatalogPage() {
                 <div className="grid gap-4">
                   <div className="grid gap-4 md:grid-cols-2">
                     <label className="grid gap-2">
-                      <span className="text-sm font-medium text-white/70">Nome da imobiliária</span>
+                      <span className="text-sm font-medium text-[#636963]">Nome da imobiliária</span>
                       <Input
                         value={draftSettings.displayName}
                         onChange={(event) =>
                           setDraftSettings((current) => ({ ...current, displayName: event.target.value }))
                         }
-                        className="h-10 rounded-xl border-white/[0.08] bg-white/[0.04] text-white"
+                        className="h-10 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b]"
                       />
                     </label>
                     <label className="grid gap-2">
-                      <span className="text-sm font-medium text-white/70">Link do catálogo</span>
+                      <span className="text-sm font-medium text-[#636963]">Link do catálogo</span>
                       <div className="flex min-w-0 flex-col gap-3">
                         <div className="flex min-w-0 flex-col items-stretch gap-2 sm:flex-row">
-                          <div className="flex h-10 w-full min-w-0 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 text-sm text-white/45 sm:w-auto sm:shrink-0">
-                            <Link2 className="size-4 text-white/40" />
+                          <div className="flex h-10 w-full min-w-0 items-center gap-2 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-3 text-sm text-[#636963] sm:w-auto sm:shrink-0">
+                            <Link2 className="size-4 text-[#636963]" />
                             <span>/catalogo/imobiliaria/</span>
                           </div>
-                          <div className="flex min-w-0 flex-1 items-center rounded-xl border border-white/[0.08] bg-white/[0.04] px-3">
+                          <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-3">
                             <input
                               value={draftSettings.slug}
                               onChange={(event) =>
                                 setDraftSettings((current) => ({ ...current, slug: sanitizeSlug(event.target.value) }))
                               }
-                              className="h-10 min-w-0 flex-1 truncate bg-transparent text-sm text-white outline-none placeholder:text-white/25"
+                              className="h-10 min-w-0 flex-1 truncate bg-transparent text-sm text-[#17201b] outline-none placeholder:text-[#636963]"
                               placeholder="nome-da-imobiliaria"
                             />
                           </div>
                         </div>
                         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                          <Button type="button" variant="ghost" onClick={copyCatalogLink} className="h-9 w-full rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white sm:w-auto sm:rounded-full" disabled={!draftSettings.slug}>
+                          <Button type="button" variant="ghost" onClick={copyCatalogLink} className="h-9 w-full rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b] sm:w-auto sm:rounded-full" disabled={!draftSettings.slug}>
                             <Copy className="size-4" />
                             {copyFeedback ? "Link copiado" : "Copiar link"}
                           </Button>
-                          <Button type="button" variant="ghost" onClick={openCatalogLink} className="h-9 w-full rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white sm:w-auto sm:rounded-full" disabled={!draftSettings.slug}>
+                          <Button type="button" variant="ghost" onClick={openCatalogLink} className="h-9 w-full rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b] sm:w-auto sm:rounded-full" disabled={!draftSettings.slug}>
                             <ExternalLink className="size-4" />
                             Abrir catálogo
                           </Button>
@@ -194,13 +194,13 @@ export function AgencyCatalogPage() {
                   </div>
 
                   <label className="grid gap-2">
-                    <span className="text-sm font-medium text-white/70">Descrição institucional</span>
+                    <span className="text-sm font-medium text-[#636963]">Descrição institucional</span>
                     <Textarea
                       value={draftSettings.description}
                       onChange={(event) =>
                         setDraftSettings((current) => ({ ...current, description: event.target.value }))
                       }
-                      className="min-h-24 rounded-[1rem] border-white/[0.08] bg-white/[0.04] text-white"
+                      className="min-h-24 rounded-[1rem] border-[#dfe2dc] bg-[#fafaf8] text-[#17201b]"
                     />
                   </label>
                   <div className="flex flex-wrap items-center gap-3">
@@ -208,33 +208,33 @@ export function AgencyCatalogPage() {
                       type="button"
                       onClick={handleSaveCatalog}
                       disabled={isSaving}
-                      className="h-10 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30"
+                      className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30"
                     >
                       {isSaving ? "Salvando..." : "Salvar alterações"}
                     </Button>
-                    {saveFeedback && <p className="text-sm text-[#69F0AE]">{saveFeedback}</p>}
+                    {saveFeedback && <p className="text-sm text-[#0f6e31]">{saveFeedback}</p>}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-white/40">URL pública</p>
-                <div className="mt-2 flex min-w-0 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5">
-                  <Link2 className="size-4 shrink-0 text-white/35" />
-                  <p className="min-w-0 truncate text-base font-medium text-white">{catalogUrl || "Slug indisponível no momento"}</p>
+              <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4">
+                <p className="text-xs text-[#636963]">URL pública</p>
+                <div className="mt-2 flex min-w-0 items-center gap-2 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-3 py-2.5">
+                  <Link2 className="size-4 shrink-0 text-[#636963]" />
+                  <p className="min-w-0 truncate text-base font-medium text-[#17201b]">{catalogUrl || "Slug indisponível no momento"}</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           <div className="grid gap-4">
-            <Card className="rounded-[1.5rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.9))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.14)]">
+            <Card className="rounded-[1.5rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <CardContent className="flex flex-wrap items-center gap-3 p-5">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#00C853]/20 bg-[#00C853]/10 px-3 py-1.5 text-sm text-[#69F0AE]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1.5 text-sm text-[#0f6e31]">
                   <CheckCircle2 className="size-4" />
                   Catálogo ativo
                 </div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-sm text-white/65">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#dfe2dc] bg-[#fafaf8] px-3 py-1.5 text-sm text-[#636963]">
                   <RefreshCw className="size-4" />
                   Catálogo sincronizado
                 </div>
@@ -243,23 +243,23 @@ export function AgencyCatalogPage() {
           </div>
         </section>
 
-        <section className="rounded-[1.75rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.9))] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.14)] sm:p-6">
-          <div className="flex flex-col gap-5 border-b border-white/[0.08] pb-5 lg:flex-row lg:items-center lg:justify-between">
+        <section className="rounded-[1.75rem] border border-[#dfe2dc] bg-white p-5 shadow-none sm:p-6">
+          <div className="flex flex-col gap-5 border-b border-[#dfe2dc] pb-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-white/40">Preview público</p>
-              <h2 className="mt-2 text-2xl font-semibold text-white">Catálogo institucional</h2>
-              <p className="mt-2 text-sm leading-6 text-white/55">A prévia abaixo usa seu link público e mostra os imóveis publicados da sua imobiliária.</p>
+              <p className="text-xs text-[#636963]">Preview público</p>
+              <h2 className="mt-2 text-2xl font-semibold text-[#17201b]">Catálogo institucional</h2>
+              <p className="mt-2 text-sm leading-6 text-[#636963]">A prévia abaixo usa seu link público e mostra os imóveis publicados da sua imobiliária.</p>
             </div>
 
-            <Button type="button" variant="ghost" onClick={openCatalogLink} className="h-10 rounded-full border border-white/[0.08] bg-white/[0.04] px-5 text-white/75 hover:bg-white/[0.08] hover:text-white" disabled={!draftSettings.slug}>
+            <Button type="button" variant="ghost" onClick={openCatalogLink} className="h-10 rounded-full border border-[#dfe2dc] bg-[#fafaf8] px-5 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]" disabled={!draftSettings.slug}>
               Ver como cliente
             </Button>
           </div>
 
-          <div className="mt-6 rounded-[1.5rem] border border-white/[0.08] bg-[#0f0f0f] p-5 sm:p-6">
+          <div className="mt-6 rounded-[1.5rem] border border-[#dfe2dc] bg-[#f6f6f3] p-5 sm:p-6">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#00C853]/15 text-lg font-semibold text-[#69F0AE]">
+                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#138a3e]/15 text-lg font-semibold text-[#0f6e31]">
                   {draftSettings.logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={draftSettings.logoUrl} alt={draftSettings.displayName} className="h-full w-full object-cover" />
@@ -268,30 +268,30 @@ export function AgencyCatalogPage() {
                   )}
                 </div>
                 <div>
-                  <p className="text-lg font-semibold text-white">{draftSettings.displayName}</p>
-                  <p className="mt-1 max-w-2xl text-sm text-white/50">{draftSettings.description || "Catálogo público com imóveis reais publicados pela sua operação."}</p>
+                  <p className="text-lg font-semibold text-[#17201b]">{draftSettings.displayName}</p>
+                  <p className="mt-1 max-w-2xl text-sm text-[#636963]">{draftSettings.description || "Catálogo público com imóveis reais publicados pela sua operação."}</p>
                 </div>
               </div>
 
-              <Button asChild className="h-10 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white hover:bg-[#2fe06f]">
+              <Button asChild className="h-10 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-[#17201b] hover:bg-[#2fe06f]">
                 <a href={whatsAppUrl} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
               </Button>
             </div>
 
             <div className="mt-5 max-w-xl">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-white/45" />
+                <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#636963]" />
                 <Input
                   value={previewSearch}
                   onChange={(event) => setPreviewSearch(event.target.value)}
                   placeholder="Buscar imóvel"
-                  className="h-11 rounded-full border-white/10 bg-white/5 pl-11 text-sm text-white placeholder:text-white/35"
+                  className="h-11 rounded-full border-[#dfe2dc] bg-[#fafaf8] pl-11 text-sm text-[#17201b] placeholder:text-[#636963]"
                 />
               </div>
             </div>
 
             {normalizedPreviewSearch && (
-              <div className="mt-4 rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white/65">
+              <div className="mt-4 rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-3 text-sm text-[#636963]">
                 Filtrando resultados...
               </div>
             )}
@@ -311,9 +311,9 @@ export function AgencyCatalogPage() {
                   status={property.status}
                   statusTone="published"
                   badges={
-                    <div className="flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 backdrop-blur-sm">
+                    <div className="flex items-center gap-1 rounded-full bg-[#17201b]/5 px-2 py-1-sm">
                       <Flame className="h-3 w-3 text-orange-400" />
-                      <span className="text-[10px] text-white">Publicado</span>
+                      <span className="text-[10px] text-[#17201b]">Publicado</span>
                     </div>
                   }
                   imageActions={
@@ -324,20 +324,20 @@ export function AgencyCatalogPage() {
                         event.stopPropagation()
                         toggleFavorite(property.id)
                       }}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-black/40 backdrop-blur-sm transition-colors hover:bg-black/55"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white transition-colors hover:bg-[#17201b]/5"
                     >
-                      <Heart className={`h-4 w-4 ${favorites.includes(property.id) ? "fill-[#69F0AE] text-[#69F0AE]" : "text-white"}`} />
+                      <Heart className={`h-4 w-4 ${favorites.includes(property.id) ? "fill-[#138a3e] text-[#0f6e31]" : "text-[#17201b]"}`} />
                     </button>
                   }
                   meta={
                     <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs text-white/60">
+                      <span className="rounded-full border border-[#dfe2dc] bg-[#fafaf8] px-3 py-1 text-xs text-[#636963]">
                         Publicado por {property.broker.name}
                       </span>
                     </div>
                   }
                   footer={
-                    <Button asChild className="h-10 w-full rounded-full bg-[#25D366] text-sm font-semibold text-white hover:bg-[#2fe06f]">
+                    <Button asChild className="h-10 w-full rounded-full bg-[#25D366] text-sm font-semibold text-[#17201b] hover:bg-[#2fe06f]">
                       <a href={whatsAppUrl} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
                     </Button>
                   }
@@ -346,7 +346,7 @@ export function AgencyCatalogPage() {
             </div>
 
             {visibleProperties.length === 0 && (
-              <div className="mt-6 rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-6 text-center text-sm text-white/60">
+              <div className="mt-6 rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-6 text-center text-sm text-[#636963]">
                 Nenhum imóvel encontrado.
               </div>
             )}

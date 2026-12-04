@@ -222,7 +222,7 @@ test.describe("estado dos modais de clientes e imóveis", () => {
       await page.getByRole("menuitem", { name: "Editar imóvel" }).click()
       const dialog = page.getByRole("dialog")
       await expect(dialog.getByText(/A capa pode ser horizontal, quadrada ou vertical/)).toBeVisible()
-      await expect(page.getByTestId("property-photo-1")).toContainText("1200 × 1600 px · vertical")
+      await expect(page.getByTestId("property-photo-1")).toContainText("1200 × 1600 px, vertical")
       await expect(page.getByTestId("property-photo-1").getByRole("img")).toHaveCSS("object-fit", "contain")
       expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
       await page.screenshot({ path: testInfo.outputPath(`publication-photos-${width}.png`), animations: "disabled" })
@@ -250,7 +250,7 @@ test.describe("estado dos modais de clientes e imóveis", () => {
     })
 
     await page.goto("/corretor/clientes")
-    await page.getByRole("button", { name: "Ver cliente" }).click()
+    await page.getByRole("button", { name: client.name, exact: true }).click()
     const dialog = page.getByRole("dialog")
     await dialog.getByRole("combobox", { name: "Status comercial" }).click()
     await page.getByRole("option", { name: "Em negociação" }).click()
@@ -262,7 +262,7 @@ test.describe("estado dos modais de clientes e imóveis", () => {
     await page.getByRole("button", { name: "Em negociação", exact: true }).click()
     await expect(page.getByText(client.name, { exact: true }).filter({ visible: true })).toBeVisible()
 
-    await page.getByRole("button", { name: "Ver cliente" }).click()
+    await page.getByRole("button", { name: client.name, exact: true }).click()
     await expect(page.getByRole("dialog").getByRole("combobox", { name: "Status comercial" })).toContainText("Em negociação")
   })
 
@@ -311,7 +311,7 @@ test.describe("estado dos modais de clientes e imóveis", () => {
 
     await page.goto("/corretor/clientes")
     await expect(page.getByText(client.name, { exact: true }).filter({ visible: true })).toBeVisible()
-    await page.getByRole("button", { name: "Ver cliente" }).click()
+    await page.getByRole("button", { name: client.name, exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/corretor/clientes/${client.id}$`))
 
     const dialog = page.getByRole("dialog")
@@ -452,7 +452,7 @@ test.describe("estado dos modais de clientes e imóveis", () => {
     })
 
     await page.goto("/corretor/imoveis")
-    const card = page.getByRole("heading", { name: property.title }).locator("xpath=ancestor::*[@data-slot='card'][1]")
+    const card = page.getByRole("row").filter({ has: page.getByRole("link", { name: property.title, exact: true }) })
     const actions = page.getByRole("button", { name: `Mais ações para ${property.title}` })
 
     await actions.click()
@@ -460,18 +460,18 @@ test.describe("estado dos modais de clientes e imóveis", () => {
     await expect(page.getByRole("menuitem", { name: "Publicar no Marketplace" })).toBeVisible()
     await expect(page.getByRole("menuitem", { name: /WhatsApp/i })).toHaveCount(0)
     await page.getByRole("menuitem", { name: "Publicar no Marketplace" }).click()
-    await expect(card.getByText("Marketplace", { exact: true })).toBeVisible()
-    await expect(card.getByText("Catálogo", { exact: true })).toHaveCount(0)
+    await expect(card.getByText("No Marketplace", { exact: true })).toBeVisible()
+    await expect(card.getByText("No catálogo", { exact: true })).toHaveCount(0)
 
     await actions.click()
     await page.getByRole("menuitem", { name: "Publicar no Catálogo" }).click()
-    await expect(card.getByText("Catálogo", { exact: true })).toBeVisible()
-    await expect(card.getByText("Marketplace", { exact: true })).toBeVisible()
+    await expect(card.getByText("No catálogo", { exact: true })).toBeVisible()
+    await expect(card.getByText("No Marketplace", { exact: true })).toBeVisible()
 
     await actions.click()
     await page.getByRole("menuitem", { name: "Despublicar do Marketplace" }).click()
-    await expect(card.getByText("Marketplace", { exact: true })).toHaveCount(0)
-    await expect(card.getByText("Catálogo", { exact: true })).toBeVisible()
+    await expect(card.getByText("No Marketplace", { exact: true })).toHaveCount(0)
+    await expect(card.getByText("No catálogo", { exact: true })).toBeVisible()
   })
 
   test("Marketplace bloqueado mostra a lista de correções e atalho para o CRECI", async ({ page }) => {

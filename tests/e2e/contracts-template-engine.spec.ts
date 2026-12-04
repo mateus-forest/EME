@@ -443,7 +443,7 @@ test("importa, revisa e reutiliza modelo no novo contrato sem expor modelos EME"
   await page.getByRole("button", { name: "Novo contrato" }).click()
   await expect(page.getByText("Compra e venda — Modelo EME")).toHaveCount(0)
   await page.getByRole("button", { name: /Contrato Particular de Locação/ }).click()
-  await expect(page.getByText(/Preencher contrato · modelo versão 1/)).toBeVisible()
+  await expect(page.getByText(/Preencher contrato, modelo versão 1/)).toBeVisible()
   await expect(page.getByText("Nome do locatário", { exact: true })).toBeVisible()
   await expect(page.getByText("Valor do aluguel", { exact: true })).toBeVisible()
   await expect(page.getByText("Preview A4 sincronizado")).toBeVisible()

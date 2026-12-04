@@ -25,7 +25,7 @@ const fastActions = [
 
 async function startNewCosConversation(page: Page) {
   const currentUrl = page.url()
-  const menuTrigger = page.getByRole("button", { name: "Abrir menu de ações do COS" })
+  const menuTrigger = page.getByRole("button", { name: "Abrir menu de ações do Dot" })
   await menuTrigger.focus()
   await menuTrigger.press("Enter")
   await page.getByRole("menuitem", { name: "Nova conversa" }).click()
@@ -45,8 +45,8 @@ test.describe("COS Core E2E", () => {
 
     await expect(page).toHaveURL(/\/corretor(?:\?conversa=[^&]+)?$/)
     await expect(page.getByText(/Olá,/i)).toBeVisible()
-    await expect(page.getByText(/COS ativo/i)).toBeVisible()
-    await expect(page.getByPlaceholder("Fale com o COS...")).toBeVisible()
+    await expect(page.getByText(/Dot ativo/i)).toBeVisible()
+    await expect(page.getByPlaceholder("Fale com o Dot...")).toBeVisible()
     await expectNoTechnicalMessages(page)
   })
 
@@ -286,12 +286,12 @@ test.describe("COS Core E2E", () => {
     expect(viewportLayout.pageScroll).toBe(0)
     expect(viewportLayout.composerBottom).toBeLessThanOrEqual(viewportLayout.viewportHeight)
 
-    const quickActionMenu = page.getByRole("button", { name: "Abrir menu de ações do COS" })
+    const quickActionMenu = page.getByRole("button", { name: "Abrir menu de ações do Dot" })
     await quickActionMenu.focus()
     await quickActionMenu.press("Enter")
     await page.getByRole("button", { name: "Habilidades", exact: true }).click()
     await page.getByRole("button", { name: "Cadastrar cliente", exact: true }).click()
-    await expect(page.getByRole("menu", { name: "Abrir menu de ações do COS" })).toHaveCount(0, { timeout: 30_000 })
+    await expect(page.getByRole("menu", { name: "Abrir menu de ações do Dot" })).toHaveCount(0, { timeout: 30_000 })
     await waitForCosReady(page)
     await expectAnyVisibleText(page, [/cadastrar cliente/i, /nome/i, /telefone/i])
     const quickActionOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)

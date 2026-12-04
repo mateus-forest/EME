@@ -122,12 +122,12 @@ export function AdminMarketplaceRegionsPage() {
       <div className="space-y-5">
         <section className="rounded-[1.5rem] border border-black/[0.06] bg-white p-4 sm:p-5">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eef9f1] text-[#008633]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e3efe6] text-[#0f6e31]">
               <MapPinned className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <p className="font-semibold text-[#101828]">Catálogo automático de regiões</p>
-              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#667085]">
+              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#636963]">
                 As regiões continuam vindo dos imóveis publicados. IBGE identifica o município e a foto automática é salva uma única vez para reutilização.
               </p>
             </div>
@@ -137,7 +137,7 @@ export function AdminMarketplaceRegionsPage() {
         {error ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p> : null}
 
         {loading ? (
-          <div className="rounded-[1.5rem] border border-black/[0.06] bg-white p-10 text-center text-sm text-[#667085]">Carregando regiões...</div>
+          <div className="rounded-[1.5rem] border border-black/[0.06] bg-white p-10 text-center text-sm text-[#636963]">Carregando regiões...</div>
         ) : regions.length ? (
           <div className="grid gap-4 xl:grid-cols-2">
             {regions.map((region) => {
@@ -150,7 +150,7 @@ export function AdminMarketplaceRegionsPage() {
                     ) : (
                       <ImageIcon className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 text-white/55" aria-hidden="true" />
                     )}
-                    <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#344054] shadow-sm backdrop-blur">
+                    <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#344054] shadow-sm">
                       {region.source === 'manual' ? 'Override manual' : region.provider === 'pexels' ? 'Pexels automático' : 'Fallback EME'}
                     </span>
                   </div>
@@ -159,17 +159,17 @@ export function AdminMarketplaceRegionsPage() {
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <h2 className="text-lg font-semibold text-[#101828]">{region.displayName}{region.state ? `, ${region.state}` : ''}</h2>
-                        <p className="mt-1 text-xs text-[#98a2b3]">IBGE {region.ibgeCode || 'não identificado'} · chave {region.slug}</p>
+                        <p className="mt-1 text-xs text-[#636963]">IBGE {region.ibgeCode || 'não identificado'} · chave {region.slug}</p>
                       </div>
-                      {region.resolvedAt ? <time className="text-xs text-[#98a2b3]">Resolvida em {new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(new Date(region.resolvedAt))}</time> : null}
+                      {region.resolvedAt ? <time className="text-xs text-[#636963]">Resolvida em {new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(new Date(region.resolvedAt))}</time> : null}
                     </div>
 
                     {region.provider === 'pexels' ? (
-                      <div className="rounded-xl bg-[#f7f8f5] px-3 py-2 text-xs text-[#667085]">
+                      <div className="rounded-xl bg-[#f7f8f5] px-3 py-2 text-xs text-[#636963]">
                         <p>Foto {region.pexelsPhotoId} · busca “{region.query}”</p>
                         <div className="mt-1 flex flex-wrap gap-3">
-                          {region.photoPageUrl ? <a href={region.photoPageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#008633]">Abrir foto <ExternalLink className="h-3 w-3" /></a> : null}
-                          {region.photographerUrl && region.photographer ? <a href={region.photographerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#008633]">{region.photographer} <ExternalLink className="h-3 w-3" /></a> : null}
+                          {region.photoPageUrl ? <a href={region.photoPageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#0f6e31]">Abrir foto <ExternalLink className="h-3 w-3" /></a> : null}
+                          {region.photographerUrl && region.photographer ? <a href={region.photographerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#0f6e31]">{region.photographer} <ExternalLink className="h-3 w-3" /></a> : null}
                         </div>
                       </div>
                     ) : null}
@@ -188,10 +188,10 @@ export function AdminMarketplaceRegionsPage() {
                             if (file) void uploadOverride(region, file)
                           }}
                         />
-                        <label htmlFor={`upload-${region.slug}`} className={`inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white ${working ? 'pointer-events-none opacity-60' : ''}`}>
+                        <label htmlFor={`upload-${region.slug}`} className={`inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#138a3e] px-4 text-sm font-semibold text-white ${working ? 'pointer-events-none opacity-60' : ''}`}>
                           <Upload className="h-4 w-4" /> Enviar imagem
                         </label>
-                        <span className="text-xs text-[#98a2b3]">JPG, PNG ou WebP · até 4 MB</span>
+                        <span className="text-xs text-[#636963]">JPG, PNG ou WebP · até 4 MB</span>
                       </div>
 
                       <label htmlFor={`manual-${region.slug}`} className="text-xs font-medium text-[#475467]">Usar URL de uma imagem</label>
@@ -202,7 +202,7 @@ export function AdminMarketplaceRegionsPage() {
                           value={manualUrls[region.slug] || ''}
                           onChange={(event) => setManualUrls((current) => ({ ...current, [region.slug]: event.target.value }))}
                           placeholder="https://..."
-                          className="h-10 min-w-0 flex-1 rounded-xl border border-black/10 px-3 text-sm outline-none focus:border-[#009b3a]/40"
+                          className="h-10 min-w-0 flex-1 rounded-xl border border-black/10 px-3 text-sm outline-none focus:border-[#138a3e]/40"
                         />
                         <button type="button" disabled={working} onClick={() => void saveUrlOverride(region)} className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-black/10 px-4 text-sm font-semibold text-[#475467] disabled:opacity-60">
                           <LinkIcon className="h-4 w-4" /> Usar URL
@@ -211,7 +211,7 @@ export function AdminMarketplaceRegionsPage() {
                     </div>
 
                     <div className="flex items-center justify-between border-t border-black/[0.06] pt-4">
-                      <p className="text-xs text-[#98a2b3]">A imagem automática permanece registrada separadamente.</p>
+                      <p className="text-xs text-[#636963]">A imagem automática permanece registrada separadamente.</p>
                       <button type="button" disabled={working} onClick={() => void restoreAutomatic(region)} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl border border-black/10 px-3 text-xs font-semibold text-[#475467] disabled:opacity-60">
                         <RefreshCw className={`h-3.5 w-3.5 ${working ? 'animate-spin' : ''}`} /> Usar automática
                       </button>
@@ -223,7 +223,7 @@ export function AdminMarketplaceRegionsPage() {
           </div>
         ) : (
           <div className="rounded-[1.5rem] border border-dashed border-black/10 bg-white p-10 text-center">
-            <MapPinned className="mx-auto h-6 w-6 text-[#98a2b3]" />
+            <MapPinned className="mx-auto h-6 w-6 text-[#636963]" />
             <p className="mt-3 font-medium text-[#344054]">Nenhuma região com imóvel publicado</p>
           </div>
         )}

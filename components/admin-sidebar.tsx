@@ -82,7 +82,7 @@ export function AdminSidebar() {
       .join("") || "AE"
 
   const sidebarInner = (
-    <div className="flex h-full min-w-0 max-w-full flex-col overflow-hidden rounded-[1.5rem] border border-black/[0.06] bg-[#f9fbf9] shadow-[0_18px_50px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+    <div className="flex h-full min-w-0 max-w-full flex-col overflow-hidden rounded-[0.875rem] border border-[#dfe2dc] bg-white">
       <div className="flex items-center justify-between border-b border-black/[0.06] px-3 py-3">
         <Link
           href="/"
@@ -102,7 +102,7 @@ export function AdminSidebar() {
           variant="ghost"
           size="icon"
           onClick={toggleSidebar}
-          className={`ml-2 rounded-xl border text-[#7B8491] transition-colors hover:bg-white hover:text-[#050505] ${collapsed && !isMobile ? "h-9 w-9 border-black/[0.06] bg-white" : "h-8 w-8 border-transparent bg-transparent"}`}
+          className={`ml-2 rounded-xl border text-[#7B8491] transition-colors hover:bg-white hover:text-[#17201b] ${collapsed && !isMobile ? "h-9 w-9 border-black/[0.06] bg-white" : "h-8 w-8 border-transparent bg-transparent"}`}
         >
           <ChevronLeft className={`size-[15px] transition-transform duration-200 ${collapsed ? "rotate-180" : ""}`} />
           <span className="sr-only">Recolher ou expandir menu</span>
@@ -117,7 +117,7 @@ export function AdminSidebar() {
                 asChild
                 isActive={item.href !== "#" && pathname === item.href}
                 tooltip={item.label}
-                className={`h-10 rounded-xl border border-transparent text-[15px] text-[#5F6B7A] hover:border-black/[0.06] hover:bg-white hover:text-[#050505] data-[active=true]:border-[#009b3a]/18 data-[active=true]:bg-[#eef9f1] data-[active=true]:text-[#050505] ${collapsed && !isMobile ? "px-0" : "px-3"}`}
+                className={`h-10 rounded-xl border border-transparent text-[15px] text-[#636963] hover:border-black/[0.06] hover:bg-white hover:text-[#17201b] data-[active=true]:border-[#138a3e]/18 data-[active=true]:bg-[#e3efe6] data-[active=true]:text-[#17201b] ${collapsed && !isMobile ? "px-0" : "px-3"}`}
               >
                 <Link
                   href={item.href}
@@ -137,14 +137,14 @@ export function AdminSidebar() {
           <div className={`flex items-center gap-3 ${collapsed && !isMobile ? "justify-center" : ""}`}>
             <Avatar className={`${collapsed && !isMobile ? "size-7" : "size-10"} shrink-0 border border-black/[0.06] transition-all`}>
               <AvatarImage src="/placeholder-user.jpg" alt={profile.name} />
-              <AvatarFallback className="bg-[#eef9f1] font-semibold text-[#009b3a]">
+              <AvatarFallback className="bg-[#e3efe6] font-semibold text-[#138a3e]">
                 {initials}
               </AvatarFallback>
             </Avatar>
 
             {(!collapsed || isMobile) && (
               <div className="min-w-0 max-w-[8.25rem] flex-1 overflow-hidden">
-                <p className="truncate text-sm font-medium text-[#050505]">{profile.name || "Admin"}</p>
+                <p className="truncate text-sm font-medium text-[#17201b]">{profile.name || "Admin"}</p>
               </div>
             )}
 
@@ -153,7 +153,7 @@ export function AdminSidebar() {
                 variant="ghost"
                 size="icon"
                 onClick={handleLogout}
-                className="size-9 shrink-0 rounded-xl text-[#7B8491] hover:bg-[#f5f7f5] hover:text-[#050505]"
+                className="size-9 shrink-0 rounded-xl text-[#7B8491] hover:bg-[#f5f7f5] hover:text-[#17201b]"
               >
                 <LogOut className="size-4" />
                 <span className="sr-only">Logout</span>
@@ -170,7 +170,7 @@ export function AdminSidebar() {
       <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent
           side="left"
-          className="w-[18rem] border-black/[0.06] bg-[#f6f8f6] p-3 text-[#050505] [&>button]:hidden"
+          className="w-[18rem] border-black/[0.06] bg-[#f6f8f6] p-3 text-[#17201b] [&>button]:hidden"
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Admin EME</SheetTitle>

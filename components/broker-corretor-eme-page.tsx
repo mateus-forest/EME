@@ -126,60 +126,60 @@ export function BrokerCorretorEmePage() {
   return (
     <BrokerPageShell title="Corretor EME">
       <div className="grid gap-5">
-        <section className="rounded-[1.75rem] border border-black/[0.06] bg-white/90 p-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <section className="rounded-[14px] border border-black/[0.06] bg-white p-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="flex size-12 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+              <div className="flex size-12 items-center justify-center rounded-[14px] border border-transparent bg-[#eef0ec] text-[#17201b]">
                 <MessageCircle className="size-6" />
               </div>
-              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-[#050505]">Corretor EME</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#5F6B7A]">
+              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-[#17201b]">Corretor EME</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#636963]">
                 Integre seu WhatsApp para pré-atender, qualificar e organizar leads automaticamente.
               </p>
             </div>
-            <Button type="button" onClick={() => void saveConfig(true)} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30">
+            <Button type="button" onClick={() => void saveConfig(true)} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]">
               Solicitar ativação
             </Button>
           </div>
-          {feedback ? <p className="mt-4 text-sm text-[#009b3a]">{feedback}</p> : null}
+          {feedback ? <p className="mt-4 text-sm text-[#138a3e]">{feedback}</p> : null}
         </section>
 
         <ResponsiveCollapsibleSection title="Configuração desejada" defaultMobileOpen variant="broker">
-        <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+        <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
           <CardHeader className="px-6 py-5">
-            <CardTitle className="text-xl text-[#050505]">Configuração desejada</CardTitle>
-            <p className="text-sm text-[#6B7280]">O Corretor EME usa o seu próprio WhatsApp para pré-atender e qualificar leads.</p>
+            <CardTitle className="text-xl text-[#17201b]">Configuração desejada</CardTitle>
+            <p className="text-sm text-[#636963]">O Corretor EME usa o seu próprio WhatsApp para pré-atender e qualificar leads.</p>
           </CardHeader>
           <CardContent className="grid gap-4 p-6 pt-0 md:grid-cols-2">
             <Field label="Número do WhatsApp">
-              <StructuredInput kind="phone" value={request.whatsApp} onValueChange={(value) => setRequest({ ...request, whatsApp: value })} aria-label="Número do WhatsApp" placeholder="Informe o número que deseja integrar" className="border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+              <StructuredInput kind="phone" value={request.whatsApp} onValueChange={(value) => setRequest({ ...request, whatsApp: value })} aria-label="Número do WhatsApp" placeholder="Informe o número que deseja integrar" className="border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
             </Field>
             <Field label="Nome de exibição">
-              <Input value={request.displayName} onChange={(event) => setRequest({ ...request, displayName: event.target.value })} placeholder="Ex: Mateus Corretor" className="border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+              <Input value={request.displayName} onChange={(event) => setRequest({ ...request, displayName: event.target.value })} placeholder="Ex: Mateus Corretor" className="border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
             </Field>
             <Field label="Status da integração">
-              <Input value={request.status} readOnly className="border-black/[0.06] bg-white/80 text-[#050505]" />
+              <Input value={request.status} readOnly className="border-black/[0.06] bg-white text-[#17201b]" />
             </Field>
             <Field label="Mensagem inicial padrão">
-              <Textarea value={request.initialMessage} onChange={(event) => setRequest({ ...request, initialMessage: event.target.value })} placeholder="Mensagem de abertura para novos leads" className="min-h-24 border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+              <Textarea value={request.initialMessage} onChange={(event) => setRequest({ ...request, initialMessage: event.target.value })} placeholder="Mensagem de abertura para novos leads" className="min-h-24 border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
             </Field>
             <Field label="Observações">
-              <Textarea value={request.notes} onChange={(event) => setRequest({ ...request, notes: event.target.value })} placeholder="Preferências de atendimento e qualificação" className="min-h-24 border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+              <Textarea value={request.notes} onChange={(event) => setRequest({ ...request, notes: event.target.value })} placeholder="Preferências de atendimento e qualificação" className="min-h-24 border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
             </Field>
             <Field label="Provider futuro">
-              <Input value={request.provider} onChange={(event) => setRequest({ ...request, provider: event.target.value })} placeholder="Meta/WhatsApp Cloud API" className="border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+              <Input value={request.provider} onChange={(event) => setRequest({ ...request, provider: event.target.value })} placeholder="Meta/WhatsApp Cloud API" className="border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
             </Field>
             <Field label="Phone Number ID futuro">
-              <Input value={request.phoneNumberId} onChange={(event) => setRequest({ ...request, phoneNumberId: event.target.value })} placeholder="Configurado futuramente" className="border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+              <Input value={request.phoneNumberId} onChange={(event) => setRequest({ ...request, phoneNumberId: event.target.value })} placeholder="Configurado futuramente" className="border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
             </Field>
             <Field label="Webhook Verify Token futuro">
-              <Input value={request.webhookVerifyToken} onChange={(event) => setRequest({ ...request, webhookVerifyToken: event.target.value })} placeholder="Token de verificação futuro" className="border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#8B95A1]" />
+              <Input value={request.webhookVerifyToken} onChange={(event) => setRequest({ ...request, webhookVerifyToken: event.target.value })} placeholder="Token de verificação futuro" className="border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#636963]" />
             </Field>
             <Field label="Status do webhook">
-              <Input value={request.webhookStatus} readOnly className="border-black/[0.06] bg-white/80 text-[#050505]" />
+              <Input value={request.webhookStatus} readOnly className="border-black/[0.06] bg-white text-[#17201b]" />
             </Field>
             <div className="md:col-span-2">
-              <Button type="button" onClick={() => void saveConfig(false)} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30">
+              <Button type="button" onClick={() => void saveConfig(false)} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]">
                 Salvar configuração
               </Button>
             </div>
@@ -189,10 +189,10 @@ export function BrokerCorretorEmePage() {
 
         <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
           <ResponsiveCollapsibleSection title="Como funciona" variant="broker">
-          <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+          <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="flex items-center gap-2 text-xl text-[#050505]">
-                <ShieldCheck className="size-5 text-[#009b3a]" />
+              <CardTitle className="flex items-center gap-2 text-xl text-[#17201b]">
+                <ShieldCheck className="size-5 text-[#138a3e]" />
                 Como funciona
               </CardTitle>
             </CardHeader>
@@ -202,17 +202,17 @@ export function BrokerCorretorEmePage() {
           </Card>
           </ResponsiveCollapsibleSection>
 
-          <Card className="rounded-[1.75rem] border-[#25D366]/20 bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+          <Card className="rounded-[14px] border-[#25D366]/20 bg-white py-0">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="flex items-center gap-2 text-xl text-[#050505]">
+              <CardTitle className="flex items-center gap-2 text-xl text-[#17201b]">
                 <Clock3 className="size-5 text-[#25D366]" />
                 Status da integração
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6 pt-0">
-              <div className="rounded-[1.25rem] border border-[#25D366]/20 bg-[#25D366]/10 p-4">
+              <div className="rounded-[14px] border border-[#25D366]/20 bg-[#25D366]/10 p-4">
                 <p className="text-sm text-[#25D366]">{request.status}</p>
-                <p className="mt-2 text-sm leading-6 text-[#5F6B7A]">
+                <p className="mt-2 text-sm leading-6 text-[#636963]">
                   A conexão real com WhatsApp ainda não está ativa. Esta área prepara a ativação futura sem criar webhook ou promessa de uso imediato.
                 </p>
               </div>
@@ -222,10 +222,10 @@ export function BrokerCorretorEmePage() {
 
         <section className="grid gap-6 xl:grid-cols-2">
           <ResponsiveCollapsibleSection title="O que ele faz" variant="broker">
-          <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+          <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="flex items-center gap-2 text-xl text-[#050505]">
-                <UserRound className="size-5 text-[#009b3a]" />
+              <CardTitle className="flex items-center gap-2 text-xl text-[#17201b]">
+                <UserRound className="size-5 text-[#138a3e]" />
                 O que ele faz
               </CardTitle>
             </CardHeader>
@@ -236,9 +236,9 @@ export function BrokerCorretorEmePage() {
           </ResponsiveCollapsibleSection>
 
           <ResponsiveCollapsibleSection title="Corretor EME ou Assessor EME?" variant="broker">
-          <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+          <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="text-xl text-[#050505]">Corretor EME ou Assessor EME?</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Corretor EME ou Assessor EME?</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 p-6 pt-0">
               <ChannelBlock icon={MessageCircle} title="Corretor EME" text="WhatsApp do corretor para atender clientes e leads, fazer pré-atendimento e apoiar o funil comercial." />
@@ -249,15 +249,15 @@ export function BrokerCorretorEmePage() {
         </section>
 
         {history.length > 0 ? (
-          <Card className="rounded-[1.75rem] border-black/[0.06] bg-white/90 py-0 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+          <Card className="rounded-[14px] border-black/[0.06] bg-white py-0">
             <CardHeader className="px-6 py-5">
-              <CardTitle className="text-xl text-[#050505]">Últimas ações</CardTitle>
+              <CardTitle className="text-xl text-[#17201b]">Últimas ações</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 p-6 pt-0">
               {history.map((item) => (
-                <div key={item.id} className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-                  <p className="text-sm font-medium text-[#050505]">{item.detectedIntent || "Atendimento"}</p>
-                  <p className="mt-2 line-clamp-2 text-sm text-[#6B7280]">{item.message}</p>
+                <div key={item.id} className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+                  <p className="text-sm font-medium text-[#17201b]">{item.detectedIntent || "Atendimento"}</p>
+                  <p className="mt-2 line-clamp-2 text-sm text-[#636963]">{item.message}</p>
                 </div>
               ))}
             </CardContent>
@@ -279,7 +279,7 @@ function statusLabel(status: string) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="grid gap-2">
-      <span className="text-sm text-[#6B7280]">{label}</span>
+      <span className="text-sm text-[#636963]">{label}</span>
       {children}
     </label>
   )
@@ -287,23 +287,23 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 function ListItem({ text }: { text: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3">
-      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#009b3a]" />
-      <p className="text-sm leading-6 text-[#5F6B7A]">{text}</p>
+    <div className="flex items-start gap-3 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] px-4 py-3">
+      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#138a3e]" />
+      <p className="text-sm leading-6 text-[#636963]">{text}</p>
     </div>
   )
 }
 
 function ChannelBlock({ icon: Icon, title, text }: { icon: typeof MessageCircle; title: string; text: string }) {
   return (
-    <div className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
+    <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
       <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-2xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+        <div className="flex size-10 items-center justify-center rounded-[14px] border border-transparent bg-[#eef0ec] text-[#17201b]">
           <Icon className="size-4.5" />
         </div>
-        <p className="text-base font-semibold text-[#050505]">{title}</p>
+        <p className="text-base font-semibold text-[#17201b]">{title}</p>
       </div>
-      <p className="mt-3 text-sm leading-6 text-[#5F6B7A]">{text}</p>
+      <p className="mt-3 text-sm leading-6 text-[#636963]">{text}</p>
     </div>
   )
 }

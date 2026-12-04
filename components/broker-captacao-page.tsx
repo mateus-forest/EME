@@ -97,12 +97,17 @@ export async function captureApi<T>(
     body: data === undefined ? undefined : JSON.stringify(data),
     cache: "no-store",
   })
-  const json = await res.json()
-  if (!res.ok)
-    throw new Error(json.error || "Não foi possível concluir a ação.")
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json)
+    throw new Error(json?.error || "Não foi possível concluir a ação.")
   return json as T
 }
 const base = "/api/brokers/captacao"
+// A tela inteira depende de items e metrics: resposta incompleta vira aviso, não queda da página.
+function assertSavedResult(value: SavedResult) {
+  if (!Array.isArray(value?.items) || !value.metrics) throw new Error("As captações vieram incompletas. Tente novamente em instantes.")
+  return value
+}
 const selectClass =
   "h-10 w-full rounded-lg border border-[var(--broker-border)] bg-white px-3 text-sm text-[var(--broker-ink)] focus-visible:outline-2 focus-visible:outline-green-700"
 export const captureDate = (v: string | null) =>
@@ -124,7 +129,7 @@ const price = (v: number | null) =>
 function Field({ title, children }: { title: string; children: ReactNode }) {
   const id = useId()
   return (
-    <div className="grid min-w-0 gap-1.5 text-xs font-medium text-[var(--broker-muted)]">
+    <div className="grid min-w-0 gap-1.5 text-[13px] font-medium text-[var(--broker-muted)]">
       <label htmlFor={id}>{title}</label>
       {isValidElement(children)
         ? cloneElement(children as ReactElement<{ id: string }>, { id })
@@ -173,9 +178,9 @@ export function BrokerCaptacaoPage() {
   const { profile } = useBrokerProfile()
   async function reload(append = false) {
     try {
-      const data = await captureApi<SavedResult>(
+      const data = assertSavedResult(await captureApi<SavedResult>(
         `${base}${append && saved?.nextOffset ? `?offset=${saved.nextOffset}` : ""}`,
-      )
+      ))
       setSaved((old) =>
         append && old
           ? { ...data, items: [...old.items, ...data.items] }
@@ -190,7 +195,7 @@ export function BrokerCaptacaoPage() {
     let live = true
     captureApi<SavedResult>(base)
       .then((r) => {
-        if (live) setSaved(r)
+        if (live) setSaved(assertSavedResult(r))
       })
       .catch((e) => {
         if (live) setLoadError(e.message)
@@ -306,7 +311,7 @@ export function BrokerCaptacaoPage() {
   }
   return (
     <BrokerPageShell
-      eyebrow="Carteira · Captação"
+      eyebrow="Carteira, Captação"
       title="Encontre sua próxima captação."
       subtitle="Busque imóveis na sua região e prepare o próximo contato."
     >
@@ -331,12 +336,12 @@ export function BrokerCaptacaoPage() {
             {[
               ["Oportunidades salvas", saved.metrics.saved],
               ["Contatos registrados", saved.metrics.contacts],
-              ["Visitas agendadas · etapa atual", saved.metrics.visits],
-              ["Captações confirmadas · etapa atual", saved.metrics.confirmed],
+              ["Visitas agendadas, etapa atual", saved.metrics.visits],
+              ["Captações confirmadas, etapa atual", saved.metrics.confirmed],
             ].map(([label, n]) => (
               <Card key={label} className="gap-0 py-3 shadow-none">
                 <CardContent className="px-4">
-                  <p className="text-xs text-muted-foreground">{label}</p>
+                  <p className="text-[13px] text-muted-foreground">{label}</p>
                   <p className="mt-1 text-2xl font-semibold">{n}</p>
                 </CardContent>
               </Card>
@@ -457,7 +462,7 @@ export function BrokerCaptacaoPage() {
                         </select>
                       </Field>
                     </div>
-                    <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                    <p className="mt-3 text-[13px] leading-5 text-muted-foreground">
                       VivaReal e Chaves na Mão recebem os filtros imobiliários e
                       um bairro. Com vários bairros, o EME filtra apenas as
                       páginas carregadas. No ZAP, tipo, bairros e perfil são
@@ -469,7 +474,7 @@ export function BrokerCaptacaoPage() {
                     </p>
                   </details>
                   <fieldset>
-                    <legend className="mb-2 text-xs font-medium">Fontes</legend>
+                    <legend className="mb-2 text-[13px] font-medium">Fontes</legend>
                     <div className="flex flex-wrap gap-x-5 gap-y-2">
                       {sources.map((s) => (
                         <label
@@ -497,7 +502,7 @@ export function BrokerCaptacaoPage() {
                       <Search className="size-4" />
                       {busy ? "Consultando fontes…" : "Buscar imóveis"}
                     </Button>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       Apenas ao buscar: até uma consulta por fonte/página.
                       Detalhes são consultados à parte.
                     </p>
@@ -518,14 +523,14 @@ export function BrokerCaptacaoPage() {
               <div className="grid gap-2 sm:grid-cols-2">
                 {sourceResults.map((s) => (
                   <div
-                    className="rounded-xl border bg-white p-3 text-xs"
+                    className="rounded-xl border bg-white p-3 text-[13px]"
                     key={s.source}
                   >
                     <strong>{sourceNames[s.source]}</strong>
                     <p className="mt-1">
                       {s.status === "error"
                         ? s.error
-                        : `Consulta: ${captureDate(s.checkedAt ?? null)}${s.cached ? " · consulta recente reutilizada" : ""}. ${s.excluded ?? 0} itens não exibidos por filtros/dados insuficientes.`}
+                        : `Consulta: ${captureDate(s.checkedAt ?? null)}${s.cached ? ", consulta recente reutilizada" : ""}. ${s.excluded ?? 0} itens não exibidos por filtros/dados insuficientes.`}
                     </p>
                     {s.localFilters?.length ? (
                       <p className="mt-1 text-muted-foreground">
@@ -584,14 +589,14 @@ export function BrokerCaptacaoPage() {
               <Card key={c.id} className="py-4 shadow-none">
                 <CardContent className="flex flex-wrap items-start justify-between gap-3 px-4">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium text-green-800">
-                      {stageNames[c.stage]} · {sourceNames[c.listing.source]}
+                    <p className="text-[13px] font-medium text-green-800">
+                      {stageNames[c.stage]}, {sourceNames[c.listing.source]}
                     </p>
                     <h2 className="mt-1 break-words text-base font-semibold">
                       {c.listing.title}
                     </h2>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      {price(c.listing.price)} · {c.listing.neighborhood}{" "}
+                      {price(c.listing.price)}, {c.listing.neighborhood}{" "}
                       {c.listing.city}
                     </p>
                     {c.doNotContact && (
@@ -600,8 +605,8 @@ export function BrokerCaptacaoPage() {
                       </p>
                     )}
                     {c.nextAction && (
-                      <p className="mt-2 text-xs">
-                        Próxima ação: {c.nextAction} · {captureDate(c.dueAt)}
+                      <p className="mt-2 text-[13px]">
+                        Próxima ação: {c.nextAction}, {captureDate(c.dueAt)}
                       </p>
                     )}
                   </div>
@@ -654,7 +659,7 @@ function ListingCard({
 }) {
   return (
     <Card className="gap-0 overflow-clip py-0 shadow-none">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-t-xl bg-slate-100">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-t-xl bg-[#eef0ec]">
         {l.image ? (
           <img
             src={l.image}
@@ -668,29 +673,29 @@ function ListingCard({
             Foto não disponível
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-white px-2 py-1 text-xs font-medium">
+        <span className="absolute left-3 top-3 rounded-full bg-white px-2 py-1 text-[13px] font-medium">
           {sourceNames[l.source]}
         </span>
       </div>
       <CardContent className="grid gap-2 p-4">
         <h2 className="text-base font-semibold leading-6">{l.title}</h2>
         <p className="font-semibold">{price(l.price)}</p>
-        <p className="text-xs text-muted-foreground">
-          {[l.neighborhood, l.city, l.state].filter(Boolean).join(" · ")}
+        <p className="text-[13px] text-muted-foreground">
+          {[l.neighborhood, l.city, l.state].filter(Boolean).join(", ")}
         </p>
-        <p className="text-xs">
-          {l.area ?? "—"} m² · {l.bedrooms ?? "—"} quartos · {l.parking ?? "—"}{" "}
+        <p className="text-[13px]">
+          {l.area ?? "—"} m², {l.bedrooms ?? "—"} quartos, {l.parking ?? "—"}{" "}
           vagas
         </p>
-        <p className="text-xs">{advertiserNames[l.advertiser.kind]}</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[13px]">{advertiserNames[l.advertiser.kind]}</p>
+        <p className="text-[13px] text-muted-foreground">
           Disponibilidade a confirmar.
         </p>
         {l.matches.length > 0 && (
-          <p className="text-xs text-green-800">{l.matches.join(" · ")}</p>
+          <p className="text-[13px] text-green-800">{l.matches.join(", ")}</p>
         )}
         {!!l.possibleDuplicates?.length && (
-          <p className="text-xs font-medium text-amber-700">
+          <p className="text-[13px] font-medium text-amber-700">
             Possível anúncio duplicado em outra fonte. Compare os dados; os
             anúncios não foram unidos.
           </p>
@@ -814,7 +819,7 @@ function CaptureDialog({
         <DialogHeader className="shrink-0 pr-6">
           <DialogTitle className="leading-6">{listing.title}</DialogTitle>
           <DialogDescription>
-            {sourceNames[listing.source]} · Anúncio encontrado; disponibilidade
+            {sourceNames[listing.source]}, Anúncio encontrado; disponibilidade
             a confirmar.
           </DialogDescription>
         </DialogHeader>
@@ -840,16 +845,16 @@ function CaptureDialog({
               <p className="text-sm">
                 {[listing.neighborhood, listing.city, listing.state]
                   .filter(Boolean)
-                  .join(" · ")}
+                  .join(", ")}
                 <br />
-                {listing.area ?? "—"} m² · {listing.bedrooms ?? "—"} quartos ·{" "}
+                {listing.area ?? "—"} m², {listing.bedrooms ?? "—"} quartos ·{" "}
                 {listing.parking ?? "—"} vagas
               </p>
               <p className="whitespace-pre-wrap break-words text-sm leading-6">
                 {listing.description ||
                   "Descrição não fornecida nesta consulta."}
               </p>
-              <div className="rounded-lg bg-slate-50 p-3 text-xs leading-6">
+              <div className="rounded-lg bg-[#eef0ec] p-3 text-[13px] leading-6">
                 <p>Publicação na origem: {captureDate(listing.publishedAt)}</p>
                 <p>
                   Última consulta pelo EME: {captureDate(listing.checkedAt)}
@@ -857,7 +862,7 @@ function CaptureDialog({
                 <p>
                   {advertiserNames[effectiveKind]}
                   {listing.advertiser.name
-                    ? ` · ${listing.advertiser.name}`
+                    ? `, ${listing.advertiser.name}`
                     : ""}
                 </p>
                 <p>
@@ -878,7 +883,7 @@ function CaptureDialog({
                 <RefreshCw className="size-4" />
                 Consultar detalhes na origem
               </Button>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 Esta ação pode consumir uma consulta adicional do fornecedor.
                 Fotos e descrições não são copiadas para a carteira.
               </p>
@@ -1022,7 +1027,7 @@ function CaptureDialog({
                         </OriginalLink>
                       )}
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       Modelos contextuais, sem geração automática por IA. Copiar
                       ou abrir o WhatsApp não significa envio. Confirme o
                       contato realizado no acompanhamento.
@@ -1049,7 +1054,7 @@ function CaptureDialog({
               <TabsContent value="tracking" className="grid gap-4 py-2">
                 <p className="text-sm font-medium">
                   Etapa atual: {stageNames[capture.stage]}
-                  {capture.doNotContact ? " · Não deseja contato" : ""}
+                  {capture.doNotContact ? ", Não deseja contato" : ""}
                 </p>
                 <Field title="Observação / resumo do contato / evidência da confirmação">
                   <Textarea
@@ -1104,7 +1109,7 @@ function CaptureDialog({
                     Confirmar mudança de etapa
                   </Button>
                 </div>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[13px] text-muted-foreground">
                   Ao confirmar a captação, registre como obteve a autorização.
                   Agende a visita abaixo para entrar nessa etapa.
                 </p>
@@ -1141,7 +1146,7 @@ function CaptureDialog({
                     >
                       Registrar identificação e evidência
                     </Button>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       Use o campo de observação acima para descrever a
                       evidência. Não basta o anúncio indicar particular.
                     </p>
@@ -1164,7 +1169,7 @@ function CaptureDialog({
                 </details>
                 <section className="grid gap-3 rounded-xl border p-3">
                   <h3 className="text-sm font-semibold">
-                    Próxima ação · Agenda existente
+                    Próxima ação, Agenda existente
                   </h3>
                   <Field title="Próxima ação">
                     <Input
@@ -1212,8 +1217,8 @@ function CaptureDialog({
                       : "Salvar na Agenda"}
                   </Button>
                   {capture.nextAction && (
-                    <p className="text-xs">
-                      {capture.nextAction} · {captureDate(capture.dueAt)}
+                    <p className="text-[13px]">
+                      {capture.nextAction}, {captureDate(capture.dueAt)}
                     </p>
                   )}
                   <Link
@@ -1246,17 +1251,17 @@ function CaptureDialog({
                   <ol className="mt-2 grid gap-2">
                     {capture.activities.map((a) => (
                       <li
-                        className="break-words rounded-lg bg-slate-50 p-3 text-sm"
+                        className="break-words rounded-lg bg-[#eef0ec] p-3 text-sm"
                         key={a.id}
                       >
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-[13px] text-muted-foreground">
                           {captureDate(a.createdAt)}
                         </p>
                         <p className="mt-1 whitespace-pre-wrap">{a.note}</p>
                       </li>
                     ))}
                   </ol>
-                  <p className="mt-2 text-xs text-muted-foreground">
+                  <p className="mt-2 text-[13px] text-muted-foreground">
                     Últimas 100 atividades; o histórico completo permanece
                     armazenado.
                   </p>

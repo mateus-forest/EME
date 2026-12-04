@@ -90,7 +90,7 @@ export function BrokerPageShell({
       <div
         className={`broker-portal-scope pwa-safe-shell relative w-full overflow-hidden text-[var(--broker-ink)] ${isHomeVariant ? homeStyles.shell : ""} ${
           isCosVariant
-            ? "h-full min-h-0 bg-[radial-gradient(circle_at_top_left,rgba(214,244,229,.52),transparent_38%),linear-gradient(180deg,#fbfcfa,#f4f7f4)] md:bg-none md:bg-[#f4f1eb]"
+            ? "h-full min-h-0 bg-[var(--broker-canvas)]"
             : "min-h-svh bg-[var(--broker-canvas)]"
         }`}
       >
@@ -105,7 +105,7 @@ export function BrokerPageShell({
               <div className={homeStyles.headerTools}>{resolvedNotificationCenter}</div>
             </header>
           ) : !isCosVariant ? (
-            <header className="sticky top-0 z-20 border-b border-[var(--broker-border)] bg-white/92 backdrop-blur-xl">
+            <header className="sticky top-0 z-20 border-b border-[var(--broker-border)] bg-[var(--broker-canvas)]">
               <div className="px-3.5 py-2.5 sm:px-4 lg:px-5">
                 <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between lg:gap-5">
                   <div className="flex min-w-0 flex-1 flex-col gap-2.5 md:flex-row md:items-center md:gap-5">
@@ -113,14 +113,12 @@ export function BrokerPageShell({
                       <SidebarTrigger className="size-9 rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-white text-[var(--broker-muted)] shadow-[var(--broker-shadow-xs)] hover:bg-white hover:text-[var(--broker-ink)] md:hidden" />
                       <div className="flex items-center gap-3">
                         <div className="min-w-0">
-                          <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--broker-muted-soft)]">
-                            {eyebrow}
-                          </p>
-                          <h1 className="mt-0.5 text-[1.2rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--broker-ink)]">
+                          <span className="sr-only">{eyebrow}</span>
+                          <h1 className="text-[1.75rem] font-light leading-tight tracking-[-0.035em] text-[var(--broker-ink)] md:text-[2rem]">
                             {title}
                           </h1>
                           {subtitle || profile.fullName ? (
-                            <p className="mt-0.5 max-w-[16rem] truncate text-xs text-[var(--broker-muted)] sm:max-w-[22rem]">
+                            <p className="mt-0.5 max-w-[16rem] truncate text-[13px] text-[var(--broker-muted)] sm:max-w-[22rem]">
                               {subtitle ?? profile.fullName}
                             </p>
                           ) : null}
@@ -158,7 +156,7 @@ export function BrokerPageShell({
                       {hasPrimaryAction && (
                         <Button
                           asChild
-                          className="h-9 rounded-[var(--broker-radius-sm)] bg-[var(--broker-accent)] px-3.5 text-sm font-semibold text-white shadow-[0_7px_18px_rgba(0,155,58,0.16)] transition-colors hover:bg-[#008633]"
+                          className="h-11 rounded-full bg-[var(--broker-ink)] px-5 text-sm font-medium text-[var(--broker-canvas)] transition-colors hover:bg-[var(--broker-accent)]"
                         >
                           {primaryActionOnClick ? (
                             <button type="button" onClick={primaryActionOnClick}>
@@ -195,11 +193,11 @@ export function BrokerPageShell({
               className={
                 isCosVariant
                   ? "min-h-0 min-w-0 flex-1 overflow-hidden rounded-none border-y-0 border-r border-l border-[var(--broker-border)] bg-transparent shadow-none"
-                  : isHomeVariant ? "min-w-0 flex-1 overflow-hidden bg-transparent" : "min-w-0 flex-1 overflow-hidden rounded-none border-0 bg-transparent shadow-none md:rounded-[var(--broker-radius-lg)] md:border md:border-[var(--broker-border)] md:bg-white/82 md:shadow-[var(--broker-shadow-sm)]"
+                  : isHomeVariant ? "min-w-0 flex-1 overflow-hidden bg-transparent" : "min-w-0 flex-1 overflow-hidden rounded-none border-0 bg-transparent shadow-none md:rounded-[var(--broker-radius-lg)] md:border md:border-[var(--broker-border)] md:bg-white"
               }
             >
               <div
-                className={`h-full max-w-full overflow-x-hidden ${
+                className={`eme-page-enter h-full max-w-full overflow-x-hidden ${
                   isCosVariant
                     ? "overflow-y-hidden px-0 py-0"
                     : "eme-subtle-scrollbar overflow-y-auto px-0 py-0 sm:px-3.5 sm:py-3.5 lg:px-4"

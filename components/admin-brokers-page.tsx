@@ -122,12 +122,12 @@ export function AdminBrokersPage() {
       headerControls={
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <div className="relative w-full max-w-[18rem] lg:max-w-[19rem] xl:max-w-[20rem]">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/35" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#636963]" />
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Buscar por nome, email ou CRECI"
-              className="h-8.5 w-full rounded-xl border border-white/[0.08] bg-white/[0.04] pl-10 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-[#00C853]/35"
+              className="h-8.5 w-full rounded-xl border border-[#dfe2dc] bg-[#fafaf8] pl-10 text-sm text-[#17201b] placeholder:text-[#636963] outline-none focus:ring-2 focus:ring-[#138a3e]/35"
             />
           </div>
 
@@ -135,7 +135,7 @@ export function AdminBrokersPage() {
             type="button"
             variant="ghost"
             onClick={() => setFiltersOpen((current) => !current)}
-            className={`h-8.5 rounded-xl border px-4 ${filtersOpen ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]" : "border-white/10 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white"}`}
+            className={`h-8.5 rounded-xl border px-4 ${filtersOpen ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]" : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"}`}
           >
             <SlidersHorizontal className="size-4" />
             Filtros
@@ -144,7 +144,7 @@ export function AdminBrokersPage() {
       }
     >
       {feedback && (
-        <div className="mb-6 rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+        <div className="mb-6 rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#0f6e31]">
           {feedback}
         </div>
       )}
@@ -158,7 +158,7 @@ export function AdminBrokersPage() {
       </section>
 
       {filtersOpen && (
-        <section className="mt-6 rounded-[1.5rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.94),rgba(14,14,14,0.9))] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.16)]">
+        <section className="mt-6 rounded-[1.5rem] border border-[#dfe2dc] bg-white p-5 shadow-none">
           <div className="grid gap-4 lg:grid-cols-1">
             <FilterGroup title="Status">
               {statusFilters.map((filter) => (
@@ -170,16 +170,16 @@ export function AdminBrokersPage() {
       )}
 
       {filteredBrokers.length === 0 ? (
-        <section className="mt-6 rounded-[1.75rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] p-8 text-center shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
-          <h3 className="text-2xl font-semibold text-white">Nenhum corretor encontrado</h3>
-          <p className="mt-3 text-sm leading-7 text-white/55">Os corretores aparecerão aqui conforme forem cadastrados na plataforma.</p>
+        <section className="mt-6 rounded-[1.75rem] border border-[#dfe2dc] bg-white p-8 text-center shadow-none">
+          <h3 className="text-2xl font-semibold text-[#17201b]">Nenhum corretor encontrado</h3>
+          <p className="mt-3 text-sm leading-7 text-[#636963]">Os corretores aparecerão aqui conforme forem cadastrados na plataforma.</p>
         </section>
       ) : (
-        <section className="mt-6 rounded-[1.75rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+        <section className="mt-6 rounded-[1.75rem] border border-[#dfe2dc] bg-white shadow-none">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1220px]">
-              <thead className="border-b border-white/[0.08]">
-                <tr className="text-left text-sm text-white/45">
+              <thead className="border-b border-[#dfe2dc]">
+                <tr className="text-left text-sm text-[#636963]">
                   <th className="px-5 py-4 font-medium">Corretor</th>
                   <th className="px-5 py-4 font-medium">CRECI</th>
                   <th className="px-5 py-4 font-medium">Email</th>
@@ -195,23 +195,23 @@ export function AdminBrokersPage() {
               </thead>
               <tbody>
                 {filteredBrokers.map((broker) => (
-                  <tr key={broker.id} className="border-b border-white/[0.06] align-top last:border-0">
+                  <tr key={broker.id} className="border-b border-[#dfe2dc] align-top last:border-0">
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex size-10 items-center justify-center rounded-full bg-[#00C853]/15 text-sm font-semibold text-[#69F0AE]">
+                        <div className="flex size-10 items-center justify-center rounded-full bg-[#138a3e]/15 text-sm font-semibold text-[#0f6e31]">
                           {broker.initials}
                         </div>
-                        <p className="font-medium text-white">{broker.name}</p>
+                        <p className="font-medium text-[#17201b]">{broker.name}</p>
                       </div>
                     </td>
-                    <td className="px-5 py-4 text-sm text-white/72">{broker.creci}</td>
-                    <td className="px-5 py-4 text-sm text-white/72">{broker.email}</td>
-                    <td className="px-5 py-4 text-sm text-white/72">{broker.whatsApp}</td>
+                    <td className="px-5 py-4 text-sm text-[#636963]">{broker.creci}</td>
+                    <td className="px-5 py-4 text-sm text-[#636963]">{broker.email}</td>
+                    <td className="px-5 py-4 text-sm text-[#636963]">{broker.whatsApp}</td>
                     <td className="px-5 py-4"><StatusBadge status={broker.status} /></td>
-                    <td className="px-5 py-4 text-sm text-white/72">{broker.plan}</td>
-                    <td className="px-5 py-4 text-sm text-white/72">{broker.propertyCount}</td>
-                    <td className="px-5 py-4 text-sm text-white/72">{broker.leads}</td>
-                    <td className="px-5 py-4 text-sm text-white/72">{broker.aiCreditsUsedThisMonth}</td>
+                    <td className="px-5 py-4 text-sm text-[#636963]">{broker.plan}</td>
+                    <td className="px-5 py-4 text-sm text-[#636963]">{broker.propertyCount}</td>
+                    <td className="px-5 py-4 text-sm text-[#636963]">{broker.leads}</td>
+                    <td className="px-5 py-4 text-sm text-[#636963]">{broker.aiCreditsUsedThisMonth}</td>
                     <td className="px-5 py-4"><IntegrationBadge status={broker.corretorEmeStatus} /></td>
                     <td className="px-5 py-4">
                       <div className="flex justify-end gap-2">
@@ -250,16 +250,16 @@ function BrokerDetailsDialog({
 }) {
   return (
     <Dialog open={Boolean(broker)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl border-white/[0.08] bg-[#111111] text-white">
+      <DialogContent className="max-w-xl border-[#dfe2dc] bg-[#f6f6f3] text-[#17201b]">
         {broker && (
           <>
             <DialogHeader>
-              <DialogTitle className="text-white">{broker.name}</DialogTitle>
-              <DialogDescription className="text-white/55">Detalhes do corretor EME e indicadores operacionais.</DialogDescription>
+              <DialogTitle className="text-[#17201b]">{broker.name}</DialogTitle>
+              <DialogDescription className="text-[#636963]">Detalhes do corretor EME e indicadores operacionais.</DialogDescription>
             </DialogHeader>
 
             <div className="grid gap-4">
-              <div className="grid gap-3 rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4 sm:grid-cols-2">
+              <div className="grid gap-3 rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4 sm:grid-cols-2">
                 <DetailItem label="CRECI" value={broker.creci} />
                 <DetailItem label="Status" value={broker.status} />
                 <DetailItem label="Plano" value={broker.plan} />
@@ -273,11 +273,11 @@ function BrokerDetailsDialog({
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <a href={`mailto:${broker.email}`} className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-sm text-white/80 hover:bg-white/[0.08] hover:text-white">
+                <a href={`mailto:${broker.email}`} className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-sm text-[#17201b] hover:bg-[#eef0ec] hover:text-[#17201b]">
                   <Mail className="size-4" />
                   Email
                 </a>
-                <a href={createWhatsAppUrl(broker.whatsApp, `Olá, ${broker.name}. Estamos revisando seu acesso administrativo na EME.`)} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#00C853]/20 bg-[#00C853]/10 px-4 text-sm text-[#69F0AE] hover:bg-[#00C853]/14">
+                <a href={createWhatsAppUrl(broker.whatsApp, `Olá, ${broker.name}. Estamos revisando seu acesso administrativo na EME.`)} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 text-sm text-[#0f6e31] hover:bg-[#138a3e]/14">
                   <MessageCircleMore className="size-4" />
                   WhatsApp
                 </a>
@@ -285,7 +285,7 @@ function BrokerDetailsDialog({
             </div>
 
             <DialogFooter>
-              <Button type="button" variant="ghost" onClick={onEdit} className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">
+              <Button type="button" variant="ghost" onClick={onEdit} className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
                 Editar corretor
               </Button>
             </DialogFooter>
@@ -313,12 +313,12 @@ function BrokerEditDialog({
 
   return (
     <Dialog open={Boolean(broker)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl border-white/[0.08] bg-[#111111] text-white">
+      <DialogContent className="max-w-xl border-[#dfe2dc] bg-[#f6f6f3] text-[#17201b]">
         {draft && (
           <>
             <DialogHeader>
-              <DialogTitle className="text-white">Editar corretor</DialogTitle>
-              <DialogDescription className="text-white/55">Atualize os dados individuais sem sair da lista.</DialogDescription>
+              <DialogTitle className="text-[#17201b]">Editar corretor</DialogTitle>
+              <DialogDescription className="text-[#636963]">Atualize os dados individuais sem sair da lista.</DialogDescription>
             </DialogHeader>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -330,10 +330,10 @@ function BrokerEditDialog({
             </div>
 
             <DialogFooter>
-              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">
+              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">
                 Cancelar
               </Button>
-              <Button type="button" onClick={() => onSave(draft)} className="h-10 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black hover:bg-[#00E676]">
+              <Button type="button" onClick={() => onSave(draft)} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white hover:bg-[#138a3e]">
                 Salvar alterações
               </Button>
             </DialogFooter>
@@ -346,13 +346,13 @@ function BrokerEditDialog({
 
 function SummaryCard({ label, value, icon: Icon }: { label: string; value: string; icon: typeof Users }) {
   return (
-    <Card className="rounded-[1.5rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+    <Card className="rounded-[1.5rem] border-[#dfe2dc] bg-white py-0 shadow-none">
       <CardContent className="flex items-start justify-between gap-4 p-4">
         <div>
-          <p className="text-sm text-white/55">{label}</p>
-          <p className="mt-2.5 text-3xl font-semibold tracking-tight text-white">{value}</p>
+          <p className="text-sm text-[#636963]">{label}</p>
+          <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#17201b]">{value}</p>
         </div>
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]">
           <Icon className="size-5" />
         </div>
       </CardContent>
@@ -363,7 +363,7 @@ function SummaryCard({ label, value, icon: Icon }: { label: string; value: strin
 function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="grid gap-2">
-      <p className="text-sm font-medium text-white/65">{title}</p>
+      <p className="text-sm font-medium text-[#636963]">{title}</p>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   )
@@ -375,7 +375,7 @@ function FilterButton({ active, onClick, label }: { active: boolean; onClick: ()
       type="button"
       variant="ghost"
       onClick={onClick}
-      className={`h-9 rounded-full border px-4 text-sm ${active ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE] hover:bg-[#00C853]/14" : "border-white/[0.08] bg-white/[0.04] text-white/70 hover:bg-white/[0.08] hover:text-white"}`}
+      className={`h-9 rounded-full border px-4 text-sm ${active ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31] hover:bg-[#138a3e]/14" : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"}`}
     >
       {label}
     </Button>
@@ -383,17 +383,17 @@ function FilterButton({ active, onClick, label }: { active: boolean; onClick: ()
 }
 
 function StatusBadge({ status }: { status: AdminBrokerRecord["status"] }) {
-  const tone = status === "Ativo" ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]" : "border-[#ffb74d]/15 bg-[#ffb74d]/8 text-[#ffcc80]"
+  const tone = status === "Ativo" ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]" : "border-[#ffb74d]/15 bg-[#ffb74d]/8 text-[#ffcc80]"
   return <span className={`rounded-full border px-3 py-1 text-xs ${tone}`}>{status}</span>
 }
 
 function IntegrationBadge({ status }: { status: AdminBrokerRecord["corretorEmeStatus"] }) {
   const tone =
     status === "Ativo"
-      ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]"
+      ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]"
       : status === "Pausado"
         ? "border-[#ffb74d]/15 bg-[#ffb74d]/8 text-[#ffcc80]"
-        : "border-white/[0.08] bg-white/[0.04] text-white/70"
+        : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963]"
   return <span className={`rounded-full border px-3 py-1 text-xs ${tone}`}>{status}</span>
 }
 
@@ -403,7 +403,7 @@ function ActionButton({ label, danger = false, onClick }: { label: string; dange
       type="button"
       variant="ghost"
       onClick={onClick}
-      className={`h-8 rounded-xl border px-3 text-xs ${danger ? "border-[#ff6b6b]/15 bg-[#ff6b6b]/8 text-[#ff9b9b] hover:bg-[#ff6b6b]/12 hover:text-[#ffc1c1]" : "border-white/[0.08] bg-white/[0.04] text-white/75 hover:bg-white/[0.08] hover:text-white"}`}
+      className={`h-8 rounded-xl border px-3 text-xs ${danger ? "border-[#ff6b6b]/15 bg-[#ff6b6b]/8 text-[#ff9b9b] hover:bg-[#ff6b6b]/12 hover:text-[#ffc1c1]" : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"}`}
     >
       {label}
     </Button>
@@ -413,8 +413,8 @@ function ActionButton({ label, danger = false, onClick }: { label: string; dange
 function DetailItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-[0.16em] text-white/35">{label}</p>
-      <p className="mt-2 text-sm text-white/78">{value}</p>
+      <p className="text-xs text-[#636963]">{label}</p>
+      <p className="mt-2 text-sm text-[#17201b]">{value}</p>
     </div>
   )
 }
@@ -422,8 +422,8 @@ function DetailItem({ label, value }: { label: string; value: string }) {
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
   return (
     <div className="grid gap-2">
-      <Label className="text-sm font-medium text-white/70">{label}</Label>
-      <Input value={value} onChange={(event) => onChange(event.target.value)} className="h-11 rounded-xl border-white/[0.08] bg-white/[0.04] text-white placeholder:text-white/25 focus-visible:ring-[#00C853]/35" />
+      <Label className="text-sm font-medium text-[#636963]">{label}</Label>
+      <Input value={value} onChange={(event) => onChange(event.target.value)} className="h-11 rounded-xl border-[#dfe2dc] bg-[#fafaf8] text-[#17201b] placeholder:text-[#636963] focus-visible:ring-[#138a3e]/35" />
     </div>
   )
 }

@@ -10,7 +10,7 @@ export function describePropertyImage(width: number, height: number) {
   const hasRecommendedResolution = Math.max(width, height) >= standards.recommendedImageLongEdge &&
     Math.min(width, height) >= standards.recommendedImageShortEdge
   const coverEligible = width > 0 && height > 0
-  const dimensions = `${width} × ${height} px · ${orientation}`
+  const dimensions = `${width} × ${height} px, ${orientation}`
   const status = !coverEligible
     ? "Não foi possível confirmar as dimensões da imagem."
     : hasRecommendedResolution

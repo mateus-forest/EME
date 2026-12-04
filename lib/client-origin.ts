@@ -4,14 +4,14 @@ export const CLIENT_ORIGIN_OPTIONS: ReadonlyArray<{ value: ClientOrigin; label: 
   { value: "manual", label: "Manual" },
   { value: "catalog", label: "Catálogo" },
   { value: "marketplace", label: "Marketplace" },
-  { value: "cos", label: "COS" },
+  { value: "cos", label: "Dot" },
 ]
 
 const CLIENT_ORIGIN_LABELS: Record<ClientOrigin, string> = {
   manual: "Manual",
   catalog: "Catálogo",
   marketplace: "Marketplace",
-  cos: "COS",
+  cos: "Dot",
 }
 
 function searchableSource(value: unknown) {

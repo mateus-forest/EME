@@ -44,15 +44,15 @@ export function CosOptionButtons({ options, disabled, onSelect }: CosOptionButto
           variant="ghost"
           onClick={() => onSelect(option)}
           disabled={disabled}
-          className="h-auto justify-between rounded-[1rem] border border-black/[0.08] bg-white px-3.5 py-3 text-left text-xs text-[#111111] hover:bg-white disabled:opacity-60"
+          className="h-auto justify-between rounded-[12px] border border-black/[0.08] bg-white px-3.5 py-3 text-left text-[13px] text-[#17201b] hover:bg-white disabled:opacity-60"
         >
           <span className="min-w-0">
-            <span className="block truncate text-[12px] font-medium text-[#111111]">{option.label}</span>
+            <span className="block truncate text-[13px] font-medium text-[#17201b]">{option.label}</span>
             {option.description ? (
-              <span className="mt-1 block whitespace-normal text-[11px] leading-5 text-[#7B8491]">{option.description}</span>
+              <span className="mt-1 block whitespace-normal text-[13px] leading-5 text-[#636963]">{option.description}</span>
             ) : null}
           </span>
-          <ChevronRight className="ml-3 size-4 shrink-0 text-[#9aa4b2]" />
+          <ChevronRight className="ml-3 size-4 shrink-0 text-[#636963]" />
         </Button>
       ))}
     </div>
@@ -79,10 +79,10 @@ export function CosMessageAttachments({ attachments, inverted = false }: CosMess
       {attachments.map((attachment) => (
         <div
           key={attachment.id}
-          className={`inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1.5 text-xs ${
+          className={`inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] ${
             inverted
               ? "border-white/18 bg-white/10 text-white/90"
-              : "border-black/[0.06] bg-white text-[#5f6b7a]"
+              : "border-black/[0.06] bg-white text-[#636963]"
           }`}
         >
           <AttachmentIcon category={attachment.category} />
@@ -100,7 +100,7 @@ export function CosConversationMessageBody({ item }: { item: CosConversationItem
   return (
     <div className="space-y-3">
       {interactionLabel ? (
-        <span className="inline-flex rounded-full border border-black/[0.06] bg-black/[0.03] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#7b8491]">
+        <span className="inline-flex rounded-full border border-black/[0.06] bg-black/[0.03] px-2.5 py-1 text-[13px] font-medium text-[#636963]">
           {interactionLabel}
         </span>
       ) : null}
@@ -110,7 +110,7 @@ export function CosConversationMessageBody({ item }: { item: CosConversationItem
           {structuredList.intro ? <p className="whitespace-pre-wrap break-words">{structuredList.intro}</p> : null}
           <div className="grid gap-2">
             {structuredList.items.map((entry) => (
-              <div key={entry} className="rounded-[1rem] border border-black/[0.06] bg-white/70 px-3.5 py-3">
+              <div key={entry} className="rounded-[12px] border border-black/[0.06] bg-white px-3.5 py-3">
                 <p className="text-[13px] leading-6 text-[#334155]">{entry}</p>
               </div>
             ))}
@@ -147,7 +147,7 @@ export function CosPendingAction({ item, pendingConfirmation, isSending, onConfi
         type="button"
         onClick={onConfirm}
         disabled={isSending}
-        className="h-9 rounded-full bg-[#111111] px-4 text-xs font-semibold text-white hover:bg-[#050505] disabled:opacity-60"
+        className="h-9 rounded-full bg-[#17201b] px-4 text-[13px] font-semibold text-white hover:bg-[#17201b] disabled:opacity-60"
       >
         {pendingConfirmation?.confirmLabel ?? "Confirmar"}
       </Button>
@@ -156,7 +156,7 @@ export function CosPendingAction({ item, pendingConfirmation, isSending, onConfi
         variant="ghost"
         onClick={onCancel}
         disabled={isSending}
-        className="h-9 rounded-full border border-black/[0.08] px-4 text-xs text-[#4B5563] hover:bg-white"
+        className="h-9 rounded-full border border-black/[0.08] px-4 text-[13px] text-[#636963] hover:bg-white"
       >
         {pendingConfirmation?.cancelLabel ?? "Cancelar"}
       </Button>

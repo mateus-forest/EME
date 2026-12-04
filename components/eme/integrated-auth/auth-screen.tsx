@@ -30,24 +30,18 @@ function AuthFrame({ page, children, loading = false }: { page: AuthPage; childr
         <aside className="auth-story" aria-label="Seu negócio no EME">
           <Brand />
           <div className="story-copy">
-            <p className="eyebrow">ECOSSISTEMA DO CORRETOR DE IMÓVEIS</p>
-            <h2>{signup ? <>Uma estrutura à altura<br /><em>do seu próximo passo.</em></> : <>Tudo no seu lugar.<br /><em>Você em movimento.</em></>}</h2>
-            <p>{signup ? "Clientes, imóveis e negociações conectados. Mais clareza para cuidar do seu negócio." : "Sua carteira, suas conversas e seus próximos negócios. O seu dia começa com clareza."}</p>
+            <h2>{signup ? "Uma estrutura à altura do seu próximo passo." : "Tudo no seu lugar. Você em movimento."}</h2>
+            <p>{signup ? "Clientes, imóveis e negociações no mesmo lugar, com o seu nome na frente." : "Sua carteira, suas conversas e seus próximos negócios. O dia começa por aqui."}</p>
           </div>
-          <div className="catalog-stack" aria-label="Exemplo de apresentação de imóvel">
-            <div className="catalog-paper">
-              <div className="paper-top"><strong>SEU CATÁLOGO</strong><span>FEITO PARA CONECTAR</span></div>
-              <img src="/auth-2026/assets/apartamento.png" alt="Apartamento com varanda e luz natural" width={1536} height={1024} />
-              <div className="paper-caption"><strong>Um novo endereço.<br />Novas possibilidades.</strong><p>Apartamento com varanda · Imóvel de exemplo</p></div>
-              <div className="paper-footer"><span className="paper-seal" aria-hidden="true">✓</span><span>Seu nome. Sua identidade. Seu negócio.</span></div>
-            </div>
-          </div>
-          <p className="story-foot">SEU TEMPO. SEU NOME. SEU NEGÓCIO.</p>
+          <figure className="story-photo">
+            <img src="/auth-2026/assets/apartamento.png" alt="Apartamento com varanda e luz natural" width={1536} height={1024} />
+            <figcaption>Apartamento com varanda, imóvel de exemplo do catálogo</figcaption>
+          </figure>
         </aside>
         <section className={`auth-panel${signup ? " signup-panel" : ""}`} aria-labelledby="form-title">
-          <header className="panel-top"><div className="mobile-brand"><Brand /></div><Link className="back-link" href="/"><span aria-hidden="true">←</span> Voltar ao início</Link></header>
+          <header className="panel-top"><div className="mobile-brand"><Brand /></div><Link className="back-link" href="/">Voltar ao início</Link></header>
           <div className="auth-main" inert={!ready && !loading}>{children}</div>
-          <footer className="auth-footer">EME · Seu negócio, com estrutura.</footer>
+          <footer className="auth-footer">EME, o escritório do corretor de imóveis.</footer>
         </section>
       </main>
     </div>
@@ -61,9 +55,8 @@ function Brand() {
 export function AuthLoadingScreen({ mode }: { mode: AuthMode }) {
   return <AuthFrame page={mode === "login" ? "login" : "cadastro"} loading>
     <div className="auth-heading">
-      <p className="eyebrow">SEU ESPAÇO NO EME</p>
       <h1 id="form-title">{mode === "login" ? "Bom ter você de volta." : "Seu próximo passo começa aqui."}</h1>
-      <p role="status">Carregando formulário...</p>
+      <p role="status">Carregando o formulário</p>
     </div>
   </AuthFrame>
 }
@@ -120,7 +113,6 @@ export function IntegratedAuthScreen({ mode }: { mode: AuthMode }) {
         <Link href="/cadastro" aria-current={!form.isLogin ? "page" : undefined}>Criar conta</Link>
       </nav>
       <div className="auth-heading">
-        <p className="eyebrow">{form.isLogin ? "SEU ESPAÇO NO EME" : "UM NOVO COMEÇO"}</p>
         <h1 id="form-title" ref={headingRef} tabIndex={-1}>{form.isLogin ? "Bom ter você de volta." : step === 0 ? <>Seu próximo passo<br />começa aqui.</> : "Agora, a sua identidade."}</h1>
         <p id="form-description">{form.isLogin ? <>Entre para continuar de onde parou.<br />Seu negócio está no lugar certo.</> : step === 0 ? <>Crie sua conta e dê ao seu trabalho<br />a estrutura que ele merece. Ao clicar em Continuar, você deverá informar seu CRECI e a UF do registro.</> : "Complete seus dados profissionais para criar sua conta."}</p>
       </div>
@@ -141,7 +133,7 @@ export function IntegratedAuthScreen({ mode }: { mode: AuthMode }) {
             <PinCodeInput value={form.pin} onChange={form.setPin} autoFocus disabled={busy} className="pin-inputs" inputClassName="pin-digit" />
           </div>}
           {alert}
-          <button type="submit" className="primary-action" disabled={busy || (form.loginMethod === "pin" && form.pinAvailable && form.pin.length < 6)}><span>{busy ? "Entrando..." : "Entrar no EME"}</span><span aria-hidden="true">→</span></button>
+          <button type="submit" className="primary-action" disabled={busy || (form.loginMethod === "pin" && form.pinAvailable && form.pin.length < 6)}><span>{busy ? "Entrando..." : "Entrar no EME"}</span></button>
           {form.loginMethod === "pin" && form.biometricAvailable ? <button type="button" className="biometric-action" disabled={busy || form.isCheckingDevice} onClick={() => void form.submitBiometric()}><Fingerprint size={18} aria-hidden="true" />{form.biometricLabel}</button> : null}
         </form>
       ) : <>
@@ -158,7 +150,7 @@ export function IntegratedAuthScreen({ mode }: { mode: AuthMode }) {
             <AuthField id="confirm-password" label="Confirmar senha" type="password" autoComplete="new-password" placeholder="Repita sua senha" value={form.confirmPassword} onChange={event => form.setConfirmPassword(event.target.value)} onKeyUp={event => setCapsLock(event.getModifierState("CapsLock"))} onBlur={() => setCapsLock(false)} />
             <p className="field-hint caps-warning" hidden={!capsLock}>Caps Lock está ativado.</p>
             {step === 0 ? alert : null}
-            <button className="primary-action" type={step === 0 ? "submit" : "button"} disabled={busy}><span>Continuar</span><span aria-hidden="true">→</span></button>
+            <button className="primary-action" type={step === 0 ? "submit" : "button"} disabled={busy}><span>Continuar</span></button>
           </fieldset>
           <fieldset id="professional-fields" className="step-panel" hidden={step !== 1} disabled={step !== 1 || busy}>
             <div className="profession-grid">
@@ -167,7 +159,7 @@ export function IntegratedAuthScreen({ mode }: { mode: AuthMode }) {
             </div>
             <p className="field-hint">Esses dados compõem a sua apresentação profissional. O selo de verificação depende da validação do CRECI.</p>
             {step === 1 ? alert : null}
-            <button className="primary-action" type={step === 1 ? "submit" : "button"} style={{ marginTop: 24 }} disabled={busy}><span>{busy ? "Criando conta..." : "Criar minha conta"}</span><span aria-hidden="true">→</span></button>
+            <button className="primary-action" type={step === 1 ? "submit" : "button"} style={{ marginTop: 24 }} disabled={busy}><span>{busy ? "Criando conta..." : "Criar minha conta"}</span></button>
             <button className="back-step" type="button" onClick={() => changeStep(0)} disabled={busy}>← Voltar para sua conta</button>
           </fieldset>
         </form>
@@ -179,11 +171,11 @@ export function IntegratedAuthScreen({ mode }: { mode: AuthMode }) {
 
 export function IntegratedRecoveryScreen() {
   return <AuthFrame page="recuperar-senha">
-    <div className="auth-heading"><p className="eyebrow">VAMOS AJUDAR VOCÊ</p><h1 id="form-title">Um caminho de volta.</h1><p>Recupere o acesso à sua conta.</p></div>
+    <div className="auth-heading"><h1 id="form-title">Um caminho de volta.</h1><p>Recupere o acesso à sua conta.</p></div>
     <div className="status-box pending" id="recovery-status" role="status">A recuperação de senha ainda não está disponível. Você pode voltar ao login e usar os métodos de acesso já configurados na sua conta.</div>
     <div id="recovery-form" aria-describedby="recovery-status">
       <AuthField id="recovery-email" label="E-mail da sua conta" type="email" autoComplete="email" placeholder="voce@exemplo.com" disabled aria-describedby="recovery-status" />
-      <button className="primary-action" type="button" disabled aria-describedby="recovery-status"><span>Recuperar acesso</span><span aria-hidden="true">→</span></button>
+      <button className="primary-action" type="button" disabled aria-describedby="recovery-status"><span>Recuperar acesso</span></button>
     </div>
     <p className="form-switch"><Link href="/login">← Voltar para o login</Link></p>
   </AuthFrame>

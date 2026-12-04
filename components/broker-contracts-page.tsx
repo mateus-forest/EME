@@ -193,7 +193,7 @@ function escapeHtml(value: string) {
 }
 
 function getContractHealthTone(score: number) {
-  if (score >= 70) return "bg-[#edf7ef] text-[#009b3a]"
+  if (score >= 70) return "bg-[#edf7ef] text-[#138a3e]"
   if (score >= 40) return "bg-[#fff4dc] text-[#c58917]"
   return "bg-[#fdecec] text-[#d14343]"
 }
@@ -1625,8 +1625,8 @@ function PreviewInfo({
 }) {
   return (
     <div className="min-w-0 rounded-[1.05rem] border border-black/[0.045] bg-[#fcfcfa] px-3.5 py-2">
-      <p className="text-[9px] uppercase tracking-[0.18em] text-[#8B95A1]">{label}</p>
-      <p className="mt-1.5 truncate text-[0.92rem] font-medium text-[#050505]">{value || "—"}</p>
+      <p className="text-[13px] text-[#636963]">{label}</p>
+      <p className="mt-1.5 truncate text-[0.92rem] font-medium text-[#17201b]">{value || "—"}</p>
     </div>
   )
 }
@@ -1645,7 +1645,7 @@ function CommercialDateField({
   const selectedDate = parseBrazilianDate(value)
 
   return (
-    <label className="grid gap-2 text-sm text-[#5F6B7A]">
+    <label className="grid gap-2 text-sm text-[#636963]">
       <span>{label}</span>
       <Popover>
         <div className="flex gap-2">
@@ -1656,19 +1656,19 @@ function CommercialDateField({
             placeholder={placeholder}
             autoComplete="bday"
             aria-label={label}
-            className="h-11 rounded-xl border-black/[0.08] bg-white text-[#050505]"
+            className="h-11 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
           />
           <PopoverTrigger asChild>
             <Button
               type="button"
               variant="outline"
-              className="h-11 rounded-xl border-black/[0.08] bg-white px-3 text-[#4B5563]"
+              className="h-11 rounded-xl border-black/[0.08] bg-white px-3 text-[#636963]"
             >
               <CalendarDays className="size-4" />
             </Button>
           </PopoverTrigger>
         </div>
-        <PopoverContent align="end" className="w-auto rounded-2xl border-black/[0.06] p-0">
+        <PopoverContent align="end" className="w-auto rounded-[14px] border-black/[0.06] p-0">
           <Calendar
             mode="single"
             selected={selectedDate ?? undefined}
@@ -2436,7 +2436,7 @@ export function BrokerContractsPage({
           label: "Observações",
           detail:
             selectedContract.content.attachment?.notes ||
-            "Sem observações complementares. Adicione contexto se quiser facilitar busca e uso pelo COS.",
+            "Sem observações complementares. Adicione contexto se quiser facilitar busca e uso pelo Dot.",
           done: Boolean(selectedContract.content.attachment?.notes),
         },
       ]
@@ -3068,533 +3068,384 @@ export function BrokerContractsPage({
 
   return (
     <>
-      <div className="grid gap-4">
-      <Card className="overflow-hidden rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-white">
-        <CardHeader className="border-b border-[var(--broker-border)] px-4 py-4 sm:px-5">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="space-y-1.5">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#9AA4B2]">Workspace de contratos</p>
-              <CardTitle className="flex items-center gap-2 text-[1.55rem] tracking-[-0.04em] text-[#050505]">
-                <FileSignature className="size-5 text-[#009b3a]" />
-                Contratos
-              </CardTitle>
-              <p className="text-sm text-[#6B7280]">Planeje, acompanhe e revise documentos em um único fluxo profissional.</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {onImportTemplate ? (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={onImportTemplate}
-                  className="h-10 rounded-xl border border-black/[0.06] bg-white px-3 text-[#111111] hover:bg-white"
-                >
-                  <FileUp className="size-4" />
-                  Importar modelo
-                </Button>
-              ) : null}
+      <div className="grid gap-5">
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-[2rem] font-light leading-tight tracking-[-0.02em] text-[#17201b]">Contratos</h2>
+            <p className="mt-1 text-[15px] text-[#636963]">Do rascunho à assinatura, com o cliente e o imóvel de cada negócio</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {onImportTemplate ? (
               <Button
                 type="button"
-                variant="ghost"
-                onClick={openAttachDialog}
-                className="h-10 rounded-xl border border-black/[0.06] bg-white px-3 text-[#111111] hover:bg-white"
+                variant="outline"
+                onClick={onImportTemplate}
+                className="h-11 rounded-full border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] hover:border-[#17201b] hover:bg-white"
               >
-                <Paperclip className="size-4" />
-                Anexar contrato
+                <FileUp className="size-4" aria-hidden="true" />
+                Importar modelo
               </Button>
-              <Button
-                type="button"
-                onClick={openCreateDialog}
-                className="h-10 rounded-xl bg-[#009b3a] px-3.5 text-white hover:bg-[#008633]"
-              >
-                <Plus className="size-4" />
-                Novo contrato
-              </Button>
-            </div>
-          </div>
-        </CardHeader>
-
-        <CardContent className="grid gap-3 p-4 sm:p-5">
-          <div className="grid gap-2 sm:grid-cols-3">
-            <div className="rounded-[var(--broker-radius-md)] bg-[#fbfbf8] px-3 py-2.5">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B95A1]">Rascunhos</p>
-              <p className="mt-1 text-xl font-semibold text-[#050505]">{overview.drafts}</p>
-            </div>
-            <div className="rounded-[var(--broker-radius-md)] bg-[#fbfbf8] px-3 py-2.5">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B95A1]">Em andamento</p>
-              <p className="mt-1 text-xl font-semibold text-[#050505]">{overview.awaiting}</p>
-            </div>
-            <div className="rounded-[var(--broker-radius-md)] bg-[#fbfbf8] px-3 py-2.5">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B95A1]">Assinados</p>
-              <p className="mt-1 text-xl font-semibold text-[#050505]">{overview.signed}</p>
-            </div>
-          </div>
-
-          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_220px]">
-            <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#8B95A1]" />
-              <Input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Buscar por título, cliente, imóvel ou resumo"
-                className="h-10 rounded-xl border-black/[0.06] bg-[#fbfbf8] pl-10 text-[#050505]"
-              />
-            </div>
-            <select
-              value={kindFilter}
-              onChange={(event) => setKindFilter(event.target.value as "all" | ContractType)}
-              className="h-10 rounded-xl border border-black/[0.06] bg-[#fbfbf8] px-3 text-[#050505]"
-            >
-              <option value="all">Todos os tipos</option>
-              {availableKindFilters.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-        </CardContent>
-      </Card>
-
-      {feedback ? (
-        <p className="rounded-xl border border-black/[0.06] bg-[#fbfbf8] px-4 py-3 text-sm text-[#009b3a]">
-          {feedback}
-        </p>
-      ) : null}
-
-      <div className="grid gap-3 xl:grid-cols-[19rem_minmax(0,1fr)_20rem] xl:items-start xl:gap-4">
-        <Card className="overflow-hidden rounded-[1.2rem] border-black/[0.06] bg-white">
-          <CardContent className="grid min-h-0 gap-3 p-3">
-            <div>
-              <p className="text-sm font-semibold text-[#050505]">Lista de contratos</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {contractStatusOptions.map((item) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    onClick={() => setStatus(item.value)}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
-                      status === item.value
-                        ? "border-[#009b3a]/20 bg-[#edf8f1] text-[#009b3a]"
-                        : "border-black/[0.05] bg-[#fbfbf8] text-[#5F6B7A] hover:bg-[#f6f7f4]"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {isLoading ? (
-              <div className="rounded-xl border border-black/[0.06] bg-[#fbfbf8] p-3">
-                <EmeLoading compact message="Carregando contratos..." />
-              </div>
-            ) : contractsList.length > 0 ? (
-              <div className="grid min-h-0 max-h-[calc(100vh-24rem)] gap-2 overflow-y-auto">
-                {contractsList.map((contract) => (
-                  <button
-                    key={contract.id}
-                    type="button"
-                    onClick={() => setSelectedId(contract.id)}
-                    className={`overflow-hidden rounded-xl border px-3 py-2.5 text-left transition ${
-                      selectedContract?.id === contract.id
-                        ? "border-[#009b3a]/24 bg-[#f2fbf3]"
-                        : "border-black/[0.08] bg-white hover:border-[#b7c5d2] hover:bg-[#fbfcff]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2.5">
-                      <span
-                        className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${getContractStatusTone(
-                          contract.status,
-                        )}`}
-                      >
-                        {getContractStatusLabel(contract.status)}
-                      </span>
-                      <span className="text-[10px] text-[#7a8695]">
-                        {new Intl.DateTimeFormat("pt-BR").format(new Date(contract.updatedAt))}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 line-clamp-1 text-sm font-semibold text-[#050505]">{contract.title}</p>
-                    <p className="mt-1.5 text-sm text-[#586270]">{contract.leadName || "Cliente não vinculado"}</p>
-                    <p className="text-sm text-[#586270]">{contract.propertyTitle || "Imóvel não vinculado"}</p>
-                    <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-[#8b95a4]">
-                      <span>{contract.amountLabel || "Valor pendente"}</span>
-                      <span>Modelo: {formatContractTypeLabel(contract.kind)}</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-xl border border-dashed border-black/[0.08] bg-[#fbfbf8] p-5 text-sm text-[#6B7280]">
-                Nenhum contrato encontrado. Crie o primeiro rascunho para iniciar o fluxo.
-              </div>
-            )}
+            ) : null}
             <Button
               type="button"
-              variant="ghost"
-              onClick={() => {
-                setStatus("all")
-                setKindFilter("all")
-                setQuery("")
-              }}
-              className="h-9 rounded-xl border border-black/[0.05] bg-white text-sm hover:bg-white"
+              variant="outline"
+              onClick={openAttachDialog}
+              className="h-11 rounded-full border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] hover:border-[#17201b] hover:bg-white"
             >
-              Ver todos os contratos
+              <Paperclip className="size-4" aria-hidden="true" />
+              Anexar contrato
             </Button>
-          </CardContent>
-        </Card>
+            <Button
+              type="button"
+              onClick={openCreateDialog}
+              className="h-11 rounded-full bg-[#17201b] px-5 text-[14px] font-medium text-[#f6f6f3] hover:bg-[#138a3e]"
+            >
+              <Plus className="size-4" aria-hidden="true" />
+              Novo contrato
+            </Button>
+          </div>
+        </header>
 
-        <Card className="overflow-hidden rounded-[1.2rem] border-black/[0.06] bg-white">
-          <CardContent className="grid min-h-0 gap-3 p-3 sm:p-4">
-            <div className="rounded-xl border border-black/[0.06] bg-[#fbfbf8] p-3">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <CardTitle className="text-[1.35rem] tracking-[-0.04em] text-[#050505]">
-                    {selectedContract?.title ?? "Selecione um contrato"}
-                  </CardTitle>
-                  {selectedContract ? (
-                    <p className="mt-1.5 text-sm text-[#6f7a89]">
-                      Versão {selectedContract.version} por {selectedContract.authorName} — atualizado em{" "}
-                      {formatDateTime(selectedContract.updatedAt)}
-                    </p>
-                  ) : null}
-                </div>
-                {selectedContract ? (
-                  <span
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${getContractStatusTone(
-                      selectedContract.status,
-                    )}`}
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex h-12 min-w-0 flex-[1_1_320px] items-center gap-2.5 rounded-full border border-[#c9cdc7] bg-white px-4 focus-within:border-[#17201b] sm:max-w-[460px]">
+            <Search className="size-[18px] shrink-0 text-[#636963]" aria-hidden="true" />
+            <span className="sr-only">Buscar contratos</span>
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Buscar por título, cliente ou imóvel"
+              className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-[#17201b] outline-none placeholder:text-[#636963]"
+            />
+          </label>
+          <select
+            aria-label="Tipo de contrato"
+            value={kindFilter}
+            onChange={(event) => setKindFilter(event.target.value as "all" | ContractType)}
+            className="h-12 rounded-full border border-[#c9cdc7] bg-white px-4 text-[15px] font-medium text-[#17201b]"
+          >
+            <option value="all">Todos os tipos</option>
+            {availableKindFilters.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Situação do contrato">
+          {contractStatusOptions.map((item) => {
+            const count =
+              item.value === "draft" ? overview.drafts : item.value === "awaiting_signature" ? overview.awaiting : item.value === "signed" ? overview.signed : null
+            return (
+              <button
+                key={item.value}
+                type="button"
+                aria-pressed={status === item.value}
+                onClick={() => setStatus(item.value)}
+                className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-colors ${
+                  status === item.value
+                    ? "border-[#17201b] bg-[#17201b] text-[#f6f6f3]"
+                    : "border-[#c9cdc7] text-[#17201b] hover:border-[#17201b]"
+                }`}
+              >
+                {item.label}
+                {count !== null ? (
+                  <span className={`tabular-nums ${status === item.value ? "text-[#f6f6f3]/75" : "text-[#636963]"}`}>{count}</span>
+                ) : null}
+              </button>
+            )
+          })}
+        </div>
+
+        {feedback ? (
+          <p role="status" className="text-[15px] text-[#17201b]">
+            {feedback}
+          </p>
+        ) : null}
+
+        <div className="grid gap-4 xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-start">
+          <section aria-label="Lista de contratos" className="overflow-hidden rounded-[14px] border border-[#dfe2dc] bg-white">
+            {isLoading ? (
+              <div className="p-4">
+                <EmeLoading compact message="Carregando contratos" />
+              </div>
+            ) : contractsList.length > 0 ? (
+              <ul className="max-h-[calc(100vh-18rem)] overflow-y-auto">
+                {contractsList.map((contract) => {
+                  const isSelected = selectedContract?.id === contract.id
+                  return (
+                    <li key={contract.id} className="border-b border-[#e8ebe6] last:border-b-0">
+                      <button
+                        type="button"
+                        aria-current={isSelected ? "true" : undefined}
+                        onClick={() => setSelectedId(contract.id)}
+                        className={`relative block w-full px-4 py-4 text-left transition-colors ${
+                          isSelected ? "bg-[#f3f5f1] before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-[#17201b]" : "hover:bg-[#fafaf8]"
+                        }`}
+                      >
+                        <span className="block truncate text-[15px] font-medium text-[#17201b]">{contract.title}</span>
+                        <span className="mt-0.5 block truncate text-[14px] text-[#636963]">
+                          {[contract.leadName || "Sem cliente", contract.propertyTitle || "Sem imóvel"].join(", ")}
+                        </span>
+                        <span className="mt-2 flex items-center justify-between gap-3 text-[13px] text-[#636963]">
+                          <ContractStatusDot status={contract.status} />
+                          <span className="tabular-nums">{new Intl.DateTimeFormat("pt-BR").format(new Date(contract.updatedAt))}</span>
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : (
+              <div className="px-5 py-10 text-center">
+                <p className="text-[17px] font-medium text-[#17201b]">
+                  {query || status !== "all" || kindFilter !== "all" ? "Nenhum contrato com esses filtros" : "Nenhum contrato ainda"}
+                </p>
+                <p className="mt-1.5 text-[15px] text-[#636963]">
+                  {query || status !== "all" || kindFilter !== "all"
+                    ? "Limpe a busca ou escolha outra situação."
+                    : "Crie o primeiro a partir de um modelo ou anexe um contrato que já existe."}
+                </p>
+                {query || status !== "all" || kindFilter !== "all" ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStatus("all")
+                      setKindFilter("all")
+                      setQuery("")
+                    }}
+                    className="mt-4 inline-flex h-11 items-center rounded-full border border-[#c9cdc7] px-4 text-[14px] font-medium text-[#17201b] hover:border-[#17201b]"
                   >
-                    {getContractStatusLabel(selectedContract.status)}
-                  </span>
+                    Limpar filtros
+                  </button>
                 ) : null}
               </div>
+            )}
+          </section>
 
-              <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
-                <PreviewInfo label="Cliente" value={selectedContract?.leadName || "—"} />
-                <PreviewInfo label="Imóvel" value={selectedContract?.propertyTitle || "—"} />
-                <PreviewInfo label="Modelo" value={selectedContract?.kind || "—"} />
-                <PreviewInfo label="Valor" value={selectedContract?.amountLabel || "—"} />
-                <PreviewInfo
-                  label="Status"
-                  value={selectedContract ? getContractStatusLabel(selectedContract.status) : "—"}
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              {selectedContract ? (
-                <>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Button
-                      type="button"
-                      onClick={() => openEditDialog(selectedContract)}
-                      className="h-10 rounded-xl bg-[#009b3a] px-3.5 text-white hover:bg-[#008633]"
-                    >
-                      <PencilLine className="size-4" />
-                      Preencher contrato
-                    </Button>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button type="button" variant="ghost" className="h-10 rounded-xl border border-black/[0.08] bg-white px-3">
-                          <Menu className="size-4" />
-                          Mais ações
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-56 rounded-xl border-black/[0.06] p-1">
-                        <div className="grid gap-1">
-                          <button
-                            type="button"
-                            onClick={() => void duplicateContract(selectedContract.id)}
-                            className="rounded-lg px-3 py-2 text-left text-sm text-[#111111] hover:bg-[#f4f5f6]"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              <CopyPlus className="size-4" />
-                              Duplicar
-                            </span>
-                          </button>
-                          {selectedContractIsExternal ? (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                openAttachedContract()
-                              }}
-                              className="rounded-lg px-3 py-2 text-left text-sm text-[#111111] hover:bg-[#f4f5f6]"
-                            >
-                              <span className="inline-flex items-center gap-2">
-                                <ExternalLink className="size-4" />
-                                Abrir arquivo
-                              </span>
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => void updateContractStatus("awaiting_signature")}
-                              className="rounded-lg px-3 py-2 text-left text-sm text-[#111111] hover:bg-[#f4f5f6]"
-                            >
-                              <span className="inline-flex items-center gap-2">
-                                <Send className="size-4" />
-                                Enviar para assinatura
-                              </span>
-                            </button>
-                          )}
-                          {!selectedContractIsExternal ? (
-                            <button
-                              type="button"
-                              onClick={() => void updateContractStatus("signed")}
-                              className="rounded-lg px-3 py-2 text-left text-sm text-[#111111] hover:bg-[#f4f5f6]"
-                            >
-                              <span className="inline-flex items-center gap-2">
-                                <CheckCheck className="size-4" />
-                                Marcar como assinado
-                              </span>
-                            </button>
-                          ) : null}
-                          <button
-                            type="button"
-                            onClick={() => void updateContractStatus("cancelled")}
-                            className="rounded-lg px-3 py-2 text-left text-sm text-[#D14343] hover:bg-[#fff1f0]"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              <XCircle className="size-4" />
-                              Cancelar
-                            </span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => void deleteContract(selectedContract.id)}
-                            className="rounded-lg px-3 py-2 text-left text-sm text-[#D14343] hover:bg-[#fff1f0]"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              <Trash2 className="size-4" />
-                              Excluir
-                            </span>
-                          </button>
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    onClick={exportPdf}
-                    className="h-10 rounded-xl border border-black/[0.08] bg-white px-3.5 text-[#050505]"
-                  >
-                    <Download className="size-4" />
-                    {selectedContractIsExternal ? "Abrir anexo" : "Gerar PDF"}
-                  </Button>
-                </>
-              ) : null}
-            </div>
-
-            <div className="grid gap-2 rounded-xl border border-black/[0.08] bg-[#fbfbf8] p-2.5 sm:p-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewScale((current) => Math.max(60, current - 10))}
-                    className="rounded-md border border-black/[0.06] p-1.5 hover:bg-[#f4f5f6]"
-                    aria-label="Diminuir zoom"
-                  >
-                    <Minus className="size-4" />
-                  </button>
-                  <span className="min-w-12 text-center text-sm font-medium text-[#111111]">{previewScale}%</span>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewScale((current) => Math.min(180, current + 10))}
-                    className="rounded-md border border-black/[0.06] p-1.5 hover:bg-[#f4f5f6]"
-                    aria-label="Aumentar zoom"
-                  >
-                    <Plus className="size-4" />
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-2 rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewPage((current) => Math.max(1, current - 1))}
-                    disabled={previewPage <= 1}
-                    className="rounded-md border border-black/[0.06] p-1.5 disabled:opacity-40"
-                    aria-label="Página anterior"
-                  >
-                    <ChevronLeft className="size-4" />
-                  </button>
-                  <span className="min-w-24 text-center text-xs text-[#5f6b7a]">Página {previewPage} de 1</span>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewPage((current) => current + 1)}
-                    disabled={previewPage >= 1}
-                    className="rounded-md border border-black/[0.06] p-1.5 disabled:opacity-40"
-                    aria-label="Próxima página"
-                  >
-                    <ChevronRight className="size-4" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative h-[calc(100vh-34rem)] overflow-y-auto rounded-lg bg-[#eceff4] p-3">
-                {selectedContract ? (
-                  <div className="flex justify-center">
-                    <div
-                      className="origin-top"
-                      style={{ transform: `scale(${previewScale / 100})`, width: `${100 / (previewScale / 100)}%` }}
-                    >
-                      <div className="mx-auto w-[794px] overflow-hidden rounded-lg border border-black/[0.06] bg-white shadow-[0_16px_34px_rgba(15,23,42,0.08)]">
-                        {selectedContractIsExternal && selectedContract.content.attachment?.mimeType === "application/pdf" ? (
-                          <iframe
-                            title={`Preview de ${selectedContract.title}`}
-                            src={buildAttachedContractRoute(selectedContract.id)}
-                            className="h-[1123px] w-full"
-                          />
-                        ) : (
-                          <iframe
-                            title={`Preview de ${selectedContract.title}`}
-                            srcDoc={buildContractExportHtml({
-                              contract: selectedContract,
-                              property: selectedContractProperty,
-                              lead: selectedContractLead,
-                              broker: brokerProfile,
-                            })}
-                            className="h-[1123px] w-full"
-                          />
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="grid h-full place-items-center rounded-lg border border-black/[0.06] bg-white p-6 text-sm text-[#6B7280]">
-                    Selecione um contrato para abrir o documento no preview.
-                  </div>
-                )}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="overflow-hidden rounded-[1.2rem] border-black/[0.06] bg-white">
-          <CardContent className="grid min-h-0 gap-3 p-3">
+          <section aria-label="Contrato selecionado" className="min-w-0 overflow-hidden rounded-[14px] border border-[#dfe2dc] bg-white">
             {selectedContract ? (
-              <div className="grid gap-3">
-                <section className="rounded-xl border border-black/[0.06] bg-[#fbfbf8] p-3">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#8B95A1]">Revisão operacional</p>
-                  <h3 className="mt-2 text-[1.15rem] font-semibold text-[#050505]">Prontidão do fluxo</h3>
-                  <p className="mt-1.5 text-sm text-[#667085]">{contractHealthIndicators.length} indicadores monitorados</p>
-                  <div className="mt-2 rounded-lg bg-white px-3 py-2">
-                    <p className="text-[2rem] font-semibold text-[#050505] leading-none">{contractHealthScore}%</p>
-                    <div className="mt-2 h-2 rounded-full bg-black/[0.08]">
-                      <div className="h-full rounded-full bg-[#009b3a]" style={{ width: `${contractHealthScore}%` }} />
+              <>
+                <div className="border-b border-[#e8ebe6] p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <ContractStatusDot status={selectedContract.status} />
+                      <h3 className="mt-2 text-[1.5rem] font-light leading-tight tracking-[-0.02em] text-[#17201b]">{selectedContract.title}</h3>
+                      <p className="mt-1 text-[14px] text-[#636963]">
+                        Versão {selectedContract.version}, {selectedContract.authorName}, atualizado em {formatDateTime(selectedContract.updatedAt)}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        type="button"
+                        onClick={() => openEditDialog(selectedContract)}
+                        className="h-11 rounded-full bg-[#17201b] px-5 text-[14px] font-medium text-[#f6f6f3] hover:bg-[#138a3e]"
+                      >
+                        <PencilLine className="size-4" aria-hidden="true" />
+                        Preencher contrato
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={exportPdf}
+                        className="h-11 rounded-full border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] hover:border-[#17201b] hover:bg-white"
+                      >
+                        <Download className="size-4" aria-hidden="true" />
+                        {selectedContractIsExternal ? "Abrir anexo" : "Gerar PDF"}
+                      </Button>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            className="h-11 rounded-full border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] hover:border-[#17201b] hover:bg-white"
+                          >
+                            <Menu className="size-4" aria-hidden="true" />
+                            Mais ações
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent align="end" className="w-60 rounded-[12px] border-[#dfe2dc] p-1.5">
+                          <div className="grid">
+                            <button type="button" onClick={() => void duplicateContract(selectedContract.id)} className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-left text-[14px] text-[#17201b] hover:bg-[#fafaf8]">
+                              <CopyPlus className="size-4 text-[#636963]" aria-hidden="true" />
+                              Duplicar
+                            </button>
+                            {selectedContractIsExternal ? (
+                              <button type="button" onClick={() => openAttachedContract()} className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-left text-[14px] text-[#17201b] hover:bg-[#fafaf8]">
+                                <ExternalLink className="size-4 text-[#636963]" aria-hidden="true" />
+                                Abrir arquivo
+                              </button>
+                            ) : (
+                              <button type="button" onClick={() => void updateContractStatus("awaiting_signature")} className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-left text-[14px] text-[#17201b] hover:bg-[#fafaf8]">
+                                <Send className="size-4 text-[#636963]" aria-hidden="true" />
+                                Enviar para assinatura
+                              </button>
+                            )}
+                            {!selectedContractIsExternal ? (
+                              <button type="button" onClick={() => void updateContractStatus("signed")} className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-left text-[14px] text-[#17201b] hover:bg-[#fafaf8]">
+                                <CheckCheck className="size-4 text-[#636963]" aria-hidden="true" />
+                                Marcar como assinado
+                              </button>
+                            ) : null}
+                            <div className="my-1 h-px bg-[#e8ebe6]" />
+                            <button type="button" onClick={() => void updateContractStatus("cancelled")} className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-left text-[14px] text-[#b42318] hover:bg-[#fff1f0]">
+                              <XCircle className="size-4" aria-hidden="true" />
+                              Cancelar contrato
+                            </button>
+                            <button type="button" onClick={() => void deleteContract(selectedContract.id)} className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-left text-[14px] text-[#b42318] hover:bg-[#fff1f0]">
+                              <Trash2 className="size-4" aria-hidden="true" />
+                              Excluir contrato
+                            </button>
+                          </div>
+                        </PopoverContent>
+                      </Popover>
                     </div>
                   </div>
-                </section>
 
-                <section className="rounded-xl border border-black/[0.06] bg-[#fbfbf8] p-3">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#8B95A1]">Pendências</p>
-                    <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#c58917]">
-                      {contractPendingHighlights.length} {contractPendingHighlights.length === 1 ? "pendência" : "pendências"}
-                    </span>
-                  </div>
-                  <div className="mt-2 grid gap-1.5">
-                    {contractPendingHighlights.length > 0 ? (
-                      contractPendingHighlights.map((item) => (
-                        <p key={item} className="rounded-lg bg-white px-3 py-2 text-[12px] text-[#5F6B7A]">
-                          {item}
-                        </p>
-                      ))
-                    ) : (
-                      <p className="rounded-lg bg-white px-3 py-2 text-sm text-[#5F6B7A]">Sem pendências no momento.</p>
-                    )}
-                  </div>
-                </section>
-
-                <section className="rounded-xl border border-black/[0.06] bg-[#fbfbf8] p-3">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#8B95A1]">Validações</p>
-                  <h3 className="mt-2 text-sm font-semibold text-[#050505]">Checklist de publicação</h3>
-                  <div className="mt-2 grid gap-1.5">
-                    {contractValidationItems.map((item) => (
-                      <div key={item.label} className="rounded-lg bg-white px-3 py-2">
-                        <div className="flex items-start gap-2">
-                          {item.done ? (
-                            <CheckCircle2 className="mt-0.5 size-4 text-[#009b3a]" />
-                          ) : (
-                            <AlertCircle className="mt-0.5 size-4 text-[#c58917]" />
-                          )}
-                          <div>
-                            <p className="text-[12px] font-medium text-[#050505]">{item.label}</p>
-                            <p className="mt-1 text-xs leading-5 text-[#6B7280]">{item.detail}</p>
-                          </div>
-                        </div>
+                  <dl className="mt-5 grid gap-x-6 gap-y-3 text-[14px] sm:grid-cols-2 lg:grid-cols-4">
+                    {[
+                      ["Cliente", selectedContract.leadName || "Não vinculado"],
+                      ["Imóvel", selectedContract.propertyTitle || "Não vinculado"],
+                      ["Modelo", formatContractTypeLabel(selectedContract.kind)],
+                      ["Valor", selectedContract.amountLabel || "A definir"],
+                    ].map(([label, value]) => (
+                      <div key={label} className="min-w-0">
+                        <dt className="text-[#636963]">{label}</dt>
+                        <dd className="mt-0.5 truncate font-medium text-[#17201b]">{value}</dd>
                       </div>
                     ))}
-                  </div>
-                </section>
+                  </dl>
 
-                <section className="rounded-xl border border-black/[0.06] bg-[#fbfbf8] p-3">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#8B95A1]">Notas</p>
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[#009b3a]">
-                      {selectedContract.content.reviewNotes.length || 0} nota
-                      {selectedContract.content.reviewNotes.length === 1 ? "" : "s"}
-                    </span>
-                  </div>
-                  <div className="mt-2 grid gap-1.5">
-                    {selectedContract.content.reviewNotes.length > 0 ? (
-                      selectedContract.content.reviewNotes.slice(0, 6).map((item) => (
-                        <p key={item} className="rounded-lg bg-white px-3 py-2 text-xs text-[#4B5563]">
-                          {item}
-                        </p>
-                      ))
-                    ) : (
-                      <p className="rounded-lg bg-white px-3 py-2 text-xs text-[#6B7280]">Sem notas operacionais registradas.</p>
-                    )}
-                  </div>
-                </section>
+                  <details className="group mt-5 rounded-[12px] border border-[#e8ebe6]">
+                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[14px]">
+                      <span className="font-medium text-[#17201b]">
+                        Prontidão {contractHealthScore}%
+                        <span className="ml-2 font-normal text-[#636963]">
+                          {contractPendingHighlights.length > 0
+                            ? `${contractPendingHighlights.length} ${contractPendingHighlights.length === 1 ? "pendência" : "pendências"}`
+                            : "sem pendências"}
+                        </span>
+                      </span>
+                      <span className="text-[#636963] group-open:hidden">Ver detalhes</span>
+                      <span className="hidden text-[#636963] group-open:inline">Ocultar</span>
+                    </summary>
+                    <div className="grid gap-4 border-t border-[#e8ebe6] px-4 py-4">
+                      <div className="h-1 overflow-hidden rounded-full bg-[#eef0ec]" aria-hidden="true">
+                        <div className="h-full rounded-full bg-[#138a3e]" style={{ width: `${contractHealthScore}%` }} />
+                      </div>
+                      <ul className="grid gap-2">
+                        {contractValidationItems.map((item) => (
+                          <li key={item.label} className="flex items-start gap-2.5 text-[14px]">
+                            {item.done ? (
+                              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#138a3e]" aria-label="Feito" />
+                            ) : (
+                              <AlertCircle className="mt-0.5 size-4 shrink-0 text-[#b5832f]" aria-label="Pendente" />
+                            )}
+                            <span>
+                              <span className="font-medium text-[#17201b]">{item.label}</span>
+                              <span className="block text-[#636963]">{item.detail}</span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      {selectedContract.content.reviewNotes.length > 0 ? (
+                        <div>
+                          <p className="text-[14px] font-medium text-[#17201b]">Notas</p>
+                          <ul className="mt-1.5 grid gap-1 text-[14px] text-[#636963]">
+                            {selectedContract.content.reviewNotes.slice(0, 6).map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+                    </div>
+                  </details>
+                </div>
 
-                <Button
-                  type="button"
-                  variant="ghost"
-                  className="h-10 rounded-xl border border-black/[0.05] bg-white px-3 text-[#111111] hover:bg-white"
-                >
-                  <Sparkles className="size-4" />
-                  Perguntar ao COS
-                </Button>
-              </div>
+                <div className="bg-[#eef0ec] p-3 sm:p-4">
+                  <div className="mb-3 flex items-center justify-end gap-1">
+                    <span className="mr-2 text-[13px] text-[#636963]">Tamanho</span>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewScale((current) => Math.max(60, current - 10))}
+                      className="grid size-11 place-items-center rounded-full border border-[#c9cdc7] bg-white text-[#17201b] hover:border-[#17201b]"
+                      aria-label="Diminuir zoom"
+                    >
+                      <Minus className="size-4" aria-hidden="true" />
+                    </button>
+                    <span className="min-w-14 text-center text-[14px] font-medium tabular-nums text-[#17201b]">{previewScale}%</span>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewScale((current) => Math.min(180, current + 10))}
+                      className="grid size-11 place-items-center rounded-full border border-[#c9cdc7] bg-white text-[#17201b] hover:border-[#17201b]"
+                      aria-label="Aumentar zoom"
+                    >
+                      <Plus className="size-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="h-[calc(100vh-22rem)] min-h-[420px] overflow-y-auto">
+                    <div className="flex justify-center">
+                      <div className="origin-top" style={{ transform: `scale(${previewScale / 100})`, width: `${100 / (previewScale / 100)}%` }}>
+                        <div className="mx-auto w-[794px] overflow-hidden rounded-[4px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+                          {selectedContractIsExternal && selectedContract.content.attachment?.mimeType === "application/pdf" ? (
+                            <iframe title={`Preview de ${selectedContract.title}`} src={buildAttachedContractRoute(selectedContract.id)} className="h-[1123px] w-full" />
+                          ) : (
+                            <iframe
+                              title={`Preview de ${selectedContract.title}`}
+                              srcDoc={buildContractExportHtml({
+                                contract: selectedContract,
+                                property: selectedContractProperty,
+                                lead: selectedContractLead,
+                                broker: brokerProfile,
+                              })}
+                              className="h-[1123px] w-full"
+                            />
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </>
             ) : (
-              <div className="rounded-xl border border-dashed border-black/[0.08] bg-[#fbfbf8] p-5 text-sm text-[#6B7280]">
-                Selecione um contrato para ver o painel de prontidão operacional.
+              <div className="grid min-h-[360px] place-items-center px-6 py-12 text-center">
+                <div>
+                  <p className="text-[17px] font-medium text-[#17201b]">Escolha um contrato na lista</p>
+                  <p className="mt-1.5 text-[15px] text-[#636963]">O documento aparece aqui, pronto para preencher, gerar o PDF ou enviar para assinatura.</p>
+                </div>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </section>
+        </div>
       </div>
-    </div>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="max-h-[94vh] max-w-[calc(100%-2rem)] sm:max-w-[96vw] overflow-y-auto rounded-[2rem] border-black/[0.06] bg-[#f7f7f3] p-0">
+        <DialogContent className="max-h-[94vh] max-w-[calc(100%-2rem)] sm:max-w-[96vw] overflow-y-auto rounded-[14px] border-black/[0.06] bg-[#f7f7f3] p-0">
           <DialogHeader className="border-b border-black/[0.06] px-6 py-5">
-            <DialogTitle className="flex items-center gap-2 text-xl text-[#050505]">
-              <FilePenLine className="size-5 text-[#009b3a]" />
+            <DialogTitle className="flex items-center gap-2 text-xl text-[#17201b]">
+              <FilePenLine className="size-5 text-[#138a3e]" />
               {editingId ? "Editor de contrato" : "Novo contrato"}
             </DialogTitle>
-            <DialogDescription className="text-[#6B7280]">
+            <DialogDescription className="text-[#636963]">
               O EME preenche o que já conhece, organiza as pendências e mantém o documento sincronizado com o preview em tempo real.
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid gap-5 px-5 py-5 xl:grid-cols-[320px_minmax(0,1fr)_300px]">
             <div className="grid content-start gap-4">
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-white p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-white p-5">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-semibold text-[#050505]">Propriedades do contrato</p>
-                    <p className="text-sm text-[#6B7280]">O contrato consome dados do cliente, do imóvel e do corretor.</p>
+                    <p className="text-sm font-semibold text-[#17201b]">Propriedades do contrato</p>
+                    <p className="text-sm text-[#636963]">O contrato consome dados do cliente, do imóvel e do corretor.</p>
                   </div>
-                  <span className="rounded-full border border-black/[0.06] bg-[#fbfbf8] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[#8B95A1]">
+                  <span className="rounded-full border border-black/[0.06] bg-[#fafaf8] px-3 py-1 text-[13px] text-[#636963]">
                     Editor
                   </span>
                 </div>
 
                 <div className="grid gap-3">
-                  <label className="grid gap-2 text-sm text-[#5F6B7A]">
+                  <label className="grid gap-2 text-sm text-[#636963]">
                     <span>Título</span>
                     <Input
                       value={draft.title}
@@ -3603,16 +3454,16 @@ export function BrokerContractsPage({
                         updateDraftField("title", event.target.value)
                       }}
                       placeholder="Título da negociação"
-                      className="h-11 rounded-xl border-black/[0.08] bg-white text-[#050505]"
+                      className="h-11 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
                     />
                   </label>
 
-                  <label className="grid gap-2 text-sm text-[#5F6B7A]">
+                  <label className="grid gap-2 text-sm text-[#636963]">
                     Modelo
                     <select
                       value={draft.kind}
                       onChange={(event) => updateDraftField("kind", event.target.value as ContractType)}
-                      className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#050505]"
+                      className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#17201b]"
                     >
                       {creatableContractTypeOptions.map((option) => (
                         <option key={option} value={option}>
@@ -3622,12 +3473,12 @@ export function BrokerContractsPage({
                     </select>
                   </label>
 
-                  <label className="grid gap-2 text-sm text-[#5F6B7A]">
+                  <label className="grid gap-2 text-sm text-[#636963]">
                     Cliente
                     <select
                       value={draft.leadId}
                       onChange={(event) => updateDraftField("leadId", event.target.value)}
-                      className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#050505]"
+                      className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#17201b]"
                     >
                       <option value="">Selecione um cliente</option>
                       {leads.map((lead) => (
@@ -3638,7 +3489,7 @@ export function BrokerContractsPage({
                     </select>
                   </label>
 
-                  <label className="grid gap-2 text-sm text-[#5F6B7A]">
+                  <label className="grid gap-2 text-sm text-[#636963]">
                     Imóvel
                     <select
                       value={draft.propertyId}
@@ -3646,7 +3497,7 @@ export function BrokerContractsPage({
                         setAmountCustomized(false)
                         updateDraftField("propertyId", event.target.value)
                       }}
-                      className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#050505]"
+                      className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#17201b]"
                     >
                       <option value="">Selecione um imóvel</option>
                       {properties.map((property) => (
@@ -3657,12 +3508,12 @@ export function BrokerContractsPage({
                     </select>
                   </label>
 
-                  <label className="grid gap-2 text-sm text-[#5F6B7A]">
+                  <label className="grid gap-2 text-sm text-[#636963]">
                     Status
                     <select
                       value={draft.status ?? "draft"}
                       onChange={(event) => updateDraftField("status", event.target.value as ContractStatus)}
-                      className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#050505]"
+                      className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#17201b]"
                     >
                       {statusActions.map((item) => (
                         <option key={item} value={item}>
@@ -3674,10 +3525,10 @@ export function BrokerContractsPage({
                 </div>
               </section>
 
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-white p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-white p-5">
                 <div>
-                  <p className="text-sm font-semibold text-[#050505]">Condições comerciais</p>
-                  <p className="text-sm text-[#6B7280]">
+                  <p className="text-sm font-semibold text-[#17201b]">Condições comerciais</p>
+                  <p className="text-sm text-[#636963]">
                     Somente os dados especificos desta negociação ficam no contrato. O restante vem das entidades.
                   </p>
                 </div>
@@ -3688,7 +3539,7 @@ export function BrokerContractsPage({
 
                     if (field.type === "currency") {
                       return (
-                        <label key={field.id} className="grid gap-2 text-sm text-[#5F6B7A]">
+                        <label key={field.id} className="grid gap-2 text-sm text-[#636963]">
                           <span>{field.label}</span>
                           <StructuredInput
                             kind="currency"
@@ -3699,16 +3550,16 @@ export function BrokerContractsPage({
                             }}
                             placeholder={field.placeholder}
                             aria-label={field.label}
-                            className="h-11 rounded-xl border-black/[0.08] bg-white text-[#050505]"
+                            className="h-11 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
                           />
-                          <p className="text-xs text-[#8B95A1]">{valueSourceLabel}</p>
+                          <p className="text-[13px] text-[#636963]">{valueSourceLabel}</p>
                         </label>
                       )
                     }
 
                     if (field.type === "percent") {
                       return (
-                        <label key={field.id} className="grid gap-2 text-sm text-[#5F6B7A]">
+                        <label key={field.id} className="grid gap-2 text-sm text-[#636963]">
                           <span>{field.label}</span>
                           <StructuredInput
                             kind="percent"
@@ -3719,9 +3570,9 @@ export function BrokerContractsPage({
                             }}
                             placeholder={field.placeholder}
                             aria-label={field.label}
-                            className="h-11 rounded-xl border-black/[0.08] bg-white text-[#050505]"
+                            className="h-11 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
                           />
-                          <p className="text-xs text-[#8B95A1]">{commissionSourceLabel}</p>
+                          <p className="text-[13px] text-[#636963]">{commissionSourceLabel}</p>
                         </label>
                       )
                     }
@@ -3740,7 +3591,7 @@ export function BrokerContractsPage({
 
                     if (field.type === "text") {
                       return (
-                        <label key={field.id} className="grid gap-2 text-sm text-[#5F6B7A]">
+                        <label key={field.id} className="grid gap-2 text-sm text-[#636963]">
                           <span>{field.label}</span>
                           <Input
                             value={value}
@@ -3751,21 +3602,21 @@ export function BrokerContractsPage({
                               updateDraftField(field.key, event.target.value)
                             }}
                             placeholder={field.placeholder}
-                            className="h-11 rounded-xl border-black/[0.08] bg-white text-[#050505]"
+                            className="h-11 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
                           />
-                          {field.hint ? <p className="text-xs text-[#8B95A1]">{field.hint}</p> : null}
+                          {field.hint ? <p className="text-[13px] text-[#636963]">{field.hint}</p> : null}
                         </label>
                       )
                     }
 
                     return (
-                      <label key={field.id} className="grid gap-2 text-sm text-[#5F6B7A]">
+                      <label key={field.id} className="grid gap-2 text-sm text-[#636963]">
                         <span>{field.label}</span>
                         <Textarea
                           value={value}
                           onChange={(event) => updateDraftField(field.key, event.target.value)}
                           placeholder={field.placeholder}
-                          className="min-h-28 rounded-xl border-black/[0.08] bg-white text-[#050505]"
+                          className="min-h-28 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
                         />
                         {field.examples?.length ? (
                           <div className="flex flex-wrap gap-2">
@@ -3779,7 +3630,7 @@ export function BrokerContractsPage({
                                     value.trim() ? `${value.trim()}\n${example}` : example,
                                   )
                                 }
-                                className="rounded-full border border-black/[0.06] bg-[#fbfbf8] px-2.5 py-1 text-xs text-[#6B7280] transition hover:bg-[#f2f6f2]"
+                                className="rounded-full border border-black/[0.06] bg-[#fafaf8] px-2.5 py-1 text-[13px] text-[#636963] transition hover:bg-[#f2f6f2]"
                               >
                                 {example}
                               </button>
@@ -3794,28 +3645,28 @@ export function BrokerContractsPage({
             </div>
 
             <div className="grid content-start gap-4">
-              <section className="rounded-[1.6rem] border border-black/[0.06] bg-white p-4 shadow-[0_18px_40px_rgba(15,23,42,0.05)]">
+              <section className="rounded-[14px] border border-black/[0.06] bg-white p-4">
                 <div className="flex items-center justify-between gap-3 border-b border-black/[0.06] px-2 pb-4">
                   <div>
-                    <p className="text-sm font-semibold text-[#050505]">Preview A4</p>
-                    <p className="text-sm text-[#6B7280]">Atualização automática a cada alteração.</p>
+                    <p className="text-sm font-semibold text-[#17201b]">Preview A4</p>
+                    <p className="text-sm text-[#636963]">Atualização automática a cada alteração.</p>
                   </div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#009b3a]/20 bg-[#009b3a]/8 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[#009b3a]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#138a3e]/20 bg-[#138a3e]/8 px-3 py-1 text-[13px] text-[#138a3e]">
                     <Sparkles className="size-3.5" />
                     Sincronizado
                   </span>
                 </div>
-                <div className="mt-4 aspect-[210/297] overflow-hidden rounded-[1.5rem] border border-black/[0.06] bg-[#f4f4f1]">
+                <div className="mt-4 aspect-[210/297] overflow-hidden rounded-[14px] border border-black/[0.06] bg-[#f4f4f1]">
                   <iframe title="Preview do contrato" srcDoc={previewHtml} className="h-full w-full bg-white" />
                 </div>
               </section>
             </div>
 
             <div className="grid content-start gap-4">
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-white p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-white p-5">
                 <div>
-                  <p className="text-sm font-semibold text-[#050505]">Pendências das entidades</p>
-                  <p className="text-sm text-[#6B7280]">
+                  <p className="text-sm font-semibold text-[#17201b]">Pendências das entidades</p>
+                  <p className="text-sm text-[#636963]">
                     {pendingSummary.pendingCount
                       ? `Faltam ${pendingSummary.pendingCount} informações nas fontes oficiais.`
                       : "Todas as fontes principais estao completas para este contrato."}
@@ -3826,28 +3677,28 @@ export function BrokerContractsPage({
                   {workspaceSections.map((section) => (
                     <div
                       key={section.key}
-                      className="rounded-[1.2rem] border border-black/[0.06] bg-[#fbfbf8] p-4"
+                      className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="text-sm font-medium text-[#050505]">{section.title}</p>
-                          <p className="mt-1 text-sm text-[#6B7280]">{section.summary}</p>
+                          <p className="text-sm font-medium text-[#17201b]">{section.title}</p>
+                          <p className="mt-1 text-sm text-[#636963]">{section.summary}</p>
                         </div>
                         <Button
                           type="button"
                           variant="ghost"
                           onClick={() => openWorkspaceRoute(section.route)}
-                          className="h-9 rounded-xl border border-black/[0.06] bg-white px-3 text-xs text-[#4B5563] hover:bg-white"
+                          className="h-9 rounded-xl border border-black/[0.06] bg-white px-3 text-[13px] text-[#636963] hover:bg-white"
                         >
                           {section.actionLabel}
                         </Button>
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
-                        <span className="rounded-full bg-[#edf7ef] px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] text-[#009b3a]">
+                        <span className="rounded-full bg-[#edf7ef] px-2.5 py-1 text-[13px] text-[#138a3e]">
                           {section.completedCount} completos
                         </span>
                         {section.pendingCount ? (
-                          <span className="rounded-full bg-[#fff4dc] px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] text-[#c58917]">
+                          <span className="rounded-full bg-[#fff4dc] px-2.5 py-1 text-[13px] text-[#c58917]">
                             {section.pendingCount} pendentes
                           </span>
                         ) : null}
@@ -3858,13 +3709,13 @@ export function BrokerContractsPage({
                             key={`${section.key}-${item.label}`}
                             type="button"
                             onClick={() => openWorkspaceRoute(section.route)}
-                            className="flex items-center justify-between rounded-[0.95rem] border border-black/[0.05] bg-white px-3 py-2 text-left transition hover:border-[#009b3a]/18 hover:bg-[#f8fbf8]"
+                            className="flex items-center justify-between rounded-[0.95rem] border border-black/[0.05] bg-white px-3 py-2 text-left transition hover:border-[#138a3e]/18 hover:bg-[#f8fbf8]"
                           >
-                            <span className="text-sm text-[#050505]">{item.label}</span>
-                            <span className="inline-flex items-center gap-2 text-xs text-[#6B7280]">
+                            <span className="text-sm text-[#17201b]">{item.label}</span>
+                            <span className="inline-flex items-center gap-2 text-[13px] text-[#636963]">
                               {item.done ? (
                                 <>
-                                  <CheckCircle2 className="size-3.5 text-[#009b3a]" />
+                                  <CheckCircle2 className="size-3.5 text-[#138a3e]" />
                                   Completo
                                 </>
                               ) : (
@@ -3882,46 +3733,46 @@ export function BrokerContractsPage({
                 </div>
               </section>
 
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-white p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-white p-5">
                 <div>
-                  <p className="text-sm font-semibold text-[#050505]">Workspace da negociação</p>
-                  <p className="text-sm text-[#6B7280]">Centro limpo para revisar o documento e direita reservada para pendências, comentarios e COS.</p>
+                  <p className="text-sm font-semibold text-[#17201b]">Workspace da negociação</p>
+                  <p className="text-sm text-[#636963]">Centro limpo para revisar o documento e direita reservada para pendências, comentarios e Dot.</p>
                 </div>
 
-                <div className="rounded-[1rem] border border-black/[0.05] bg-[#fbfbf8] p-4 text-sm leading-6 text-[#5F6B7A]">
+                <div className="rounded-[12px] border border-black/[0.05] bg-[#fafaf8] p-4 text-sm leading-6 text-[#636963]">
                   O preview nunca mostra placeholders tecnicos nem “Não informado”. Quando faltar dado estrutural, a pendência aparece aqui e a correção acontece na entidade de origem.
                 </div>
                 <div className="grid gap-2">
                   {negotiationChecks.map((item) => (
                     <div
                       key={item.label}
-                      className={`rounded-[1rem] border px-3 py-2 ${
-                        item.done ? "border-[#009b3a]/15 bg-[#eff8f1]" : "border-[#f0dcb1] bg-[#fffaf0]"
+                      className={`rounded-[12px] border px-3 py-2 ${
+                        item.done ? "border-[#138a3e]/15 bg-[#eff8f1]" : "border-[#f0dcb1] bg-[#fffaf0]"
                       }`}
                     >
                       <div className="flex items-start gap-3">
                         {item.done ? (
-                          <CheckCircle2 className="mt-0.5 size-4 text-[#009b3a]" />
+                          <CheckCircle2 className="mt-0.5 size-4 text-[#138a3e]" />
                         ) : (
                           <AlertCircle className="mt-0.5 size-4 text-[#c58917]" />
                         )}
                         <div>
-                          <p className="text-sm font-medium text-[#050505]">{item.label}</p>
-                          <p className="mt-1 text-sm text-[#6B7280]">{item.detail}</p>
+                          <p className="text-sm font-medium text-[#17201b]">{item.label}</p>
+                          <p className="mt-1 text-sm text-[#636963]">{item.detail}</p>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
-                <div className="rounded-[1rem] border border-dashed border-black/[0.08] bg-[#fcfcfa] p-4 text-sm leading-6 text-[#6B7280]">
-                  Futuro painel do COS: comentarios contextuais, validações juridicas e abertura orientada das entidades que ainda precisarem de complemento.
+                <div className="rounded-[12px] border border-dashed border-black/[0.08] bg-[#fcfcfa] p-4 text-sm leading-6 text-[#636963]">
+                  Futuro painel do Dot: comentarios contextuais, validações juridicas e abertura orientada das entidades que ainda precisarem de complemento.
                 </div>
               </section>
             </div>
           </div>
 
           <DialogFooter className="border-t border-black/[0.06] px-6 py-5 sm:justify-between">
-            <p className="text-sm text-[#6B7280]">
+            <p className="text-sm text-[#636963]">
               O contrato permanece revisável enquanto o preview acompanha todas as alterações em tempo real.
             </p>
             <div className="flex flex-col-reverse gap-2 sm:flex-row">
@@ -3929,7 +3780,7 @@ export function BrokerContractsPage({
                 type="button"
                 variant="ghost"
                 onClick={() => setIsDialogOpen(false)}
-                className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white"
+                className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white"
               >
                 Cancelar
               </Button>
@@ -3937,7 +3788,7 @@ export function BrokerContractsPage({
                 type="button"
                 onClick={() => void saveContract()}
                 disabled={isSaving}
-                className="h-10 rounded-xl bg-[#009b3a] px-4 text-white hover:bg-[#008633]"
+                className="h-10 rounded-xl bg-[#17201b] px-4 text-[#f6f6f3] hover:bg-[#138a3e]"
               >
                 {isSaving ? "Salvando..." : editingId ? "Salvar alterações" : "Criar contrato"}
               </Button>
@@ -3947,24 +3798,24 @@ export function BrokerContractsPage({
       </Dialog>
 
       <Dialog open={isAttachDialogOpen} onOpenChange={setIsAttachDialogOpen}>
-        <DialogContent className="max-h-[calc(100vh-2rem)] max-w-[calc(100%-2rem)] overflow-hidden rounded-[2rem] border-black/[0.06] bg-[#f7f7f3] p-0 sm:max-h-[calc(100vh-4rem)] sm:max-w-[34rem]">
+        <DialogContent className="max-h-[calc(100vh-2rem)] max-w-[calc(100%-2rem)] overflow-hidden rounded-[14px] border-black/[0.06] bg-[#f7f7f3] p-0 sm:max-h-[calc(100vh-4rem)] sm:max-w-[34rem]">
           <DialogHeader className="border-b border-black/[0.06] px-6 py-5">
-            <DialogTitle className="flex items-center gap-2 text-xl text-[#050505]">
-              <Paperclip className="size-5 text-[#009b3a]" />
+            <DialogTitle className="flex items-center gap-2 text-xl text-[#17201b]">
+              <Paperclip className="size-5 text-[#138a3e]" />
               {editingAttachmentId ? "Editar contrato anexado" : "Anexar contrato"}
             </DialogTitle>
-            <DialogDescription className="text-[#6B7280]">
-              Armazene contratos externos na mesma biblioteca do EME, com cliente, imóvel e categoria sincronizados para busca e uso pelo COS.
+            <DialogDescription className="text-[#636963]">
+              Armazene contratos externos na mesma biblioteca do EME, com cliente, imóvel e categoria sincronizados para busca e uso pelo Dot.
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid max-h-[min(70vh,calc(100vh-15rem))] gap-4 overflow-y-auto px-6 py-5 sm:max-h-[min(72vh,calc(100vh-16rem))]">
-            <label className="grid gap-2 text-sm text-[#5F6B7A]">
+            <label className="grid gap-2 text-sm text-[#636963]">
               Cliente
               <select
                 value={attachmentDraft.leadId}
                 onChange={(event) => setAttachmentDraft((current) => ({ ...current, leadId: event.target.value }))}
-                className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#050505]"
+                className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#17201b]"
               >
                 <option value="">Selecione um cliente</option>
                 {leads.map((lead) => (
@@ -3975,12 +3826,12 @@ export function BrokerContractsPage({
               </select>
             </label>
 
-            <label className="grid gap-2 text-sm text-[#5F6B7A]">
+            <label className="grid gap-2 text-sm text-[#636963]">
               Imóvel
               <select
                 value={attachmentDraft.propertyId}
                 onChange={(event) => setAttachmentDraft((current) => ({ ...current, propertyId: event.target.value }))}
-                className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#050505]"
+                className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#17201b]"
               >
                 <option value="">Sem imóvel vinculado</option>
                 {properties.map((property) => (
@@ -3992,14 +3843,14 @@ export function BrokerContractsPage({
             </label>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm text-[#5F6B7A]">
+              <label className="grid gap-2 text-sm text-[#636963]">
                 Tipo do documento
                 <select
                   value={attachmentDraft.kind}
                   onChange={(event) =>
                     setAttachmentDraft((current) => ({ ...current, kind: event.target.value as ContractType }))
                   }
-                  className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#050505]"
+                  className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#17201b]"
                 >
                   {contractTypeOptions.map((option) => (
                     <option key={option} value={option}>
@@ -4009,14 +3860,14 @@ export function BrokerContractsPage({
                 </select>
               </label>
 
-              <label className="grid gap-2 text-sm text-[#5F6B7A]">
+              <label className="grid gap-2 text-sm text-[#636963]">
                 Status
                 <select
                   value={attachmentDraft.status}
                   onChange={(event) =>
                     setAttachmentDraft((current) => ({ ...current, status: event.target.value as ContractStatus }))
                   }
-                  className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#050505]"
+                  className="h-11 rounded-xl border border-black/[0.08] bg-white px-3 text-[#17201b]"
                 >
                   {statusActions.map((item) => (
                     <option key={item} value={item}>
@@ -4027,25 +3878,25 @@ export function BrokerContractsPage({
               </label>
             </div>
 
-            <label className="grid gap-2 text-sm text-[#5F6B7A]">
+            <label className="grid gap-2 text-sm text-[#636963]">
               Nome do documento
               <Input
                 value={attachmentDraft.title}
                 onChange={(event) => setAttachmentDraft((current) => ({ ...current, title: event.target.value }))}
                 placeholder="Se vazio, o nome do arquivo será utilizado"
-                className="h-11 rounded-xl border-black/[0.08] bg-white text-[#050505]"
+                className="h-11 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
               />
             </label>
 
-            <label className="grid gap-2 text-sm text-[#5F6B7A]">
+            <label className="grid gap-2 text-sm text-[#636963]">
               Upload
               <Input
                 type="file"
                 accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 onChange={(event) => setAttachmentFile(event.target.files?.[0] ?? null)}
-                className="h-auto rounded-xl border-black/[0.08] bg-white py-3 text-[#050505]"
+                className="h-auto rounded-xl border-black/[0.08] bg-white py-3 text-[#17201b]"
               />
-              <p className="text-xs text-[#8B95A1]">
+              <p className="text-[13px] text-[#636963]">
                 {attachmentFile
                   ? `Arquivo selecionado: ${attachmentFile.name}`
                   : editingAttachmentId
@@ -4054,19 +3905,19 @@ export function BrokerContractsPage({
               </p>
             </label>
 
-            <label className="grid gap-2 text-sm text-[#5F6B7A]">
+            <label className="grid gap-2 text-sm text-[#636963]">
               Observações
               <Textarea
                 value={attachmentDraft.notes}
                 onChange={(event) => setAttachmentDraft((current) => ({ ...current, notes: event.target.value }))}
-                placeholder="Contexto adicional para facilitar busca, historico e uso pelo COS."
-                className="min-h-28 rounded-xl border-black/[0.08] bg-white text-[#050505]"
+                placeholder="Contexto adicional para facilitar busca, historico e uso pelo Dot."
+                className="min-h-28 rounded-xl border-black/[0.08] bg-white text-[#17201b]"
               />
             </label>
           </div>
 
           <DialogFooter className="border-t border-black/[0.06] px-6 py-5 sm:justify-between">
-            <p className="text-sm text-[#6B7280]">
+            <p className="text-sm text-[#636963]">
               O contrato anexado entra na mesma biblioteca, filtros e historicos do workspace de contratos.
             </p>
             <div className="flex flex-col-reverse gap-2 sm:flex-row">
@@ -4074,7 +3925,7 @@ export function BrokerContractsPage({
                 type="button"
                 variant="ghost"
                 onClick={() => setIsAttachDialogOpen(false)}
-                className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white"
+                className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white"
               >
                 Cancelar
               </Button>
@@ -4082,7 +3933,7 @@ export function BrokerContractsPage({
                 type="button"
                 onClick={() => void saveAttachedContract()}
                 disabled={isSaving}
-                className="h-10 rounded-xl bg-[#009b3a] px-4 text-white hover:bg-[#008633]"
+                className="h-10 rounded-xl bg-[#17201b] px-4 text-[#f6f6f3] hover:bg-[#138a3e]"
               >
                 {isSaving ? "Salvando..." : editingAttachmentId ? "Salvar alterações" : "Anexar contrato"}
               </Button>
@@ -4091,6 +3942,23 @@ export function BrokerContractsPage({
         </DialogContent>
       </Dialog>
     </>
+  )
+}
+
+// Situação do contrato como texto com ponto: o mesmo sinal usado em Clientes e Negócios.
+function ContractStatusDot({ status }: { status: ContractRecord["status"] }) {
+  const tone =
+    status === "signed" || status === "completed"
+      ? "before:bg-[#138a3e]"
+      : status === "awaiting_signature"
+        ? "before:bg-[#b5832f]"
+        : status === "cancelled"
+          ? "before:bg-[#b42318]"
+          : "before:bg-[#c9cdc7]"
+  return (
+    <span className={`inline-flex items-center gap-2 text-[13px] font-medium text-[#17201b] before:size-[7px] before:shrink-0 before:rounded-full before:content-[''] ${tone}`}>
+      {getContractStatusLabel(status)}
+    </span>
   )
 }
 

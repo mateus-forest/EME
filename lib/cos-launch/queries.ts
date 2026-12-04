@@ -386,7 +386,7 @@ async function clientSummary(brokerId: string): Promise<CosLaunchResponse> {
   const originActions = [
     { id: "catalog", label: "Catálogo", count: sourceCounts.catalog },
     { id: "marketplace", label: "Marketplace", count: sourceCounts.marketplace },
-    { id: "cos", label: "COS", count: sourceCounts.cos },
+    { id: "cos", label: "Dot", count: sourceCounts.cos },
     { id: "manual", label: "Manual", count: sourceCounts.manual },
   ].map((item) => ({
     ...item,

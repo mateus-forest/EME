@@ -25,7 +25,7 @@ function Section({ title, description, children, className = "" }: { title: stri
 function Definition({ label, value, emphasized = false }: { label: string; value: string | number | null; emphasized?: boolean }) {
   return (
     <div className={`min-w-0 rounded-xl p-3.5 ${emphasized ? "bg-emerald-50 ring-1 ring-emerald-100" : "bg-slate-50"}`}>
-      <span className="block text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500">{label}</span>
+      <span className="block text-[10px] font-medium text-slate-500">{label}</span>
       <strong className={`mt-1.5 block [overflow-wrap:anywhere] text-sm ${emphasized ? "text-emerald-800" : "text-slate-900"}`}>{value ?? "Não informado"}</strong>
     </div>
   )
@@ -78,7 +78,7 @@ export function AdminUserDetailsPanel({ data, loading, error, onBillingVerified 
       <Section title="Atividade operacional" description="Visão consolidada da carteira, atendimento e uso das ferramentas EME.">
         <div className="grid min-w-0 gap-4 lg:grid-cols-3">
           <div className="min-w-0 rounded-2xl bg-slate-50 p-4">
-            <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">Clientes e imóveis</h4>
+            <h4 className="mb-3 text-xs font-semibold text-slate-600">Clientes e imóveis</h4>
             <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3">
               <Definition label="Imóveis" value={data.operation.properties} />
               <Definition label="Publicados" value={data.operation.publishedProperties} />
@@ -88,7 +88,7 @@ export function AdminUserDetailsPanel({ data, loading, error, onBillingVerified 
             </div>
           </div>
           <div className="min-w-0 rounded-2xl bg-slate-50 p-4">
-            <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">COS e Inteligência Artificial</h4>
+            <h4 className="mb-3 text-xs font-semibold text-slate-600">COS e Inteligência Artificial</h4>
             <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3">
               <Definition label="Interações COS" value={data.operation.cosInteractions} />
               <Definition label="Operações IA" value={data.operation.aiOperations} />
@@ -96,7 +96,7 @@ export function AdminUserDetailsPanel({ data, loading, error, onBillingVerified 
             </div>
           </div>
           <div className="min-w-0 rounded-2xl bg-slate-50 p-4">
-            <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">Studio IA</h4>
+            <h4 className="mb-3 text-xs font-semibold text-slate-600">Studio IA</h4>
             <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3">
               <Definition label="Campanhas" value={data.operation.studioCampaigns} />
               <Definition label="Assets" value={data.operation.studioAssets} />
@@ -129,7 +129,7 @@ export function AdminUserDetailsPanel({ data, loading, error, onBillingVerified 
       <Section title={`Clientes cadastrados (${data.clients.length})`} description="Status comercial, origem e imóvel vinculado de cada cliente.">
         <div className="min-w-0 overflow-x-auto rounded-2xl border border-slate-200">
           <table className="w-full min-w-[860px] text-left text-sm">
-            <thead className="bg-slate-50 text-[10px] uppercase tracking-[0.12em] text-slate-500">
+            <thead className="bg-slate-50 text-[10px] text-slate-500">
               <tr><th className="px-4 py-3.5">Cliente</th><th className="px-4 py-3.5">Status</th><th className="px-4 py-3.5">Origem</th><th className="px-4 py-3.5">Data</th><th className="px-4 py-3.5">Imóvel vinculado</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

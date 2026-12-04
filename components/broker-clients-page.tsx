@@ -8,7 +8,6 @@ import {
   FileText,
   MessageCircle,
   MoreHorizontal,
-  Phone,
   Search,
   ShieldCheck,
   Trash2,
@@ -18,7 +17,7 @@ import {
 } from "lucide-react"
 
 import { BrokerPageShell } from "@/components/broker-page-shell"
-import { BrokerEmptyState, BrokerStatItem, BrokerStatStrip } from "@/components/broker-portal-ui"
+import ui from "@/components/portal-premium/portal-premium.module.css"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import {
@@ -596,11 +595,11 @@ export function BrokerClientsPage() {
         {toast ? (
           <div className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center px-4">
             <div
-              className={`w-fit max-w-[calc(100vw-2rem)] rounded-full border px-4 py-2.5 text-sm shadow-[0_20px_40px_rgba(15,23,42,0.10)] backdrop-blur-md transition-all duration-200 ${
+              className={`w-fit max-w-[calc(100vw-2rem)] rounded-full border px-4 py-2.5 text-sm transition-all duration-200 ${
                 isToastVisible ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
               } ${
                 toast.tone === "success"
-                  ? "border-[#009b3a]/15 bg-[#eef9f1]/95 text-[#0b7a33]"
+                  ? "border-[#138a3e]/15 bg-[#eef9f1]/95 text-[#0f6e31]"
                   : toast.tone === "warning"
                     ? "border-[#f2c94c]/30 bg-[#fff9e7]/95 text-[#946200]"
                     : "border-red-500/15 bg-[#fff1f1]/95 text-red-700"
@@ -610,37 +609,26 @@ export function BrokerClientsPage() {
             </div>
           </div>
         ) : null}
-        <BrokerStatStrip className="w-full md:grid-cols-3">
-            {clientStages.map((stage, index) => (
-              <BrokerStatItem
-                key={stage.title}
-                title={stage.description}
-                icon={<stage.icon className="size-4.5" />}
-                label={stage.title}
-                value={hasLoadedClients ? values[index] : <span className="block h-5 w-8 animate-pulse rounded-full bg-[#eef1ec]" />}
+        <div className={ui.scope}>
+          <div className={ui.toolbar}>
+            <label className={ui.search}>
+              <Search aria-hidden="true" className={ui.searchIcon} />
+              <span className={ui.searchLabel}>Buscar</span>
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="nome, CPF, telefone ou imóvel"
+                aria-label="Buscar cliente"
+                autoComplete="off"
               />
-            ))}
-        </BrokerStatStrip>
-
-        <section className="rounded-[1.35rem] border border-black/[0.06] bg-white/92 p-3 shadow-[0_10px_30px_rgba(15,23,42,0.035)]">
-          <div className="grid min-w-0 gap-3 lg:flex lg:items-center lg:justify-between lg:gap-2 xl:flex-row xl:items-center">
-            <label className="relative block min-w-0 w-full lg:max-w-[21rem]">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#98A2B3]" />
-                <Input
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Nome, CPF, telefone ou imóvel"
-                  aria-label="Buscar cliente"
-                  className="h-10 w-full rounded-xl border-black/[0.07] bg-[#fcfcfb] pl-10"
-                />
             </label>
-
-            <label className="grid min-w-0 gap-1.5 lg:w-[11rem] lg:shrink-0">
+            <label>
               <span className="sr-only">Filtrar clientes por origem</span>
               <select
                 value={originFilter}
                 onChange={(event) => setOriginFilter(event.target.value as ClientOriginFilter)}
-                className="h-10 min-w-0 w-full rounded-xl border border-black/[0.07] bg-[#fcfcfb] px-3 text-sm font-medium text-[#344054] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#009b3a]/35"
+                className={ui.select}
               >
                 <option value="all">Todas as origens</option>
                 {CLIENT_ORIGIN_OPTIONS.map((option) => (
@@ -650,225 +638,135 @@ export function BrokerClientsPage() {
                 ))}
               </select>
             </label>
-
-            <div className="flex min-w-0 w-full flex-wrap items-center gap-1 pb-0.5 lg:w-auto lg:flex-1 lg:pb-0">
-              {clientFilters.map((filter) => (
-                <button
-                  key={filter.id}
-                  type="button"
-                  onClick={() => setActiveFilter(filter.id)}
-                  aria-pressed={activeFilter === filter.id}
-                  className={`h-8.5 rounded-lg border px-2.5 text-[11px] font-medium transition-colors sm:h-9 sm:px-3 sm:text-xs ${activeFilter === filter.id ? "border-[#009b3a]/20 bg-[#eef9f1] text-[#008633]" : "border-transparent bg-transparent text-[#667085] hover:border-black/[0.06] hover:bg-[#f7f8f5] hover:text-[#050505]"}`}
-                >
-                  {filter.label}
-                </button>
-              ))}
-            </div>
           </div>
-        </section>
 
-        <section className="overflow-hidden rounded-[1.35rem] border border-black/[0.06] bg-white/92 shadow-[0_12px_36px_rgba(15,23,42,0.04)]">
-          {!hasLoadedClients ? (
-            <div className="grid divide-y divide-black/[0.05]">
-              {[0, 1, 2].map((index) => (
-                <div
-                  key={index}
-                  className="h-[5.25rem] animate-pulse bg-[#fbfbf8]"
-                />
-              ))}
-            </div>
-          ) : filteredClients.length > 0 ? (
-            <div className="grid divide-y divide-black/[0.055]">
-              {filteredClients.map((client) => (
-                <div key={client.id} className="grid gap-2">
-                  <article className="grid min-w-0 gap-3 rounded-[1.15rem] border border-black/[0.06] bg-white px-3 py-3 transition-colors hover:bg-[#fbfcfa] sm:px-4 lg:hidden">
-                    <div className="grid min-w-0 gap-2">
-                      <div className="flex min-w-0 items-start gap-2">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#eaf7ee] text-sm font-semibold text-[#008633]">
-                          {(client.name || "C").trim().charAt(0).toUpperCase()}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="truncate font-semibold text-[#111827]">{client.name || "Cliente sem nome"}</p>
-                          <p className="mt-1 truncate text-[11px] text-[#7B8491]">
-                            Origem {formatLeadSource(client.source)} · {formatDateBR(client.createdAt, "—")}
-                          </p>
-                        </div>
-                        <span className="rounded-full border border-[#009b3a]/14 bg-[#eef9f1] px-2 py-0.5 text-[11px] font-medium leading-4 text-[#008633]">
-                          {leadStatusLabels[client.status]}
-                        </span>
-                      </div>
+          <div className={ui.tabs} role="group" aria-label="Filtrar clientes por etapa">
+            {clientFilters.map((filter, index) => (
+              <button
+                key={filter.id}
+                type="button"
+                onClick={() => setActiveFilter(filter.id)}
+                aria-pressed={activeFilter === filter.id}
+                className={ui.tab}
+              >
+                {filter.label}
+                {hasLoadedClients ? (
+                  <span className={ui.tabCount}>{index === 0 ? clients.length : values[index - 1]}</span>
+                ) : null}
+              </button>
+            ))}
+          </div>
 
-                      <div className="grid gap-1 text-xs text-[#667085]">
-                        <p className="flex min-w-0 items-center gap-1.5">
-                          <Phone className="size-3.5 shrink-0 text-[#009b3a]" />
-                          <span className="truncate">{formatPhone(client.whatsApp || client.phone) || "Não informado"}</span>
-                        </p>
-                        <p className="truncate">
-                          {formatCpfCnpj(client.identification.cpfCnpj) ? <><span className="font-medium text-[#344054]">CPF:</span> {formatCpfCnpj(client.identification.cpfCnpj)}</> : "CPF pendente"}
-                        </p>
-                        <p className="truncate">
-                          <span className="font-medium text-[#344054]">Imóvel:</span> {client.propertyTitle || "Sem imóvel vinculado"}
-                        </p>
-                        <p className="truncate text-[#008633]">
-                          <span className="font-medium text-[#344054]">Observação:</span>{" "}
-                          {client.searchTerm || client.message || "Interesse em qualificação"}
-                        </p>
-                      </div>
-
-                      <div>
-                        <div className="flex items-center justify-between gap-2 text-[11px] text-[#667085]">
-                          <span>Perfil</span>
-                          <span>{client.completion.score}%</span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#e8ece8]">
-                          <div className="h-full rounded-full bg-[#009b3a]" style={{ width: `${client.completion.score}%` }} />
-                        </div>
-                        {client.completion.pending.length ? (
-                          <p className="mt-1 truncate text-[10px] text-[#b26a00]">
-                            {client.completion.pending.length} pendência{client.completion.pending.length === 1 ? "" : "s"}
-                          </p>
-                        ) : null}
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-end gap-2 pt-0.5">
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          onClick={() => openClient(client)}
-                          className="h-8.5 rounded-lg border border-black/[0.07] bg-white px-3 text-xs font-semibold text-[#008633] hover:bg-[#f7fbf8] hover:text-[#006b2b]"
-                        >
-                          Ver cliente
-                        </Button>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              className="size-8.5 rounded-lg border border-black/[0.07] bg-white text-[#667085] hover:bg-[#f7f8f5] hover:text-[#050505]"
-                            >
-                              <MoreHorizontal className="size-4" />
-                              <span className="sr-only">Mais ações para {client.name || "cliente"}</span>
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-44 rounded-xl border-black/[0.07] bg-white p-1.5 text-[#344054]">
-                            <DropdownMenuItem asChild className="rounded-lg">
-                              <Link href="/corretor/documentos"><FileText className="size-4" />Propostas</Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              disabled={isDeletingClient}
-                              onSelect={() => void deleteClient(client)}
-                              className="rounded-lg text-red-600 focus:bg-red-50 focus:text-red-700"
-                            >
-                              <Trash2 className="size-4" />Excluir cliente
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                    </div>
-                  </article>
-
-                  <div
-                    className="hidden lg:grid min-w-0 gap-3 px-3 py-3 transition-colors hover:bg-[#fbfcfa] sm:px-4 md:grid-cols-[minmax(13rem,1.35fr)_10rem_minmax(10rem,1fr)_auto] md:items-center md:gap-3 xl:grid-cols-[minmax(12rem,1.35fr)_7.5rem_10.5rem_minmax(10rem,1fr)_8rem_auto] xl:gap-4"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#eaf7ee] text-sm font-semibold text-[#008633]">
-                        {(client.name || "C").trim().charAt(0).toUpperCase()}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                          <p className="truncate font-semibold text-[#111827]">{client.name || "Cliente sem nome"}</p>
-                          <span className="rounded-full border border-[#009b3a]/14 bg-[#eef9f1] px-2 py-0.5 text-[11px] font-medium text-[#008633]">
+          <section className={ui.frame} aria-label="Lista de clientes">
+            {!hasLoadedClients ? (
+              <div aria-busy="true" aria-label="Carregando clientes">
+                {[0, 1, 2].map((index) => (
+                  <div key={index} className={ui.skeleton} />
+                ))}
+              </div>
+            ) : filteredClients.length > 0 ? (
+              <div className={ui.scroll}>
+                <table className={ui.table}>
+                  <thead>
+                    <tr>
+                      <th scope="col">Cliente</th>
+                      <th scope="col">Etapa</th>
+                      <th scope="col">Contato</th>
+                      <th scope="col">Interesse</th>
+                      <th scope="col" className={ui.hideNarrow}>Perfil</th>
+                      <th scope="col"><span className="sr-only">Ações</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredClients.map((client) => (
+                      <tr
+                        key={client.id}
+                        onClick={(event) => {
+                          if ((event.target as HTMLElement).closest("a,button,[role=menuitem]")) return
+                          openClient(client)
+                        }}
+                      >
+                        <td className={ui.primary}>
+                          <button type="button" className={ui.rowLink} onClick={() => openClient(client)}>
+                            {client.name || "Cliente sem nome"}
+                          </button>
+                          <small>
+                            {formatLeadSource(client.source)}, {formatDateBR(client.createdAt, "—")}
+                          </small>
+                        </td>
+                        <td>
+                          <span className={ui.stage} data-tone={stageTone(client.status)}>
                             {leadStatusLabels[client.status]}
                           </span>
-                        </div>
-                        <p className="mt-1 truncate text-xs text-[#7B8491]">
-                          Origem {formatLeadSource(client.source)} · {formatDateBR(client.createdAt, "—")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="hidden min-w-0 text-xs text-[#667085] xl:block">
-                      <p className="font-medium text-[#344054]">{formatDateBR(client.createdAt, "—")}</p>
-                      <p className="mt-1">Cadastro</p>
-                    </div>
-
-                    <div className="min-w-0 text-xs text-[#667085]">
-                      <p className="flex items-center gap-1.5 truncate font-medium text-[#344054]">
-                        <Phone className="size-3.5 shrink-0 text-[#009b3a]" />
-                        {formatPhone(client.whatsApp || client.phone) || "Não informado"}
-                      </p>
-                      <p className="mt-1 truncate">{formatCpfCnpj(client.identification.cpfCnpj) || "CPF pendente"}</p>
-                    </div>
-
-                    <div className="min-w-0 text-xs text-[#667085]">
-                      <p className="truncate font-medium text-[#344054]">{client.propertyTitle || "Sem imóvel vinculado"}</p>
-                      <p className="mt-1 truncate text-[#008633]">{client.searchTerm || client.message || "Interesse em qualificação"}</p>
-                    </div>
-
-                    <div className="hidden min-w-0 xl:block">
-                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#667085]">
-                        <span>Perfil</span>
-                        <span>{client.completion.score}%</span>
-                      </div>
-                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#e8ece8]">
-                        <div className="h-full rounded-full bg-[#009b3a]" style={{ width: `${client.completion.score}%` }} />
-                      </div>
-                      {client.completion.pending.length ? (
-                        <p className="mt-1 truncate text-[10px] text-[#b26a00]">
-                          {client.completion.pending.length} pendência{client.completion.pending.length === 1 ? "" : "s"}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <div className="flex items-center justify-end gap-2">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => openClient(client)}
-                        className="h-8.5 rounded-lg border border-black/[0.07] bg-white px-3 text-xs font-semibold text-[#008633] hover:bg-[#f7fbf8] hover:text-[#006b2b]"
-                      >
-                        Ver cliente
-                      </Button>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            className="size-8.5 rounded-lg border border-black/[0.07] bg-white text-[#667085] hover:bg-[#f7f8f5] hover:text-[#050505]"
-                          >
-                            <MoreHorizontal className="size-4" />
-                            <span className="sr-only">Mais ações para {client.name || "cliente"}</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-44 rounded-xl border-black/[0.07] bg-white p-1.5 text-[#344054]">
-                          <DropdownMenuItem asChild className="rounded-lg">
-                            <Link href="/corretor/documentos"><FileText className="size-4" />Propostas</Link>
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            disabled={isDeletingClient}
-                            onSelect={() => void deleteClient(client)}
-                            className="rounded-lg text-red-600 focus:bg-red-50 focus:text-red-700"
-                          >
-                            <Trash2 className="size-4" />Excluir cliente
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </div>
-                </div>
-              ))}
+                        </td>
+                        <td className={ui.num}>
+                          {formatPhone(client.whatsApp || client.phone) || <span className={ui.muted}>Sem telefone</span>}
+                          <small>{formatCpfCnpj(client.identification.cpfCnpj) || "CPF pendente"}</small>
+                        </td>
+                        <td className={ui.wide}>
+                          {client.propertyTitle || <span className={ui.muted}>Sem imóvel vinculado</span>}
+                          <small>{client.searchTerm || client.message || "Interesse a qualificar"}</small>
+                        </td>
+                        <td className={ui.hideNarrow}>
+                          <span className={ui.meter} aria-hidden="true">
+                            <span style={{ width: `${client.completion.score}%` }} />
+                          </span>
+                          <small>
+                            {client.completion.score}% completo
+                            {client.completion.pending.length
+                              ? `, ${client.completion.pending.length} pendência${client.completion.pending.length === 1 ? "" : "s"}`
+                              : ""}
+                          </small>
+                        </td>
+                        <td className={ui.actions}>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <button type="button" className={ui.iconButton}>
+                                <MoreHorizontal className="size-4" aria-hidden="true" />
+                                <span className="sr-only">Mais ações para {client.name || "cliente"}</span>
+                              </button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="w-48 rounded-xl border-black/[0.07] bg-white p-1.5 text-[#17201b]">
+                              <DropdownMenuItem className="min-h-11 rounded-lg" onSelect={() => openClient(client)}>
+                                <UsersRound className="size-4" />Abrir ficha
+                              </DropdownMenuItem>
+                              <DropdownMenuItem asChild className="min-h-11 rounded-lg">
+                                <Link href="/corretor/documentos"><FileText className="size-4" />Propostas</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                disabled={isDeletingClient}
+                                onSelect={() => void deleteClient(client)}
+                                className="min-h-11 rounded-lg text-red-700 focus:bg-red-50 focus:text-red-800"
+                              >
+                                <Trash2 className="size-4" />Excluir cliente
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className={ui.empty}>
+                <b>Nenhum cliente encontrado.</b>
+                {normalizedSearch || activeFilter !== "all" || originFilter !== "all"
+                  ? "Tente outro nome ou limpe os filtros."
+                  : "Cadastre seu primeiro cliente para começar a carteira."}
+              </div>
+            )}
+            <div className={ui.footer}>
+              <span>
+                {hasLoadedClients ? `${filteredClients.length} ${filteredClients.length === 1 ? "cliente" : "clientes"}` : "Carregando"}
+              </span>
+              <nav aria-label="Páginas">
+                <button type="button" className={ui.pageButton} disabled>Anterior</button>
+                <button type="button" className={ui.pageButton} disabled>Próxima</button>
+              </nav>
             </div>
-          ) : (
-            <BrokerEmptyState
-              className="rounded-none border-0 bg-transparent py-12"
-              icon={<UsersRound className="size-5" />}
-              title="Nenhum cliente encontrado."
-              description={normalizedSearch ? "Ajuste sua busca para localizar o cliente." : "Seus clientes aparecerão aqui conforme o funil começar a receber contatos."}
-            />
-          )}
-        </section>
+          </section>
+        </div>
       </div>
 
       <Dialog
@@ -877,14 +775,14 @@ export function BrokerClientsPage() {
           if (!open) closeClient()
         }}
       >
-        <DialogContent className="max-h-[94vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[1.75rem] border-black/[0.06] bg-white/95 text-[#050505] shadow-[0_30px_80px_rgba(15,23,42,0.12)] sm:max-w-5xl">
+        <DialogContent className="max-h-[94vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[14px] border-black/[0.06] bg-white/95 text-[#17201b] sm:max-w-5xl">
           {selectedClient ? (
             <div className="grid gap-5">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div>
-                  <DialogTitle className="text-2xl text-[#050505]">{selectedClientDraft.name || "Cliente sem nome"}</DialogTitle>
-                  <DialogDescription className="mt-2 text-[#6B7280]">
-                    Fonte oficial dos dados jurídicos usados pelos contratos, propostas e futuras automações do COS.
+                  <DialogTitle className="text-2xl text-[#17201b]">{selectedClientDraft.name || "Cliente sem nome"}</DialogTitle>
+                  <DialogDescription className="mt-2 text-[#636963]">
+                    Fonte oficial dos dados jurídicos usados pelos contratos, propostas e futuras automações do Dot.
                   </DialogDescription>
                 </div>
                 <QualityCard score={selectedClient.completion.score} pending={selectedClient.completion.pending} />
@@ -892,7 +790,7 @@ export function BrokerClientsPage() {
 
               <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
                 <div className="grid gap-5">
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Identificação" subtitle="Dados civis e documentais usados diretamente no contrato." />
                     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                       <Field label="Status comercial">
@@ -914,7 +812,7 @@ export function BrokerClientsPage() {
                     </div>
                   </section>
 
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Contato" subtitle="WhatsApp, telefone e email para operação e assinatura futura." />
                     <div className="grid gap-3 md:grid-cols-3">
                       <Field label="Telefone"><StructuredInput kind="phone" value={selectedClientDraft.phone} onValueChange={(value) => setSelectedClientDraft((current) => ({ ...current, phone: value }))} className="h-11 rounded-xl" aria-label="Telefone" /></Field>
@@ -923,7 +821,7 @@ export function BrokerClientsPage() {
                     </div>
                   </section>
 
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Endereço" subtitle="Busca automática por CEP para acelerar o preenchimento." />
                     <div className="grid gap-3 md:grid-cols-[180px_auto]">
                       <Field label="CEP">
@@ -962,22 +860,22 @@ export function BrokerClientsPage() {
                     </div>
                   </section>
 
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Dados jurídicos" subtitle="Preparado para assinatura, procuração e observações do caso." />
                     <div className="grid gap-3 md:grid-cols-2">
                       <Field label="Representante legal"><Input value={selectedClientDraft.legal.legalRepresentative} onChange={(event) => setSelectedClientDraft((current) => ({ ...current, legal: { ...current.legal, legalRepresentative: event.target.value } }))} className="h-11 rounded-xl" /></Field>
                       <Field label="Procuração"><Input value={selectedClientDraft.legal.powerOfAttorney} onChange={(event) => setSelectedClientDraft((current) => ({ ...current, legal: { ...current.legal, powerOfAttorney: event.target.value } }))} className="h-11 rounded-xl" /></Field>
                     </div>
                     <Field label="Observações jurídicas">
-                      <Textarea value={selectedClientDraft.legal.legalNotes} onChange={(event) => setSelectedClientDraft((current) => ({ ...current, legal: { ...current.legal, legalNotes: event.target.value } }))} className="min-h-24 rounded-[1rem]" />
+                      <Textarea value={selectedClientDraft.legal.legalNotes} onChange={(event) => setSelectedClientDraft((current) => ({ ...current, legal: { ...current.legal, legalNotes: event.target.value } }))} className="min-h-24 rounded-[12px]" />
                     </Field>
                   </section>
 
-                  <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+                  <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                     <SectionTitle title="Documentos" subtitle="Arquivos ficam vinculados ao cliente e servem de base para qualquer documento futuro." />
                     <div className="flex flex-wrap gap-2">
                       {documentLabels.map((label) => (
-                        <label key={label} className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#4B5563]">
+                        <label key={label} className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#636963]">
                           <input type="file" accept="image/*,.pdf" className="sr-only" onChange={(event) => void appendDocuments("edit", label, event.target.files)} />
                           <Upload className="size-4" />
                           {label}
@@ -993,9 +891,9 @@ export function BrokerClientsPage() {
                 </div>
 
                 <aside className="grid content-start gap-4">
-                  <div className="rounded-[1.5rem] border border-black/[0.06] bg-white p-5">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#050505]">
-                      <ShieldCheck className="size-4 text-[#009b3a]" />
+                  <div className="rounded-[14px] border border-black/[0.06] bg-white p-5">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#17201b]">
+                      <ShieldCheck className="size-4 text-[#138a3e]" />
                       Pendências do cadastro
                     </div>
                     <div className="mt-4 grid gap-2">
@@ -1006,18 +904,18 @@ export function BrokerClientsPage() {
                           </div>
                         ))
                       ) : (
-                        <div className="rounded-xl border border-[#009b3a]/20 bg-[#eef9f1] px-3 py-2 text-sm text-[#0b7a33]">Cadastro completo.</div>
+                        <div className="rounded-xl border border-[#138a3e]/20 bg-[#eef9f1] px-3 py-2 text-sm text-[#0f6e31]">Cadastro completo.</div>
                       )}
                     </div>
                   </div>
 
-                  <div className="rounded-[1.5rem] border border-black/[0.06] bg-white p-5">
-                    <div className="text-sm font-semibold text-[#050505]">Ações</div>
+                  <div className="rounded-[14px] border border-black/[0.06] bg-white p-5">
+                    <div className="text-sm font-semibold text-[#17201b]">Ações</div>
                     <div className="mt-4 grid gap-2">
-                      <Button asChild className="h-10 rounded-xl bg-[#009b3a] text-white hover:bg-[#008633]">
+                      <Button asChild className="h-10 rounded-xl bg-[#17201b] text-[#f6f6f3] hover:bg-[#138a3e]">
                         <Link href="/corretor/documentos/contratos">Abrir contratos</Link>
                       </Button>
-                      <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#4B5563]">
+                      <Button asChild variant="ghost" className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963]">
                         <Link href="/corretor/imoveis">Ver imóveis</Link>
                       </Button>
                       <Button type="button" variant="ghost" disabled={isDeletingClient} onClick={() => void deleteClient(selectedClient)} className="h-10 rounded-xl border border-red-200 bg-white text-red-600">
@@ -1036,11 +934,11 @@ export function BrokerClientsPage() {
                     setSelectedClient(null)
                     router.push("/corretor/clientes")
                   }}
-                  className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563]"
+                  className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963]"
                 >
                   Fechar
                 </Button>
-                <Button type="button" disabled={isSavingClient} onClick={() => void saveSelectedClient()} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white">
+                <Button type="button" disabled={isSavingClient} onClick={() => void saveSelectedClient()} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3]">
                   {isSavingClient ? "Salvando..." : "Salvar cliente"}
                 </Button>
               </div>
@@ -1050,12 +948,12 @@ export function BrokerClientsPage() {
       </Dialog>
 
       <Dialog open={isCreateClientOpen} onOpenChange={setIsCreateClientOpen}>
-        <DialogContent className="max-h-[94vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[1.75rem] border-black/[0.06] bg-white/95 text-[#050505] shadow-[0_30px_80px_rgba(15,23,42,0.12)] sm:max-w-5xl">
+        <DialogContent className="max-h-[94vh] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-[14px] border-black/[0.06] bg-white/95 text-[#17201b] sm:max-w-5xl">
           <div className="grid gap-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div>
-                <DialogTitle className="text-2xl text-[#050505]">Novo cliente premium</DialogTitle>
-                <DialogDescription className="mt-2 text-[#6B7280]">
+                <DialogTitle className="text-2xl text-[#17201b]">Novo cliente premium</DialogTitle>
+                <DialogDescription className="mt-2 text-[#636963]">
                   Cadastre o cliente como entidade jurídica completa para que contratos e automações consumam uma única fonte de verdade.
                 </DialogDescription>
               </div>
@@ -1063,7 +961,7 @@ export function BrokerClientsPage() {
             </div>
 
             <div className="grid gap-5">
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                 <SectionTitle title="Identificação" subtitle="Base civil do cadastro." />
                 <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                   <Field label="Status comercial">
@@ -1085,7 +983,7 @@ export function BrokerClientsPage() {
                 </div>
               </section>
 
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                 <SectionTitle title="Contato e endereço" subtitle="CEP com preenchimento automático." />
                 <div className="grid gap-3 md:grid-cols-3">
                   <Field label="Telefone"><StructuredInput kind="phone" value={clientDraft.phone} onValueChange={(value) => setClientDraft((current) => ({ ...current, phone: value }))} className="h-11 rounded-xl" aria-label="Telefone" /></Field>
@@ -1129,18 +1027,18 @@ export function BrokerClientsPage() {
                 </div>
               </section>
 
-              <section className="grid gap-4 rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-5">
+              <section className="grid gap-4 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-5">
                 <SectionTitle title="Dados jurídicos e documentos" subtitle="Preparado para assinatura futura." />
                 <div className="grid gap-3 md:grid-cols-2">
                   <Field label="Representante legal"><Input value={clientDraft.legal.legalRepresentative} onChange={(event) => setClientDraft((current) => ({ ...current, legal: { ...current.legal, legalRepresentative: event.target.value } }))} className="h-11 rounded-xl" /></Field>
                   <Field label="Procuração"><Input value={clientDraft.legal.powerOfAttorney} onChange={(event) => setClientDraft((current) => ({ ...current, legal: { ...current.legal, powerOfAttorney: event.target.value } }))} className="h-11 rounded-xl" /></Field>
                 </div>
                 <Field label="Observações jurídicas">
-                  <Textarea value={clientDraft.legal.legalNotes} onChange={(event) => setClientDraft((current) => ({ ...current, legal: { ...current.legal, legalNotes: event.target.value } }))} className="min-h-24 rounded-[1rem]" />
+                  <Textarea value={clientDraft.legal.legalNotes} onChange={(event) => setClientDraft((current) => ({ ...current, legal: { ...current.legal, legalNotes: event.target.value } }))} className="min-h-24 rounded-[12px]" />
                 </Field>
                 <div className="flex flex-wrap gap-2">
                   {documentLabels.map((label) => (
-                    <label key={label} className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#4B5563]">
+                    <label key={label} className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#636963]">
                       <input type="file" accept="image/*,.pdf" className="sr-only" onChange={(event) => void appendDocuments("create", label, event.target.files)} />
                       <Upload className="size-4" />
                       {label}
@@ -1152,10 +1050,10 @@ export function BrokerClientsPage() {
             </div>
 
             <div className="flex flex-wrap justify-end gap-2">
-              <Button type="button" variant="ghost" onClick={() => setIsCreateClientOpen(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563]">
+              <Button type="button" variant="ghost" onClick={() => setIsCreateClientOpen(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963]">
                 Cancelar
               </Button>
-              <Button type="button" disabled={isCreatingClient} onClick={() => void createClient()} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white">
+              <Button type="button" disabled={isCreatingClient} onClick={() => void createClient()} className="h-10 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-[#f6f6f3]">
                 {isCreatingClient ? "Salvando..." : "Cadastrar cliente"}
               </Button>
             </div>
@@ -1169,7 +1067,7 @@ export function BrokerClientsPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="grid gap-2">
-      <span className="text-sm text-[#6B7280]">{label}</span>
+      <span className="text-sm text-[#636963]">{label}</span>
       {children}
     </label>
   )
@@ -1178,8 +1076,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function SectionTitle({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div>
-      <p className="text-sm font-semibold text-[#050505]">{title}</p>
-      <p className="mt-1 text-sm text-[#6B7280]">{subtitle}</p>
+      <p className="text-sm font-semibold text-[#17201b]">{title}</p>
+      <p className="mt-1 text-sm text-[#636963]">{subtitle}</p>
     </div>
   )
 }
@@ -1209,10 +1107,10 @@ function LeadStatusSelect({
 
 function QualityCard({ score, pending }: { score: number; pending: string[] }) {
   return (
-    <div className="rounded-[1.5rem] border border-black/[0.06] bg-[#fbfbf8] p-4">
-      <p className="text-xs uppercase tracking-[0.18em] text-[#8B95A1]">Cadastro</p>
-      <p className="mt-2 text-3xl font-semibold text-[#050505]">{score}%</p>
-      <p className="mt-2 text-sm text-[#6B7280]">
+    <div className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4">
+      <p className="text-[13px] text-[#636963]">Cadastro</p>
+      <p className="mt-2 text-3xl font-semibold text-[#17201b]">{score}%</p>
+      <p className="mt-2 text-sm text-[#636963]">
         {pending.length ? `Pendências: ${pending.slice(0, 3).join(", ")}` : "Pronto para alimentar contratos."}
       </p>
     </div>
@@ -1229,7 +1127,7 @@ function DocumentList({
   onDelete?: (document: EntityDocumentRecord) => void
 }) {
   if (!documents.length) {
-    return <p className="text-sm text-[#8B95A1]">Nenhum documento anexado ainda.</p>
+    return <p className="text-sm text-[#636963]">Nenhum documento anexado ainda.</p>
   }
 
   return (
@@ -1237,7 +1135,7 @@ function DocumentList({
       {documents.map((document) => (
         <div
           key={document.id}
-          className="flex items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#4B5563]"
+          className="flex items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#636963]"
         >
           <button
             type="button"
@@ -1250,7 +1148,7 @@ function DocumentList({
             <button
               type="button"
               onClick={() => onDelete(document)}
-              className="shrink-0 rounded-full p-1 text-[#8B95A1] transition-colors hover:bg-[#f5f5f1] hover:text-[#b42318]"
+              className="shrink-0 rounded-full p-1 text-[#636963] transition-colors hover:bg-[#f5f5f1] hover:text-[#b42318]"
               aria-label={`Remover documento ${document.name}`}
             >
               <Trash2 className="size-4" />
@@ -1320,6 +1218,14 @@ function previewCompletion(form: ClientForm) {
     score: Math.max(0, 100 - pending.length * 8),
     pending,
   }
+}
+
+function stageTone(status: LeadRecord["status"]) {
+  if (status === "NEW") return "new"
+  if (status === "CONTACTED") return "active"
+  if (status === "NEGOTIATING") return "deal"
+  if (status === "WON") return "done"
+  return "none"
 }
 
 function formatLeadSource(source: string) {

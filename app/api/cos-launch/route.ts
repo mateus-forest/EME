@@ -52,9 +52,10 @@ async function handlePOST(request: Request) {
     const result = await routeCosLaunch({
       brokerId: auth.user.broker.id,
       userId: auth.user.id,
+      brokerName: auth.user.name ?? undefined,
       request: input,
     })
-    const displayMessage = input.message?.trim() || "Ação no COS"
+    const displayMessage = input.message?.trim() || "Ação no Dot"
     const nextTitle = isDefaultCosConversationTitle(conversation.title)
       ? generateCosConversationTitle(displayMessage)
       : conversation.title

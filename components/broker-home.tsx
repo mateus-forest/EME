@@ -2,10 +2,9 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { ArrowUpRight, ArrowRight, BookOpenText, Building2, CalendarDays, Check, ChevronRight, FileSignature, MessageCircle, Plus, RefreshCw, Sparkles, UsersRound, WalletCards } from "lucide-react"
+import { Building2, CalendarDays, ChevronRight, FileSignature, MessageCircle, Plus, RefreshCw, Sparkles, UsersRound, WalletCards } from "lucide-react"
 import { BrokerPageShell } from "@/components/broker-page-shell"
 import { useBrokerProfile } from "@/components/use-broker-profile"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import styles from "./broker-home.module.css"
 
 export type BrokerHomeSummary = {
@@ -49,50 +48,87 @@ type HomeViewProps = {
   onRetry?: () => void
 }
 
+// A capa do Início muda com a hora do dia: sol na sala de manhã, piscina no fim da tarde, casa acesa à noite.
+function homeMoment(now: Date) {
+  const hour = now.getHours()
+  if (hour >= 5 && hour < 12) return { greeting: "Bom dia", photo: "/landing-2026/premium/sala.webp", position: "50% 62%" }
+  if (hour >= 12 && hour < 18) return { greeting: "Boa tarde", photo: "/landing-2026/premium/piscina.webp", position: "50% 58%" }
+  return { greeting: "Boa noite", photo: "/landing-2026/premium/hero-a.webp", position: "50% 62%" }
+}
+
 export function BrokerHomeView({ name, photoUrl, summary, loading = false, error = false, onRetry }: HomeViewProps) {
   const firstName = name.trim().split(/\s+/)[0]
   const ready = !loading && !error && summary !== null
   const priorities = ready ? [
-    { count: summary.pending.unattendedLeads, label: "Contatos sem atendimento", detail: "Retome a conversa com quem demonstrou interesse.", href: "/corretor/clientes", icon: MessageCircle },
-    { count: summary.pending.pendingAgenda, label: "Compromissos pendentes", detail: "Confira os compromissos de hoje e os atrasados.", href: "/corretor/agenda", icon: CalendarDays },
-    { count: summary.pending.awaitingSignature, label: "Contratos para assinatura", detail: "Acompanhe a próxima etapa da negociação.", href: "/corretor/documentos/contratos", icon: FileSignature },
-    { count: summary.pending.overdueFinancialReceipts, label: "Recebimentos atrasados", detail: "Revise os valores que precisam de acompanhamento.", href: "/corretor/financeiro", icon: WalletCards },
-    { count: summary.pending.draftDocuments, label: "Documentos em rascunho", detail: "Continue de onde parou.", href: "/corretor/documentos", icon: FileSignature },
+    { count: summary.pending.unattendedLeads, label: "Contatos sem atendimento", detail: "Quem demonstrou interesse e ainda espera resposta", href: "/corretor/clientes", icon: MessageCircle },
+    { count: summary.pending.pendingAgenda, label: "Compromissos pendentes", detail: "Visitas e retornos de hoje, mais os atrasados", href: "/corretor/agenda", icon: CalendarDays },
+    { count: summary.pending.awaitingSignature, label: "Contratos para assinatura", detail: "Propostas aceitas esperando assinatura", href: "/corretor/documentos/contratos", icon: FileSignature },
+    { count: summary.pending.overdueFinancialReceipts, label: "Recebimentos atrasados", detail: "Valores vencidos que ainda não entraram", href: "/corretor/financeiro", icon: WalletCards },
+    { count: summary.pending.draftDocuments, label: "Documentos em rascunho", detail: "Propostas e contratos que você começou", href: "/corretor/documentos", icon: FileSignature },
   ].filter((item) => item.count > 0) : []
+
+  const todayLabel = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })
+  const today = todayLabel.charAt(0).toUpperCase() + todayLabel.slice(1)
+  const moment = homeMoment(new Date())
+  const totalPending = priorities.reduce((total, item) => total + item.count, 0)
+  const shortcuts = [
+    { title: "Meus imóveis", meta: ready ? `${summary.activePropertiesCount} ${summary.activePropertiesCount === 1 ? "ativo" : "ativos"}` : "", href: "/corretor/imoveis", icon: Building2 },
+    { title: "Clientes", meta: "", href: "/corretor/clientes", icon: UsersRound },
+    { title: "Agenda", meta: "", href: "/corretor/agenda", icon: CalendarDays },
+    { title: "Negócios", meta: "", href: "/corretor/negocios", icon: FileSignature },
+    { title: "Studio IA", meta: "", href: "/corretor/studio-ia", icon: Sparkles },
+  ]
 
   return <div className={styles.home}>
     <section className={styles.intro} aria-label="Boas-vindas">
-      <div className={styles.identity}>
-        <Avatar className={styles.avatar}><AvatarImage src={photoUrl} alt={name || "Seu perfil"} /><AvatarFallback>{firstName?.slice(0, 1) || "E"}</AvatarFallback></Avatar>
-        <div><p className={styles.eyebrow}>SEU ESPAÇO NO EME</p><h1>{firstName ? `Olá, ${firstName}.` : "Boas-vindas ao EME."}</h1><p className={styles.subtitle}>Tudo o que você precisa para seguir em frente.</p></div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={styles.introPhoto} src={moment.photo} alt="" style={{ objectPosition: moment.position }} />
+      <div className={styles.introShade} aria-hidden="true" />
+      <div className={styles.introBody}>
+        <div className={styles.identity}>
+          <div className={styles.portrait}>
+            {photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photoUrl} alt={name || "Seu perfil"} />
+            ) : <span aria-hidden="true">{firstName?.slice(0, 1) || "E"}</span>}
+          </div>
+          <div className={styles.greeting}>
+            <h1>{moment.greeting}{firstName ? `, ${firstName}` : ""}.</h1>
+            <p className={styles.who}>{today}. {ready ? (priorities.length > 0 ? `${totalPending} ${totalPending === 1 ? "item pede" : "itens pedem"} sua atenção.` : "Nada pendente por aqui.") : "Seu dia no EME."}</p>
+          </div>
+        </div>
+        <Link href="/corretor/novo-imovel" className={styles.primary}><Plus size={17} aria-hidden="true" /> Adicionar imóvel</Link>
       </div>
-      <Link href="/corretor/novo-imovel" className={styles.primary}><Plus size={17} /> Adicionar imóvel</Link>
     </section>
+
+    <div className={styles.grid}>
+      <section className={styles.today} aria-labelledby="home-priorities-title" aria-busy={loading}>
+        <div className={styles.heading}><h2 id="home-priorities-title">Para hoje</h2></div>
+        {loading ? <div className={styles.list} role="status" aria-label="Buscando suas pendências">{[0, 1, 2].map((index) => <div key={index} className={styles.skeleton} />)}</div>
+          : error || !summary ? <div className={styles.status} role="status"><p>Não foi possível carregar suas pendências. Os atalhos ao lado continuam funcionando.</p><button onClick={onRetry} type="button"><RefreshCw size={15} aria-hidden="true" /> Tentar novamente</button></div>
+          : priorities.length === 0 ? <div className={styles.empty}><h3>Nada pendente por aqui</h3><p>Atendimentos, agenda, assinaturas e recebimentos em dia</p></div>
+          : <div className={styles.list}>{priorities.map((item) => <Link href={item.href} key={item.href} className={styles.row}><span className={styles.count}>{item.count}</span><div><h3>{item.label}</h3><p>{item.detail}</p></div><span className={styles.rowGo} aria-hidden="true"><ChevronRight size={18} /></span></Link>)}</div>}
+      </section>
+
+      <div className={styles.side}>
+        <nav aria-labelledby="home-shortcuts-title">
+          <div className={styles.heading}><h2 id="home-shortcuts-title">Atalhos</h2></div>
+          <div className={styles.links}>{shortcuts.map((item) => <Link className={styles.link} href={item.href} key={item.href}><item.icon size={19} strokeWidth={1.6} aria-hidden="true" /><span>{item.title}</span>{item.meta ? <small>{item.meta}</small> : null}</Link>)}</div>
+        </nav>
+        <aside className={styles.assistant} aria-labelledby="home-assistant-title">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={styles.dot} src="/dot/dot-eme.webp" alt="" width={96} height={96} />
+          <h2 id="home-assistant-title">Pergunte ao Dot</h2>
+          <p>O Dot lê sua agenda, seus clientes e seu financeiro e responde em poucas linhas.</p>
+          <Link href="/corretor/cos" className={styles.assistantAction}><MessageCircle size={16} aria-hidden="true" /> Abrir o Dot</Link>
+          <Link href="/corretor/suporte" className={styles.support}>Falar com o suporte</Link>
+        </aside>
+      </div>
+    </div>
 
     <section className={styles.catalog} aria-labelledby="home-catalog-title">
-      <div className={styles.catalogCopy}><span className={styles.catalogLabel}><BookOpenText size={16} /> SEU CATÁLOGO</span><h2 id="home-catalog-title">Sua carteira. Sua vitrine.</h2><p>Organize seus imóveis e leve as melhores oportunidades aos seus clientes.</p><Link href="/corretor/catalogo" className={styles.catalogAction}>Gerenciar catálogo <ArrowUpRight size={17} /></Link></div>
-      <div className={styles.catalogMark} aria-hidden="true"><BookOpenText strokeWidth={0.8} /></div>
+      <div className={styles.catalogCopy}><h2 id="home-catalog-title">Seu catálogo público</h2><p>Os imóveis publicados aparecem com seu nome e seu CRECI. É o endereço que você manda para os clientes.</p><Link href="/corretor/catalogo" className={styles.catalogAction}>Editar catálogo</Link></div>
+      <div className={styles.catalogPhoto} style={{ backgroundImage: "url(/landing-2026/assets/casa.webp)" }} role="img" aria-label="Fachada de uma casa com jardim" />
     </section>
-
-    <section aria-labelledby="home-shortcuts-title" className={styles.section}>
-      <div className={styles.sectionHeading}><h2 id="home-shortcuts-title">O que vamos fazer?</h2><span>Acessos rápidos</span></div>
-      <div className={styles.shortcuts}>
-        {[
-          { title: "Meus imóveis", description: ready ? `${summary.activePropertiesCount} ${summary.activePropertiesCount === 1 ? "imóvel ativo" : "imóveis ativos"}` : "Organize sua carteira", href: "/corretor/imoveis", icon: Building2 },
-          { title: "Clientes", description: "Relacionamentos e contatos", href: "/corretor/clientes", icon: UsersRound },
-          { title: "Agenda", description: "Visitas e compromissos", href: "/corretor/agenda", icon: CalendarDays },
-          { title: "Studio IA", description: "Crie materiais para divulgar", href: "/corretor/studio-ia", icon: Sparkles },
-        ].map((item) => <Link className={styles.shortcut} href={item.href} key={item.href}><div className={styles.shortcutTop}><item.icon size={22} strokeWidth={1.6} /><ArrowUpRight size={15} /></div><h3>{item.title}</h3><p>{item.description}</p></Link>)}
-      </div>
-    </section>
-
-    <div className={styles.lowerGrid}>
-      <section className={styles.priorities} aria-labelledby="home-priorities-title" aria-busy={loading}>
-        <div className={styles.sectionHeading}><h2 id="home-priorities-title">Precisa da sua atenção</h2>{ready && priorities.length > 0 ? <span>{priorities.length} {priorities.length === 1 ? "categoria" : "categorias"}</span> : null}</div>
-        {loading ? <div className={styles.status} role="status"><RefreshCw size={18} /><p>Buscando suas pendências…</p></div> : error || !summary ? <div className={styles.status} role="status"><p>Não foi possível carregar o resumo. Seus acessos continuam disponíveis.</p><button onClick={onRetry} type="button"><RefreshCw size={15} /> Tentar novamente</button></div> : priorities.length === 0 ? <div className={styles.empty}><span><Check size={23} /></span><div><h3>Nenhuma pendência por aqui.</h3><p>Atendimentos, agenda, assinaturas e recebimentos sem alertas no momento.</p></div></div> : <div className={styles.priorityList}>{priorities.map((item) => <Link href={item.href} key={item.href} className={styles.priority}><item.icon size={19} strokeWidth={1.6} /><div><h3>{item.label}</h3><p>{item.detail}</p></div><span className={styles.count}>{item.count}</span><ChevronRight size={16} /></Link>)}</div>}
-      </section>
-      <aside className={styles.assistant} aria-labelledby="home-assistant-title"><span className={styles.assistantIcon}><Sparkles size={22} strokeWidth={1.5} /></span><p className={styles.eyebrow}>ASSISTENTE EME · COS</p><h2 id="home-assistant-title">Uma ajuda para o próximo passo.</h2><p>Consulte seus dados e peça ajuda para organizar sua rotina.</p><Link href="/corretor/cos" className={styles.assistantAction}>Abrir assistente <ArrowRight size={17} /></Link><Link href="/corretor/suporte" className={styles.support}>Precisa de suporte?</Link></aside>
-    </div>
-    <footer className={styles.footer}>Seu trabalho, com mais clareza.<span>EME</span></footer>
   </div>
 }

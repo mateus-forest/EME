@@ -54,7 +54,7 @@ export function BrokerAccountPage() {
         <div
           role="tablist"
           aria-label="Seções da conta"
-          className="grid w-full min-w-0 max-w-full grid-cols-3 gap-1 rounded-[var(--broker-radius-lg)] border border-[var(--broker-border)] bg-[var(--broker-surface)] p-1.5 shadow-[var(--broker-shadow)] sm:flex"
+          className="flex w-full min-w-0 max-w-full gap-2 overflow-x-auto"
         >
           {ACCOUNT_TABS.map((tab) => {
             const Icon = tab.icon
@@ -67,13 +67,13 @@ export function BrokerAccountPage() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => selectTab(tab.id)}
-                className={`flex min-w-0 items-center justify-center gap-1.5 rounded-[1rem] px-1.5 py-2 text-[11px] font-semibold transition-colors sm:flex-1 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-colors ${
                   isActive
-                    ? "bg-[#009b3a] text-white shadow-md shadow-[#009b3a]/15"
-                    : "text-[#667085] hover:bg-[#f6f7f5] hover:text-[#111111]"
+                    ? "border-[#17201b] bg-[#17201b] text-[#f6f6f3]"
+                    : "border-[#c9cdc7] text-[#17201b] hover:border-[#17201b]"
                 }`}
               >
-                <Icon className="size-4" />
+                <Icon className="size-4" aria-hidden="true" />
                 {tab.label}
               </button>
             )
@@ -330,7 +330,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
       )}
 
       {feedback && (
-        <div className={`flex items-center gap-3 rounded-[var(--broker-radius-md)] border px-4 py-3 text-sm ${feedbackTone === "success" ? "border-[#009b3a]/20 bg-[#009b3a]/10 text-[#007f31]" : "border-red-200 bg-red-50 text-red-700"}`}>
+        <div className={`flex items-center gap-3 rounded-[var(--broker-radius-md)] border px-4 py-3 text-sm ${feedbackTone === "success" ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]" : "border-red-200 bg-red-50 text-red-700"}`}>
           <CheckCircle2 className="size-4 shrink-0" />
           <span>{feedback}</span>
         </div>
@@ -341,8 +341,8 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
           <>
         <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)] xl:row-span-2">
           <CardHeader className="border-b border-[var(--broker-border)] px-4 py-4">
-            <CardTitle className="flex items-center gap-2.5 text-lg text-[#050505]">
-              <span className="flex size-9 items-center justify-center rounded-xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+            <CardTitle className="flex items-center gap-2.5 text-lg text-[#17201b]">
+              <span className="flex size-9 items-center justify-center rounded-xl border border-transparent bg-[#eef0ec] text-[#17201b]">
                 <UserRound className="size-4.5" />
               </span>
               Dados pessoais
@@ -350,8 +350,8 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
           </CardHeader>
           <CardContent className="grid gap-4 p-4">
             <div className="grid gap-3">
-              <Label className="text-sm font-medium text-[#5F6B7A]">Foto do perfil</Label>
-              <p className="-mt-1 text-xs leading-5 text-[#7B8491]">
+              <Label className="text-sm font-medium text-[#636963]">Foto do perfil</Label>
+              <p className="-mt-1 text-[13px] leading-5 text-[#636963]">
                 JPG ou PNG, até {formatMegabytes(MAX_PHOTO_SOURCE_BYTES)}, recomendado 500 × 500 px.
               </p>
               <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3 sm:gap-4">
@@ -363,7 +363,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                   className="sr-only"
                   onChange={(event) => handlePhotoChange(event.target.files?.[0] ?? null)}
                 />
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/[0.06] bg-white/80 text-lg text-[#5F6B7A]">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/[0.06] bg-white text-lg text-[#636963]">
                   {photoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={photoUrl} alt={fullName} className="block h-full w-full max-w-full object-cover" />
@@ -375,7 +375,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                   type="button"
                   variant="ghost"
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-10 rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                  className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                 >
                   <Camera className="size-4" />
                   Trocar foto
@@ -389,7 +389,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
               <Field id="email" label="Email" type="email" value={email} onChange={setEmail} error={errors.email} placeholder="voce@exemplo.com" />
               <div className="grid gap-2">
                 <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor="creci" className="text-sm font-medium text-[#5F6B7A]">CRECI</Label>
+                  <Label htmlFor="creci" className="text-sm font-medium text-[#636963]">CRECI</Label>
                   <CreciVerificationStatus
                     status={
                       creci === profile.creci && creciUf === profile.creciUf
@@ -404,7 +404,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                     aria-label="UF do CRECI"
                     value={creciUf}
                     onChange={(event) => setCreciUf(event.target.value)}
-                    className="h-11 rounded-[1rem] border border-black/[0.06] bg-white/80 px-3 text-sm text-[#050505] outline-none focus:border-[#009b3a] focus:ring-2 focus:ring-[#009b3a]/15"
+                    className="h-11 rounded-[12px] border border-black/[0.06] bg-white px-3 text-sm text-[#17201b] outline-none focus:border-[#138a3e] focus:ring-2 focus:ring-[#138a3e]/15"
                   >
                     <option value="">UF</option>
                     {CRECI_UF_OPTIONS.map((uf) => <option key={uf} value={uf}>{uf}</option>)}
@@ -416,10 +416,10 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                     inputMode="text"
                     pattern="[0-9]+(?:[ -]*[A-Za-z]{1,3})?"
                     placeholder="000000 ou 000000 F"
-                    className="h-11 rounded-[1rem] border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#9CA3AF]"
+                    className="h-11 rounded-[12px] border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#9CA3AF]"
                   />
                 </div>
-                {(errors.creciUf || errors.creci) ? <p className="text-xs text-red-600">{errors.creciUf || errors.creci}</p> : null}
+                {(errors.creciUf || errors.creci) ? <p className="text-[13px] text-red-600">{errors.creciUf || errors.creci}</p> : null}
               </div>
             </div>
 
@@ -434,13 +434,13 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                 error={errors.whatsApp}
                 placeholder="(11) 99999-9999"
               />
-              <p className="-mt-1 text-xs leading-5 text-[#7B8491]">
+              <p className="-mt-1 text-[13px] leading-5 text-[#636963]">
                 Este número será utilizado para receber os contatos dos clientes e leads gerados pelos seus anúncios e catálogo.
               </p>
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="description" className="text-sm font-medium text-[#5F6B7A]">
+              <Label htmlFor="description" className="text-sm font-medium text-[#636963]">
                 Descrição do corretor
               </Label>
               <Textarea
@@ -448,7 +448,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="Conte em poucas linhas sua especialidade e região de atuação."
-                className="min-h-24 rounded-[1rem] border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#9CA3AF]"
+                className="min-h-24 rounded-[12px] border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#9CA3AF]"
               />
             </div>
           </CardContent>
@@ -456,8 +456,8 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
 
         <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
           <CardHeader className="border-b border-[var(--broker-border)] px-4 py-4">
-            <CardTitle className="flex items-center gap-2.5 text-lg text-[#050505]">
-              <span className="flex size-9 items-center justify-center rounded-xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+            <CardTitle className="flex items-center gap-2.5 text-lg text-[#17201b]">
+              <span className="flex size-9 items-center justify-center rounded-xl border border-transparent bg-[#eef0ec] text-[#17201b]">
                 <Palette className="size-4.5" />
               </span>
               Identidade visual do Studio IA
@@ -465,10 +465,10 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
           </CardHeader>
           <CardContent className="grid gap-4 p-4">
             <div className="grid gap-2">
-              <Label htmlFor="brandColor" className="text-sm font-medium text-[#5F6B7A]">
+              <Label htmlFor="brandColor" className="text-sm font-medium text-[#636963]">
                 Cor de destaque
               </Label>
-              <p className="-mt-1 text-xs leading-5 text-[#7B8491]">
+              <p className="-mt-1 text-[13px] leading-5 text-[#636963]">
                 Usada nos ícones, divisórias e preço das imagens geradas para Post Feed e Story.
               </p>
               <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
@@ -477,20 +477,20 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                   type="color"
                   value={brandColor || DEFAULT_STUDIO_ACCENT_COLOR}
                   onChange={(event) => setBrandColor(event.target.value)}
-                  className="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-black/[0.06] bg-white/80 p-1"
+                  className="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-black/[0.06] bg-white p-1"
                 />
                 <Input
                   value={brandColor}
                   onChange={(event) => setBrandColor(event.target.value.trim())}
                   placeholder={DEFAULT_STUDIO_ACCENT_COLOR}
-                  className="h-11 min-w-0 flex-1 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#9CA3AF] focus-visible:ring-[#009b3a]/35"
+                  className="h-11 min-w-0 flex-1 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#9CA3AF] focus-visible:ring-[#138a3e]/35"
                 />
                 {brandColor ? (
                   <Button
                     type="button"
                     variant="ghost"
                     onClick={() => setBrandColor("")}
-                    className="h-11 shrink-0 rounded-xl px-3 text-xs text-[#7B8491] hover:bg-white hover:text-[#050505]"
+                    className="h-11 shrink-0 rounded-xl px-3 text-[13px] text-[#636963] hover:bg-white hover:text-[#17201b]"
                   >
                     Usar padrão
                   </Button>
@@ -499,8 +499,8 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
             </div>
 
             <div className="grid gap-3">
-              <Label className="text-sm font-medium text-[#5F6B7A]">Logo (pessoal ou da sua imobiliária)</Label>
-              <p className="-mt-1 text-xs leading-5 text-[#7B8491]">
+              <Label className="text-sm font-medium text-[#636963]">Logo (pessoal ou da sua imobiliária)</Label>
+              <p className="-mt-1 text-[13px] leading-5 text-[#636963]">
                 JPG, PNG ou SVG, até {formatMegabytes(MAX_PHOTO_SOURCE_BYTES)}. Exibido como marca d&apos;água opcional
                 no rodapé das imagens geradas para Post Feed e Story — sem logo, nenhuma marca d&apos;água aparece.
               </p>
@@ -513,7 +513,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                   className="sr-only"
                   onChange={(event) => handleLogoChange(event.target.files?.[0] ?? null)}
                 />
-                <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-black/[0.06] bg-white/80 text-xs text-[#5F6B7A]">
+                <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-[14px] border border-black/[0.06] bg-white text-[13px] text-[#636963]">
                   {logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={logoUrl} alt="Logo" className="block h-auto max-h-full w-auto max-w-full object-contain" />
@@ -525,7 +525,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                   type="button"
                   variant="ghost"
                   onClick={() => logoInputRef.current?.click()}
-                  className="h-10 rounded-xl border border-black/[0.06] bg-white/80 px-4 text-[#4B5563] hover:bg-white hover:text-[#050505]"
+                  className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]"
                 >
                   <Camera className="size-4" />
                   {logoUrl ? "Trocar logo" : "Adicionar logo"}
@@ -535,7 +535,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                     type="button"
                     variant="ghost"
                     onClick={() => setLogoUrl("")}
-                    className="h-10 shrink-0 rounded-xl px-3 text-xs text-[#7B8491] hover:bg-white hover:text-[#050505]"
+                    className="h-10 shrink-0 rounded-xl px-3 text-[13px] text-[#636963] hover:bg-white hover:text-[#17201b]"
                   >
                     Remover
                   </Button>
@@ -550,7 +550,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
                   type="checkbox"
                   checked={showAgencyWatermark}
                   onChange={(event) => setShowAgencyWatermark(event.target.checked)}
-                  className="mt-0.5 size-4 shrink-0 accent-[#009b3a]"
+                  className="mt-0.5 size-4 shrink-0 accent-[#138a3e]"
                 />
                 <span className="text-sm leading-6 text-[#44505F]">
                   Mostrar a marca d&apos;água de {profile.agencyName || "sua imobiliária"} no rodapé das imagens geradas
@@ -563,8 +563,8 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
         ) : (
         <Card className="rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
           <CardHeader className="border-b border-[var(--broker-border)] px-4 py-4">
-            <CardTitle className="flex items-center gap-2.5 text-lg text-[#050505]">
-              <span className="flex size-9 items-center justify-center rounded-xl border border-[#009b3a]/20 bg-[#009b3a]/10 text-[#009b3a]">
+            <CardTitle className="flex items-center gap-2.5 text-lg text-[#17201b]">
+              <span className="flex size-9 items-center justify-center rounded-xl border border-transparent bg-[#eef0ec] text-[#17201b]">
                 <ShieldCheck className="size-4.5" />
               </span>
               Alterar senha
@@ -582,8 +582,8 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
       {section === "security" ? <AccountSecuritySection /> : null}
 
       <div className="flex flex-col gap-3 rounded-[var(--broker-radius-lg)] border border-[var(--broker-border)] bg-[var(--broker-surface)] p-4 shadow-[var(--broker-shadow)] sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3 text-sm text-[#6B7280]">
-          <span className="flex size-10 items-center justify-center rounded-2xl border border-black/[0.06] bg-white/80 text-[#5F6B7A]">
+        <div className="flex items-center gap-3 text-sm text-[#636963]">
+          <span className="flex size-10 items-center justify-center rounded-[14px] border border-black/[0.06] bg-white text-[#636963]">
             <LockKeyhole className="size-4" />
           </span>
           <p>
@@ -593,7 +593,7 @@ function AccountForm({ section }: { section: Exclude<AccountTab, "billing"> }) {
           </p>
         </div>
 
-        <Button disabled={isSaving || isLoading} className="h-11 rounded-xl bg-[#009b3a] px-5 text-sm font-semibold text-white shadow-lg shadow-[#009b3a]/20 transition-all hover:bg-[#008633] hover:shadow-[#009b3a]/30">
+        <Button disabled={isSaving || isLoading} className="h-11 rounded-xl bg-[#17201b] px-5 text-sm font-semibold text-[#f6f6f3] transition-all hover:bg-[#138a3e]">
           {isSaving ? "Salvando..." : section === "profile" ? "Salvar perfil" : "Alterar senha"}
         </Button>
       </div>
@@ -607,7 +607,7 @@ const CRECI_STATUS_PRESENTATION = {
   VERIFIED: {
     label: "CRECI verificado",
     icon: CheckCircle2,
-    className: "border-[#009b3a]/20 bg-[#009b3a]/10 text-[#007f31]",
+    className: "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]",
   },
   REJECTED: {
     label: "CRECI não verificado",
@@ -622,7 +622,7 @@ const CRECI_STATUS_PRESENTATION = {
   PENDING: {
     label: "Verificação pendente",
     icon: Clock3,
-    className: "border-black/[0.08] bg-[#f4f5f3] text-[#667085]",
+    className: "border-black/[0.08] bg-[#f4f5f3] text-[#636963]",
   },
 } satisfies Record<CreciStatus, { label: string; icon: typeof CheckCircle2; className: string }>
 
@@ -634,7 +634,7 @@ function CreciVerificationStatus({ status }: { status: CreciStatus }) {
     <span
       title={presentation.label}
       aria-label={presentation.label}
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-semibold ${presentation.className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[13px] font-semibold ${presentation.className}`}
     >
       <Icon className="size-3.5" />
       {presentation.label}
@@ -656,15 +656,15 @@ type FieldProps = {
 function Field({ id, label, value, onChange, error, placeholder, type = "text", kind }: FieldProps) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor={id} className="text-sm font-medium text-[#5F6B7A]">
+      <Label htmlFor={id} className="text-sm font-medium text-[#636963]">
         {label}
       </Label>
       {kind ? (
-        <StructuredInput kind={kind} id={id} value={value} onValueChange={(nextValue) => onChange(nextValue)} placeholder={placeholder} aria-label={label} className="h-11 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#9CA3AF] focus-visible:ring-[#009b3a]/35" />
+        <StructuredInput kind={kind} id={id} value={value} onValueChange={(nextValue) => onChange(nextValue)} placeholder={placeholder} aria-label={label} className="h-11 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#9CA3AF] focus-visible:ring-[#138a3e]/35" />
       ) : (
-        <Input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-11 rounded-xl border-black/[0.06] bg-white/80 text-[#050505] placeholder:text-[#9CA3AF] focus-visible:ring-[#009b3a]/35" />
+        <Input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-11 rounded-xl border-black/[0.06] bg-white text-[#17201b] placeholder:text-[#9CA3AF] focus-visible:ring-[#138a3e]/35" />
       )}
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-[13px] text-red-600">{error}</p>}
     </div>
   )
 }

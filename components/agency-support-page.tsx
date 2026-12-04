@@ -69,24 +69,24 @@ export function AgencySupportPage() {
       subtitle="Resolva dúvidas rapidamente ou fale com a nossa equipe"
     >
       <div className="grid gap-6">
-        <section className="rounded-[1.5rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.94),rgba(14,14,14,0.9))] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.16)]">
+        <section className="rounded-[1.5rem] border border-[#dfe2dc] bg-white p-5 shadow-none">
           <div className="relative max-w-xl">
-            <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-white/35" />
+            <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[#636963]" />
             <InputSearch value={search} onChange={setSearch} />
           </div>
         </section>
 
         {normalizedSearch && (
-          <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white/65">
+          <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-3 text-sm text-[#636963]">
             Filtrando resultados...
           </div>
         )}
 
         <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="grid gap-6">
-            <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <CardHeader className="px-6 py-5">
-                <CardTitle className="text-xl text-white">Perguntas frequentes</CardTitle>
+                <CardTitle className="text-xl text-[#17201b]">Perguntas frequentes</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-3 p-5 pt-0">
                 {filteredFaqs.map((faq, index) => {
@@ -97,38 +97,38 @@ export function AgencySupportPage() {
                       key={faq.question}
                       type="button"
                       onClick={() => setOpenIndex(isOpen ? null : index)}
-                      className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4 text-left transition-colors hover:bg-white/[0.05]"
+                      className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4 text-left transition-colors hover:bg-[#eef0ec]"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <p className="font-medium text-white">{faq.question}</p>
+                        <p className="font-medium text-[#17201b]">{faq.question}</p>
                         <ChevronDown
-                          className={`size-4 shrink-0 text-white/45 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                          className={`size-4 shrink-0 text-[#636963] transition-transform ${isOpen ? "rotate-180" : ""}`}
                         />
                       </div>
-                      {isOpen && <p className="mt-3 text-sm leading-6 text-white/65">{faq.answer}</p>}
+                      {isOpen && <p className="mt-3 text-sm leading-6 text-[#636963]">{faq.answer}</p>}
                     </button>
                   )
                 })}
                 {filteredFaqs.length === 0 && (
-                  <div className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] px-4 py-6 text-sm text-white/55">
+                  <div className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-6 text-sm text-[#636963]">
                     Nenhuma ajuda encontrada.
                   </div>
                 )}
               </CardContent>
             </Card>
 
-            <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <CardHeader className="px-6 py-5">
-                <CardTitle className="text-xl text-white">Dicas rápidas</CardTitle>
+                <CardTitle className="text-xl text-[#17201b]">Dicas rápidas</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-3 p-5 pt-0 md:grid-cols-3">
                 {filteredTips.map((tip) => (
-                  <div key={tip} className="rounded-[1.25rem] border border-white/[0.08] bg-white/[0.03] p-4">
-                    <div className="flex items-center gap-2 text-white/50">
-                      <Sparkles className="size-4 text-[#69F0AE]" />
+                  <div key={tip} className="rounded-[1.25rem] border border-[#dfe2dc] bg-[#fafaf8] p-4">
+                    <div className="flex items-center gap-2 text-[#636963]">
+                      <Sparkles className="size-4 text-[#0f6e31]" />
                       <span className="text-sm">Dica</span>
                     </div>
-                    <p className="mt-3 text-sm leading-6 text-white/70">{tip}</p>
+                    <p className="mt-3 text-sm leading-6 text-[#636963]">{tip}</p>
                   </div>
                 ))}
               </CardContent>
@@ -136,19 +136,19 @@ export function AgencySupportPage() {
           </div>
 
           <div className="grid gap-6">
-            <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <CardHeader className="px-6 py-5">
-                <CardTitle className="text-xl text-white">Falar com suporte</CardTitle>
+                <CardTitle className="text-xl text-[#17201b]">Falar com suporte</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-3 p-6 pt-0">
-                <p className="text-sm leading-6 text-white/60">Respondemos o mais rápido possível.</p>
-                <Button className="h-10 rounded-xl bg-[#25D366] text-sm font-semibold text-white hover:bg-[#2fe06f]">
+                <p className="text-sm leading-6 text-[#636963]">Respondemos o mais rápido possível.</p>
+                <Button className="h-10 rounded-xl bg-[#25D366] text-sm font-semibold text-[#17201b] hover:bg-[#2fe06f]">
                   <MessageCircle className="size-4" />
                   WhatsApp
                 </Button>
                 <Button
                   variant="ghost"
-                  className="h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] text-white/75 hover:bg-white/[0.08] hover:text-white"
+                  className="h-10 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
                 >
                   <Mail className="size-4" />
                   suporte@eme.com
@@ -156,29 +156,29 @@ export function AgencySupportPage() {
               </CardContent>
             </Card>
 
-            <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <CardHeader className="px-6 py-5">
-                <CardTitle className="text-xl text-white">Status do sistema</CardTitle>
+                <CardTitle className="text-xl text-[#17201b]">Status do sistema</CardTitle>
               </CardHeader>
               <CardContent className="p-6 pt-0">
-                <div className="rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 p-4">
-                  <div className="flex items-center gap-2 text-[#69F0AE]">
+                <div className="rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 p-4">
+                  <div className="flex items-center gap-2 text-[#0f6e31]">
                     <Wrench className="size-4" />
                     <span className="text-sm font-medium">Tudo funcionando normalmente</span>
                   </div>
-                  <p className="mt-2 text-sm text-white/65">
+                  <p className="mt-2 text-sm text-[#636963]">
                     Nenhuma instabilidade detectada no portal da imobiliária.
                   </p>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <Card className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <CardContent className="flex items-center gap-3 p-5">
-                <div className="flex size-10 items-center justify-center rounded-2xl border border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]">
+                <div className="flex size-10 items-center justify-center rounded-2xl border border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]">
                   <LifeBuoy className="size-4" />
                 </div>
-                <p className="text-sm text-white/65">
+                <p className="text-sm text-[#636963]">
                   Se precisar de ajuda, você consegue resolver rápido por aqui.
                 </p>
               </CardContent>
@@ -196,7 +196,7 @@ function InputSearch({ value, onChange }: { value: string; onChange: (value: str
       value={value}
       onChange={(event) => onChange(event.target.value)}
       placeholder="Buscar ajuda..."
-      className="h-11 w-full rounded-full border border-white/[0.08] bg-white/[0.04] pl-11 pr-4 text-sm text-white outline-none placeholder:text-white/35"
+      className="h-11 w-full rounded-full border border-[#dfe2dc] bg-[#fafaf8] pl-11 pr-4 text-sm text-[#17201b] outline-none placeholder:text-[#636963]"
     />
   )
 }

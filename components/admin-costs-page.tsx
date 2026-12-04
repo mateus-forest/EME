@@ -52,7 +52,7 @@ export function AdminCostsPage() {
             <div className="grid gap-3 md:grid-cols-3">
               {data.categories.map((item) => (
                 <div key={item.label} className="rounded-2xl bg-slate-50 p-4">
-                  <span className="text-xs uppercase tracking-wide text-slate-500">{item.label}</span>
+                  <span className="text-xs tracking-wide text-slate-500">{item.label}</span>
                   <strong className="mt-2 block text-xl text-slate-900">{money(item.costBrl)}</strong>
                   <span className="mt-1 block text-xs text-slate-500">{item.operations} operações</span>
                 </div>

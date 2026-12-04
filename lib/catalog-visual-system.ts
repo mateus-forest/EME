@@ -1,20 +1,23 @@
+// Superfícies das páginas públicas (catálogo e Marketplace) no sistema visual premium do EME:
+// papel frio, cartões brancos com linha fina, ações em tinta, sem vidro fosco nem sombras coloridas.
+// Os nomes de classe eme-catalog-* ficam porque o tema escuro do catálogo se apoia neles.
 export const CATALOG_PAGE_BACKGROUND_CLASS =
-  "eme-broker-catalog min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_88%_5%,rgba(232,222,207,.38),transparent_30%),linear-gradient(180deg,#f7f5f1_0%,#f2f0eb_100%)] font-[family-name:var(--font-geist-sans)] text-[#1f2937]"
+  "eme-broker-catalog min-h-screen overflow-x-hidden bg-[#f6f6f3] font-[family-name:var(--font-eme-portal)] text-[#17201b]"
 
 export const CATALOG_GLASS_SURFACE_CLASS =
-  "eme-catalog-glass-surface relative overflow-hidden rounded-[1.15rem] border border-white/80 bg-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,.94),0_10px_28px_rgba(41,45,39,.07)] backdrop-blur-[18px] backdrop-saturate-[1.12]"
+  "eme-catalog-glass-surface relative overflow-hidden rounded-[14px] border border-[#dfe2dc] bg-white"
 
 export const CATALOG_DIALOG_SURFACE_CLASS =
-  "eme-catalog-dialog-surface border-white/80 bg-[rgba(247,245,241,.94)] text-[#1f2937] shadow-[inset_0_1px_0_rgba(255,255,255,.96),0_24px_70px_rgba(35,39,34,.18)] backdrop-blur-[24px] backdrop-saturate-[1.12] [&>button]:rounded-full [&>button]:border [&>button]:border-white/80 [&>button]:bg-white/70 [&>button]:p-2 [&>button]:shadow-[0_5px_16px_rgba(35,39,34,.09)]"
+  "eme-catalog-dialog-surface border-[#dfe2dc] bg-white text-[#17201b] shadow-[0_12px_32px_rgba(23,32,27,.10)] [&>button]:rounded-full [&>button]:border [&>button]:border-[#dfe2dc] [&>button]:bg-white [&>button]:p-2"
 
 export const CATALOG_INPUT_CLASS =
-  "eme-catalog-input rounded-[.8rem] border-[#e5e1da] bg-white/72 text-[#171b17] shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_3px_10px_rgba(36,42,36,.04)] placeholder:text-[#858984] focus-visible:border-[#cfc8bc] focus-visible:ring-1 focus-visible:ring-[#d8d1c5]"
+  "eme-catalog-input rounded-[10px] border-[#c9cdc7] bg-white text-[#17201b] placeholder:text-[#636963] focus-visible:border-[#17201b] focus-visible:ring-0"
 
 export const CATALOG_PRIMARY_CTA_CLASS =
-  "rounded-full bg-[#153d30] font-medium text-white shadow-[0_8px_20px_rgba(21,61,48,.18)] transition hover:bg-[#102f25]"
+  "rounded-full bg-[#17201b] font-medium text-[#f6f6f3] transition-colors hover:bg-[#138a3e]"
 
 export const CATALOG_SECONDARY_CTA_CLASS =
-  "eme-catalog-secondary-cta rounded-full border border-[#e1ddd5] bg-white/68 font-medium text-[#303630] shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_5px_15px_rgba(37,43,37,.05)] backdrop-blur-[14px] transition hover:bg-white hover:text-[#0d7137]"
+  "eme-catalog-secondary-cta rounded-full border border-[#c9cdc7] bg-white font-medium text-[#17201b] transition-colors hover:border-[#17201b] hover:bg-white"
 
 export const CATALOG_ICON_SURFACE_CLASS =
-  "eme-catalog-icon-surface flex items-center justify-center rounded-full border border-[#e5e1da] bg-white/68 text-[#0d7137] shadow-[inset_0_1px_0_rgba(255,255,255,.92),0_5px_15px_rgba(37,43,37,.06)] backdrop-blur-[14px] backdrop-saturate-[1.1]"
+  "eme-catalog-icon-surface flex items-center justify-center rounded-full bg-[#eef0ec] text-[#17201b]"

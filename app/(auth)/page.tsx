@@ -16,8 +16,8 @@ const canonical = (() => {
 })()
 
 export const metadata: Metadata = {
-  title: "EME — A estrutura de uma imobiliária nas mãos do corretor",
-  description: "Clientes, imóveis, captação, divulgação e gestão em uma plataforma. Explore o ecossistema do corretor de imóveis e conheça o EME.",
+  title: "EME, o escritório do corretor de imóveis",
+  description: "Clientes, imóveis, agenda e propostas em um só lugar, da visita à chave. Grátis para até 20 imóveis.",
   robots: { index: isProductionDeployment, follow: isProductionDeployment },
   ...(canonical ? { alternates: { canonical } } : {}),
 }

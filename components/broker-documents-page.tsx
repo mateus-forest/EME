@@ -371,11 +371,11 @@ export function BrokerDocumentsPage() {
         <Card className="flex min-h-0 min-w-0 max-w-full flex-col overflow-hidden rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
           <CardHeader className="gap-2.5 border-b border-[var(--broker-border)] px-3 py-3.5">
             <div className="flex items-center justify-between gap-3">
-              <CardTitle className="flex items-center gap-2 text-lg text-[#050505]">
-                <FileText className="size-4 text-[#009b3a]" />
+              <CardTitle className="flex items-center gap-2 text-lg text-[#17201b]">
+                <FileText className="size-4 text-[#138a3e]" />
                 Propostas
               </CardTitle>
-              <Button type="button" onClick={() => setIsComposerOpen(true)} className="h-9 rounded-xl bg-[#009b3a] px-3 text-xs font-semibold text-white hover:bg-[#008633]">
+              <Button type="button" onClick={() => setIsComposerOpen(true)} className="h-9 rounded-xl bg-[#17201b] px-3 text-[13px] font-semibold text-[#f6f6f3] hover:bg-[#138a3e]">
                 <Plus className="size-4" />
                 Nova
               </Button>
@@ -386,7 +386,7 @@ export function BrokerDocumentsPage() {
                   key={item.value}
                   type="button"
                   onClick={() => setStatus(item.value)}
-                  className={`rounded-full border px-2.5 py-1 text-xs font-medium transition ${status === item.value ? "border-[#009b3a]/25 bg-[#009b3a]/10 text-[#007f31]" : "border-[var(--broker-border)] bg-[var(--broker-surface-muted)] text-[#5F6B7A] hover:bg-[#f2f5f1]"}`}
+                  className={`rounded-full border px-2.5 py-1 text-[13px] font-medium transition ${status === item.value ? "border-[#138a3e]/25 bg-[#138a3e]/10 text-[#0f6e31]" : "border-[var(--broker-border)] bg-[var(--broker-surface-muted)] text-[#636963] hover:bg-[#f2f5f1]"}`}
                 >
                   {item.label}
                 </button>
@@ -394,7 +394,7 @@ export function BrokerDocumentsPage() {
             </div>
           </CardHeader>
           <CardContent className="eme-subtle-scrollbar grid max-h-[32rem] min-h-0 content-start gap-1 overflow-y-auto overscroll-contain p-2 xl:max-h-none xl:flex-1">
-            {feedback ? <p className="rounded-xl border border-black/[0.06] bg-[#fbfbf8] p-3 text-sm text-[#009b3a]">{feedback}</p> : null}
+            {feedback ? <p className="rounded-xl border border-black/[0.06] bg-[#fafaf8] p-3 text-sm text-[#138a3e]">{feedback}</p> : null}
             {isLoading ? (
               <EmeLoading compact message="Carregando documentos..." />
             ) : documents.length > 0 ? (
@@ -404,21 +404,21 @@ export function BrokerDocumentsPage() {
                   type="button"
                   aria-pressed={selectedDocument?.id === document.id}
                   onClick={() => setSelectedDocument(document)}
-                  className={`min-w-0 max-w-full rounded-xl border px-2.5 py-1.5 text-left transition ${selectedDocument?.id === document.id ? "border-[#009b3a]/25 bg-[#009b3a]/[0.08]" : "border-[var(--broker-border)] bg-[var(--broker-surface-muted)] hover:bg-[#f2f5f1]"}`}
+                  className={`min-w-0 max-w-full rounded-xl border px-2.5 py-1.5 text-left transition ${selectedDocument?.id === document.id ? "border-[#138a3e]/25 bg-[#138a3e]/[0.08]" : "border-[var(--broker-border)] bg-[var(--broker-surface-muted)] hover:bg-[#f2f5f1]"}`}
                 >
                   <div className="flex min-w-0 items-center gap-2">
-                    <p className="min-w-0 flex-1 truncate text-[13px] font-semibold leading-4 text-[#050505]">{document.title}</p>
-                    <span className="shrink-0 rounded-full border border-black/[0.06] bg-white/75 px-1.5 py-0.5 text-[10px] font-medium leading-3.5 text-[#667085]">
+                    <p className="min-w-0 flex-1 truncate text-[13px] font-semibold leading-4 text-[#17201b]">{document.title}</p>
+                    <span className="shrink-0 rounded-full border border-black/[0.06] bg-white px-1.5 py-0.5 text-[13px] font-medium leading-3.5 text-[#636963]">
                       {statusLabel(document.status)}
                     </span>
                   </div>
-                  <p className="mt-0.5 truncate text-[11px] leading-4 text-[#6B7280]">
-                    {document.leadName || "Cliente não informado"}{document.propertyTitle ? ` · ${document.propertyTitle}` : ""}
+                  <p className="mt-0.5 truncate text-[13px] leading-4 text-[#636963]">
+                    {document.leadName || "Cliente não informado"}{document.propertyTitle ? `, ${document.propertyTitle}` : ""}
                   </p>
                 </button>
               ))
             ) : (
-              <p className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm text-[#6B7280]">Nenhum documento encontrado.</p>
+              <p className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm text-[#636963]">Nenhum documento encontrado.</p>
             )}
           </CardContent>
         </Card>
@@ -431,28 +431,28 @@ export function BrokerDocumentsPage() {
           >
             <CardHeader className="flex-row items-center justify-between gap-3 border-b border-[var(--broker-border)] px-4 py-4">
               <div>
-                <CardTitle className="flex items-center gap-2 text-lg text-[#050505]">
-                  <Plus className="size-4 text-[#009b3a]" />
+                <CardTitle className="flex items-center gap-2 text-lg text-[#17201b]">
+                  <Plus className="size-4 text-[#138a3e]" />
                   Gerar proposta
                 </CardTitle>
-                <p className="mt-1 text-xs text-[#667085]">Preencha apenas os dados necessários para criar uma nova proposta.</p>
+                <p className="mt-1 text-[13px] text-[#636963]">Preencha apenas os dados necessários para criar uma nova proposta.</p>
               </div>
               <Button type="button" variant="ghost" size="icon" onClick={() => setIsComposerOpen(false)} aria-label="Fechar formulário de proposta" className="size-9 rounded-full border border-[var(--broker-border)] text-[#475467] hover:bg-[var(--broker-surface-muted)]">
                 <X className="size-4" />
               </Button>
             </CardHeader>
             <CardContent className="grid gap-3 p-4">
-              <label className="grid gap-1.5 text-xs font-medium text-[#475467]">
+              <label className="grid gap-1.5 text-[13px] font-medium text-[#475467]">
                 Título
-                <Input value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} placeholder="Título da proposta" className="h-10 rounded-xl border-black/[0.06] bg-white/80 text-[#050505]" />
+                <Input value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} placeholder="Título da proposta" className="h-10 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
               </label>
 
               <div className="grid items-start gap-3 lg:grid-cols-2">
-                <div className="grid gap-2.5 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-3.5">
-                  <p className="text-sm font-semibold text-[#050505]">Cliente</p>
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                <div className="grid gap-2.5 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-3.5">
+                  <p className="text-sm font-semibold text-[#17201b]">Cliente</p>
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Selecionar cliente
-                    <select value={draft.leadId} onChange={(event) => selectLead(event.target.value)} className="h-10 min-w-0 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#050505]">
+                    <select value={draft.leadId} onChange={(event) => selectLead(event.target.value)} className="h-10 min-w-0 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#17201b]">
                       <option value="" className="bg-white">Cliente cadastrado ou preenchimento manual</option>
                       {leads.map((lead) => (
                         <option key={lead.id} value={lead.id} className="bg-white">{lead.name || formatPhone(lead.phone) || "Cliente sem nome"}</option>
@@ -460,49 +460,49 @@ export function BrokerDocumentsPage() {
                     </select>
                   </label>
                   {selectedLead ? (
-                    <div className="grid gap-2 rounded-xl border border-[#009b3a]/10 bg-white/80 p-3 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
+                    <div className="grid gap-2 rounded-xl border border-[#138a3e]/10 bg-white p-3 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">Nome</p>
-                        <p className="mt-0.5 break-words text-xs font-semibold text-[#344054]">{selectedLead.name || "Não informado"}</p>
+                        <p className="text-[13px] font-semibold text-[#636963]">Nome</p>
+                        <p className="mt-0.5 break-words text-[13px] font-semibold text-[#344054]">{selectedLead.name || "Não informado"}</p>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">Telefone</p>
-                        <p className="mt-0.5 break-words text-xs text-[#475467]">{formatPhone(selectedLead.phone) || "Não informado"}</p>
+                        <p className="text-[13px] font-semibold text-[#636963]">Telefone</p>
+                        <p className="mt-0.5 break-words text-[13px] text-[#475467]">{formatPhone(selectedLead.phone) || "Não informado"}</p>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">E-mail</p>
-                        <p className="mt-0.5 break-all text-xs text-[#475467]">{selectedLead.email || "Não informado"}</p>
+                        <p className="text-[13px] font-semibold text-[#636963]">E-mail</p>
+                        <p className="mt-0.5 break-all text-[13px] text-[#475467]">{selectedLead.email || "Não informado"}</p>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">CPF / CNPJ</p>
-                        <p className="mt-0.5 break-words text-xs text-[#475467]">{selectedLead.identification?.cpfCnpj || "Não informado"}</p>
+                        <p className="text-[13px] font-semibold text-[#636963]">CPF / CNPJ</p>
+                        <p className="mt-0.5 break-words text-[13px] text-[#475467]">{selectedLead.identification?.cpfCnpj || "Não informado"}</p>
                       </div>
                       {selectedLead.documents?.length ? (
                         <div className="min-w-0 sm:col-span-2 lg:col-span-1 2xl:col-span-2">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">Documentos</p>
-                          <p className="mt-0.5 break-words text-xs text-[#475467]">{selectedLead.documents.map((document) => document.label || document.name).join(", ")}</p>
+                          <p className="text-[13px] font-semibold text-[#636963]">Documentos</p>
+                          <p className="mt-0.5 break-words text-[13px] text-[#475467]">{selectedLead.documents.map((document) => document.label || document.name).join(", ")}</p>
                         </div>
                       ) : null}
                     </div>
                   ) : null}
-                  <details className="group rounded-xl border border-black/[0.05] bg-white/70 px-3 py-2">
-                    <summary className="cursor-pointer list-none text-xs font-medium text-[#667085] marker:hidden">
+                  <details className="group rounded-xl border border-black/[0.05] bg-white px-3 py-2">
+                    <summary className="cursor-pointer list-none text-[13px] font-medium text-[#636963] marker:hidden">
                       <span className="group-open:hidden">Preencher ou ajustar dados do cliente</span>
                       <span className="hidden group-open:inline">Ocultar dados manuais do cliente</span>
                     </summary>
                     <div className="grid gap-2 pt-3">
-                      <Input value={draft.clientName} onChange={(event) => setDraft({ ...draft, clientName: event.target.value })} placeholder="Nome do cliente" aria-label="Nome do cliente" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <StructuredInput kind="phone" value={draft.clientPhone} onValueChange={(value) => setDraft({ ...draft, clientPhone: value })} placeholder="Telefone" aria-label="Telefone do cliente" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <Input value={draft.clientEmail} onChange={(event) => setDraft({ ...draft, clientEmail: event.target.value })} placeholder="E-mail" aria-label="E-mail do cliente" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
+                      <Input value={draft.clientName} onChange={(event) => setDraft({ ...draft, clientName: event.target.value })} placeholder="Nome do cliente" aria-label="Nome do cliente" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <StructuredInput kind="phone" value={draft.clientPhone} onValueChange={(value) => setDraft({ ...draft, clientPhone: value })} placeholder="Telefone" aria-label="Telefone do cliente" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <Input value={draft.clientEmail} onChange={(event) => setDraft({ ...draft, clientEmail: event.target.value })} placeholder="E-mail" aria-label="E-mail do cliente" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
                     </div>
                   </details>
                 </div>
 
-                <div className="grid gap-2.5 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-3.5">
-                  <p className="text-sm font-semibold text-[#050505]">Imóvel</p>
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                <div className="grid gap-2.5 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-3.5">
+                  <p className="text-sm font-semibold text-[#17201b]">Imóvel</p>
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Selecionar imóvel
-                    <select value={draft.propertyId} onChange={(event) => selectProperty(event.target.value)} className="h-10 min-w-0 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#050505]">
+                    <select value={draft.propertyId} onChange={(event) => selectProperty(event.target.value)} className="h-10 min-w-0 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#17201b]">
                       <option value="" className="bg-white">Imóvel cadastrado ou preenchimento manual</option>
                       {properties.map((property) => (
                         <option key={property.id} value={property.id} className="bg-white">{property.title}</option>
@@ -510,36 +510,36 @@ export function BrokerDocumentsPage() {
                     </select>
                   </label>
                   {selectedProperty && draft.propertyTitle ? (
-                    <div className="grid gap-2 rounded-xl border border-[#009b3a]/10 bg-white/80 p-3">
+                    <div className="grid gap-2 rounded-xl border border-[#138a3e]/10 bg-white p-3">
                       <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <p className="break-words text-xs font-semibold text-[#344054]">{draft.propertyTitle}</p>
-                          <p className="mt-0.5 break-words text-[11px] leading-4 text-[#667085]">{selectedPropertyLocation || "Localização não informada"}</p>
+                          <p className="break-words text-[13px] font-semibold text-[#344054]">{draft.propertyTitle}</p>
+                          <p className="mt-0.5 break-words text-[13px] leading-4 text-[#636963]">{selectedPropertyLocation || "Localização não informada"}</p>
                         </div>
-                        <span className="shrink-0 rounded-full bg-[#009b3a]/10 px-2 py-1 text-[10px] font-semibold text-[#007f31]">{draft.propertyPrice || "Valor não informado"}</span>
+                        <span className="shrink-0 rounded-full bg-[#138a3e]/10 px-2 py-1 text-[13px] font-semibold text-[#0f6e31]">{draft.propertyPrice || "Valor não informado"}</span>
                       </div>
-                      <div className="flex flex-wrap gap-1.5 text-[10px] text-[#475467]">
+                      <div className="flex flex-wrap gap-1.5 text-[13px] text-[#475467]">
                         <span className="rounded-full border border-black/[0.06] bg-white px-2 py-1">{propertyPurposeLabel(draft.propertyPurpose)}</span>
                         <span className="rounded-full border border-black/[0.06] bg-white px-2 py-1">{propertyTypeLabel(draft.propertyType)}</span>
                         {selectedPropertyFeatures.map((feature) => <span key={feature} className="rounded-full border border-black/[0.06] bg-white px-2 py-1">{feature}</span>)}
                       </div>
                     </div>
                   ) : null}
-                  <details className="group rounded-xl border border-black/[0.05] bg-white/70 px-3 py-2">
-                    <summary className="cursor-pointer list-none text-xs font-medium text-[#667085] marker:hidden">
+                  <details className="group rounded-xl border border-black/[0.05] bg-white px-3 py-2">
+                    <summary className="cursor-pointer list-none text-[13px] font-medium text-[#636963] marker:hidden">
                       <span className="group-open:hidden">Preencher ou ajustar dados do imóvel</span>
                       <span className="hidden group-open:inline">Ocultar dados manuais do imóvel</span>
                     </summary>
                     <div className="grid gap-2 pt-3 sm:grid-cols-2">
-                      <Input value={draft.propertyTitle} onChange={(event) => setDraft({ ...draft, propertyTitle: event.target.value })} placeholder="Imóvel" aria-label="Nome do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <Input value={draft.propertyCode} onChange={(event) => setDraft({ ...draft, propertyCode: event.target.value })} placeholder="Código" aria-label="Código do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <Input value={draft.propertyNeighborhood} onChange={(event) => setDraft({ ...draft, propertyNeighborhood: event.target.value })} placeholder="Bairro" aria-label="Bairro do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <Input value={draft.propertyCity} onChange={(event) => setDraft({ ...draft, propertyCity: event.target.value })} placeholder="Cidade" aria-label="Cidade do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <Input value={draft.propertyType} onChange={(event) => setDraft({ ...draft, propertyType: event.target.value })} placeholder="Tipo" aria-label="Tipo do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <StructuredInput kind="decimal" value={draft.propertyArea} onValueChange={(value) => setDraft({ ...draft, propertyArea: value })} placeholder="Metragem" aria-label="Área do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <StructuredInput kind="quantity" value={draft.propertyBedrooms} onValueChange={(value) => setDraft({ ...draft, propertyBedrooms: value })} placeholder="Dormitórios" aria-label="Dormitórios" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <StructuredInput kind="quantity" value={draft.propertyParkingSpots} onValueChange={(value) => setDraft({ ...draft, propertyParkingSpots: value })} placeholder="Vagas" aria-label="Vagas" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
-                      <select aria-label="Finalidade do imóvel" value={draft.propertyPurpose} onChange={(event) => setDraft({ ...draft, propertyPurpose: event.target.value })} className="h-9 min-w-0 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#050505] sm:col-span-2">
+                      <Input value={draft.propertyTitle} onChange={(event) => setDraft({ ...draft, propertyTitle: event.target.value })} placeholder="Imóvel" aria-label="Nome do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <Input value={draft.propertyCode} onChange={(event) => setDraft({ ...draft, propertyCode: event.target.value })} placeholder="Código" aria-label="Código do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <Input value={draft.propertyNeighborhood} onChange={(event) => setDraft({ ...draft, propertyNeighborhood: event.target.value })} placeholder="Bairro" aria-label="Bairro do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <Input value={draft.propertyCity} onChange={(event) => setDraft({ ...draft, propertyCity: event.target.value })} placeholder="Cidade" aria-label="Cidade do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <Input value={draft.propertyType} onChange={(event) => setDraft({ ...draft, propertyType: event.target.value })} placeholder="Tipo" aria-label="Tipo do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <StructuredInput kind="decimal" value={draft.propertyArea} onValueChange={(value) => setDraft({ ...draft, propertyArea: value })} placeholder="Metragem" aria-label="Área do imóvel" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <StructuredInput kind="quantity" value={draft.propertyBedrooms} onValueChange={(value) => setDraft({ ...draft, propertyBedrooms: value })} placeholder="Dormitórios" aria-label="Dormitórios" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <StructuredInput kind="quantity" value={draft.propertyParkingSpots} onValueChange={(value) => setDraft({ ...draft, propertyParkingSpots: value })} placeholder="Vagas" aria-label="Vagas" className="h-9 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
+                      <select aria-label="Finalidade do imóvel" value={draft.propertyPurpose} onChange={(event) => setDraft({ ...draft, propertyPurpose: event.target.value })} className="h-9 min-w-0 rounded-xl border border-black/[0.06] bg-white px-3 text-sm text-[#17201b] sm:col-span-2">
                         <option value="venda" className="bg-white">Venda</option>
                         <option value="locação" className="bg-white">Locação</option>
                       </select>
@@ -548,25 +548,25 @@ export function BrokerDocumentsPage() {
                 </div>
               </div>
 
-              <div className="grid gap-3 rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-3.5">
+              <div className="grid gap-3 rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-3.5">
                 <div>
-                  <p className="text-sm font-semibold text-[#050505]">Condições da proposta</p>
-                  <p className="mt-0.5 text-xs text-[#667085]">O valor do imóvel selecionado pode ser ajustado para esta proposta.</p>
+                  <p className="text-sm font-semibold text-[#17201b]">Condições da proposta</p>
+                  <p className="mt-0.5 text-[13px] text-[#636963]">O valor do imóvel selecionado pode ser ajustado para esta proposta.</p>
                 </div>
                 <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Valor da proposta
-                    <StructuredInput kind="currency" value={draft.propertyPrice} onValueChange={(value) => setDraft({ ...draft, propertyPrice: value })} placeholder="R$ 0,00" aria-label="Valor da proposta" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
+                    <StructuredInput kind="currency" value={draft.propertyPrice} onValueChange={(value) => setDraft({ ...draft, propertyPrice: value })} placeholder="R$ 0,00" aria-label="Valor da proposta" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
                   </label>
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Valor da entrada
-                    <StructuredInput kind="currency" value={draft.entry} onValueChange={(value) => setDraft({ ...draft, entry: value })} placeholder="R$ 0,00" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
+                    <StructuredInput kind="currency" value={draft.entry} onValueChange={(value) => setDraft({ ...draft, entry: value })} placeholder="R$ 0,00" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
                   </label>
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Valor financiado / financiamento
                     <Input readOnly value={financedValue} placeholder="R$ 0,00" aria-label="Valor financiado calculado" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-[#f4f6f3] font-medium text-[#344054]" />
                   </label>
-                  <div className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                  <div className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Quantidade / valor das parcelas
                     <StructuredInput
                       kind="quantity"
@@ -574,7 +574,7 @@ export function BrokerDocumentsPage() {
                       onValueChange={(_value, normalizedValue) => setDraft({ ...draft, installmentCount: typeof normalizedValue === "number" ? normalizedValue : null })}
                       placeholder="Ex.: 24"
                       aria-label="Quantidade de parcelas"
-                      className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]"
+                      className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]"
                     />
                     <div className="flex flex-wrap gap-1 pt-0.5">
                       {[12, 24, 36, 48, 60].map((count) => (
@@ -582,38 +582,38 @@ export function BrokerDocumentsPage() {
                           key={count}
                           type="button"
                           onClick={() => setDraft({ ...draft, installmentCount: count })}
-                          className={`rounded-full border px-2 py-1 text-[10px] font-semibold transition ${draft.installmentCount === count ? "border-[#009b3a]/30 bg-[#009b3a]/10 text-[#007f31]" : "border-black/[0.06] bg-white text-[#667085] hover:bg-[#f4f6f3]"}`}
+                          className={`rounded-full border px-2 py-1 text-[13px] font-semibold transition ${draft.installmentCount === count ? "border-[#138a3e]/30 bg-[#138a3e]/10 text-[#0f6e31]" : "border-black/[0.06] bg-white text-[#636963] hover:bg-[#f4f6f3]"}`}
                         >
                           {count}x
                         </button>
                       ))}
                     </div>
                   </div>
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Juros mensais (%)
-                    <StructuredInput kind="percent" value={draft.interestRate} onValueChange={(value) => setDraft({ ...draft, interestRate: value })} placeholder="0,89% a.m." aria-label="Juros mensais" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
+                    <StructuredInput kind="percent" value={draft.interestRate} onValueChange={(value) => setDraft({ ...draft, interestRate: value })} placeholder="0,89% a.m." aria-label="Juros mensais" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
                   </label>
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Valor estimado da parcela
                     <Input readOnly value={installmentValue} placeholder="R$ 0,00" aria-label="Valor estimado da parcela calculado" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-[#f4f6f3] font-medium text-[#344054]" />
                   </label>
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Forma de pagamento
-                    <Input value={draft.paymentMethod} onChange={(event) => setDraft({ ...draft, paymentMethod: event.target.value })} placeholder="Ex.: financiamento" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
+                    <Input value={draft.paymentMethod} onChange={(event) => setDraft({ ...draft, paymentMethod: event.target.value })} placeholder="Ex.: financiamento" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
                   </label>
-                  <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                  <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                     Validade
-                    <Input value={draft.validity} onChange={(event) => setDraft({ ...draft, validity: event.target.value })} placeholder="Ex.: 10 dias" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
+                    <Input value={draft.validity} onChange={(event) => setDraft({ ...draft, validity: event.target.value })} placeholder="Ex.: 10 dias" className="h-10 min-w-0 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
                   </label>
                 </div>
-                <label className="grid gap-1.5 text-xs font-medium text-[#667085]">
+                <label className="grid gap-1.5 text-[13px] font-medium text-[#636963]">
                   Observações
-                  <Textarea value={draft.conditions} onChange={(event) => setDraft({ ...draft, conditions: event.target.value })} placeholder="Condições adicionais e observações da proposta" className="min-h-20 rounded-xl border-black/[0.06] bg-white text-[#050505]" />
+                  <Textarea value={draft.conditions} onChange={(event) => setDraft({ ...draft, conditions: event.target.value })} placeholder="Condições adicionais e observações da proposta" className="min-h-20 rounded-xl border-black/[0.06] bg-white text-[#17201b]" />
                 </label>
               </div>
 
               <div className="-mx-4 -mb-4 mt-1 border-t border-black/[0.05] bg-white p-4">
-                <Button type="button" disabled={isSaving} onClick={createProposal} className="h-10 w-full rounded-xl bg-[#009b3a] text-sm font-semibold text-white hover:bg-[#008633] disabled:opacity-60">
+                <Button type="button" disabled={isSaving} onClick={createProposal} className="h-10 w-full rounded-xl bg-[#17201b] text-sm font-semibold text-[#f6f6f3] hover:bg-[#138a3e] disabled:opacity-60">
                   {isSaving ? "Gerando..." : "Gerar e salvar proposta"}
                 </Button>
               </div>
@@ -622,8 +622,8 @@ export function BrokerDocumentsPage() {
 
           <Card data-testid="proposal-preview-card" className="min-w-0 max-w-full shrink-0 rounded-[var(--broker-radius-lg)] border-[var(--broker-border)] bg-[var(--broker-surface)] py-0 shadow-[var(--broker-shadow)]">
             <CardHeader className="border-b border-[var(--broker-border)] px-4 py-4">
-              <CardTitle className="break-words text-lg text-[#050505] [overflow-wrap:anywhere]">{selectedDocument?.title ?? "Prévia da proposta"}</CardTitle>
-              <p className="text-xs text-[#667085]">Revise o documento selecionado antes de baixar ou marcar como assinado.</p>
+              <CardTitle className="break-words text-lg text-[#17201b] [overflow-wrap:anywhere]">{selectedDocument?.title ?? "Prévia da proposta"}</CardTitle>
+              <p className="text-[13px] text-[#636963]">Revise o documento selecionado antes de baixar ou marcar como assinado.</p>
             </CardHeader>
             <CardContent className="grid min-w-0 max-w-full gap-3 p-4">
               {selectedDocument ? (
@@ -645,25 +645,25 @@ export function BrokerDocumentsPage() {
                       />
                     </div>
                   ) : (
-                    <pre data-testid="proposal-preview" tabIndex={0} role="region" aria-label="Conteúdo da proposta" className={`${previewStyles.viewport} max-w-full whitespace-pre-wrap break-words rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm leading-7 text-[#5F6B7A] [overflow-wrap:anywhere]`}>{selectedDocument.content}</pre>
+                    <pre data-testid="proposal-preview" tabIndex={0} role="region" aria-label="Conteúdo da proposta" className={`${previewStyles.viewport} max-w-full whitespace-pre-wrap break-words rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm leading-7 text-[#636963] [overflow-wrap:anywhere]`}>{selectedDocument.content}</pre>
                   )}
                   <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                    <Button type="button" variant="ghost" onClick={() => void openDocument(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white">
+                    <Button type="button" variant="ghost" onClick={() => void openDocument(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white">
                       <ExternalLink className="size-4" />
                       {isVideoDocument(selectedDocument) ? "Abrir arquivo" : "Abrir"}
                     </Button>
                     {isVideoDocument(selectedDocument) ? null : (
-                      <Button type="button" variant="ghost" onClick={() => void openDocument(true)} className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white">
+                      <Button type="button" variant="ghost" onClick={() => void openDocument(true)} className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white">
                         <Download className="size-4" />
                         Baixar PDF
                       </Button>
                     )}
-                    <Button type="button" variant="ghost" onClick={copyContent} className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white">
+                    <Button type="button" variant="ghost" onClick={copyContent} className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white">
                       <Copy className="size-4" />
                       {isVideoDocument(selectedDocument) ? "Copiar link" : "Copiar texto"}
                     </Button>
                     {isVideoDocument(selectedDocument) ? null : (
-                      <Button type="button" variant="ghost" disabled={selectedDocument.status === "signed"} onClick={() => markSigned(selectedDocument.id)} className="h-10 rounded-xl border border-black/[0.06] bg-white/80 text-[#4B5563] hover:bg-white">
+                      <Button type="button" variant="ghost" disabled={selectedDocument.status === "signed"} onClick={() => markSigned(selectedDocument.id)} className="h-10 rounded-xl border border-black/[0.06] bg-white text-[#636963] hover:bg-white">
                         <CheckCircle2 className="size-4" />
                         {selectedDocument.status === "signed" ? "Assinado" : "Marcar assinado"}
                       </Button>
@@ -671,7 +671,7 @@ export function BrokerDocumentsPage() {
                   </div>
                 </>
               ) : (
-                <p className="rounded-[1.25rem] border border-black/[0.06] bg-[#fbfbf8] p-4 text-sm text-[#6B7280]">Selecione ou gere um documento.</p>
+                <p className="rounded-[14px] border border-black/[0.06] bg-[#fafaf8] p-4 text-sm text-[#636963]">Selecione ou gere um documento.</p>
               )}
             </CardContent>
           </Card>

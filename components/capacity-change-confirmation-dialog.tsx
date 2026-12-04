@@ -106,7 +106,7 @@ export function CapacityChangeConfirmationDialog({
 
               <section className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200/80 bg-white/75 p-4 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
                     <ReceiptText className="size-4 text-emerald-700" aria-hidden="true" />
                     {isRemoval ? "Capacidade após remoção" : "Capacidade adicional"}
                   </div>
@@ -122,7 +122,7 @@ export function CapacityChangeConfirmationDialog({
                 </div>
 
                 <div className="rounded-2xl border border-emerald-900/15 bg-emerald-700/[0.06] p-4 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-emerald-800">
+                  <div className="flex items-center gap-2 text-xs font-medium text-emerald-800">
                     <CalendarDays className="size-4" aria-hidden="true" />
                     Cobrança hoje
                   </div>
@@ -152,7 +152,7 @@ export function CapacityChangeConfirmationDialog({
               ) : null}
 
               <section className="rounded-2xl bg-slate-950 p-5 text-white shadow-lg shadow-slate-950/10">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-emerald-300">Próxima mensalidade</p>
+                <p className="text-xs font-medium text-emerald-300">Próxima mensalidade</p>
                 <p className="mt-2 text-3xl font-semibold tracking-tight">
                   {formatCurrency(preview.nextMonthly.amount, preview.nextMonthly.currency)}
                 </p>

@@ -147,7 +147,7 @@ export function AdminUsersPage() {
       headerControls={
         <div className="flex flex-1 flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative w-full max-w-[22rem]">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#98A2B3]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#636963]" />
             <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar por nome ou email" className="h-10 rounded-xl pl-10" />
           </div>
           <div className="flex flex-wrap gap-2">
@@ -160,7 +160,7 @@ export function AdminUsersPage() {
         </div>
       }
     >
-      {feedback ? <div className="mb-5 rounded-[1.1rem] border border-[#d7ebdd] bg-[#eef9f1] px-4 py-3 text-sm text-[#0f7a35]">{feedback}</div> : null}
+      {feedback ? <div className="mb-5 rounded-[1.1rem] border border-[#c9dccf] bg-[#e3efe6] px-4 py-3 text-sm text-[#0f6e31]">{feedback}</div> : null}
 
       <div className="grid gap-5">
         <AdminMetricGrid>
@@ -187,8 +187,8 @@ export function AdminUsersPage() {
               ))}
             </FilterGroup>
             <FilterGroup title="Período">
-              <div className="rounded-[1rem] border border-black/[0.06] bg-[#fbfbf8] px-4 py-3 text-sm text-[#6B7280]">
-                Novos usuários nos últimos 7 dias: <span className="font-semibold text-[#111827]">{insights?.users.newLast7Days ?? 0}</span>
+              <div className="rounded-[1rem] border border-black/[0.06] bg-[#f6f6f3] px-4 py-3 text-sm text-[#636963]">
+                Novos usuários nos últimos 7 dias: <span className="font-semibold text-[#17201b]">{insights?.users.newLast7Days ?? 0}</span>
               </div>
             </FilterGroup>
           </div>
@@ -199,22 +199,22 @@ export function AdminUsersPage() {
             columns={["Nome", "Tipo", "Status", "Plano", "Email", "Criação", "Ações"]}
             rows={filteredUsers.map((user) => [
               <div key={`${user.id}-name`}>
-                <p className="font-semibold text-[#111827]">{user.name}</p>
-                <p className="mt-1 text-xs text-[#8B95A1]">{user.whatsApp}</p>
+                <p className="font-semibold text-[#17201b]">{user.name}</p>
+                <p className="mt-1 text-xs text-[#636963]">{user.whatsApp}</p>
               </div>,
               <AdminBadge key={`${user.id}-type`}>{user.type}</AdminBadge>,
               <AdminBadge key={`${user.id}-status`} tone={user.status === "Ativo" ? "success" : "warning"}>
                 {user.status}
               </AdminBadge>,
-              <div key={`${user.id}-plan`} className="text-[#111827]" title={user.billing.conflicts.map((conflict) => conflict.message).join(" ") || user.billing.limitations.join(" ")}>
+              <div key={`${user.id}-plan`} className="text-[#17201b]" title={user.billing.conflicts.map((conflict) => conflict.message).join(" ") || user.billing.limitations.join(" ")}>
                 <p>{user.plan}</p>
                 {user.billing.presentationStatus !== user.plan ? (
-                  <p className={`mt-1 text-xs ${user.billing.presentationStatus === "Pendente de conciliação" ? "text-amber-700" : "text-[#6B7280]"}`}>
+                  <p className={`mt-1 text-xs ${user.billing.presentationStatus === "Pendente de conciliação" ? "text-amber-700" : "text-[#636963]"}`}>
                     {user.billing.presentationStatus}
                   </p>
                 ) : null}
               </div>,
-              <span key={`${user.id}-mail`} className="max-w-[260px] break-all text-[#111827]">{user.email}</span>,
+              <span key={`${user.id}-mail`} className="max-w-[260px] break-all text-[#17201b]">{user.email}</span>,
               <span key={`${user.id}-created`}>{user.createdAt}</span>,
               <div key={`${user.id}-actions`} className="flex flex-wrap justify-end gap-2">
                 <ActionButton label="Detalhes" onClick={() => setSelectedUser(user)} />
@@ -228,17 +228,17 @@ export function AdminUsersPage() {
       </div>
 
       <Dialog open={Boolean(selectedUser)} onOpenChange={(open) => !open && setSelectedUser(null)}>
-        <DialogContent className="flex h-[90dvh] w-[88vw] max-w-[88vw] flex-col gap-0 overflow-hidden border-black/[0.06] bg-white p-0 text-[#050505] sm:max-w-[88vw]">
+        <DialogContent className="flex h-[90dvh] w-[88vw] max-w-[88vw] flex-col gap-0 overflow-hidden border-black/[0.06] bg-white p-0 text-[#17201b] sm:max-w-[88vw]">
           {selectedUser ? (
             <>
               <DialogHeader className="shrink-0 border-b border-black/[0.06] px-6 py-5 pr-14 lg:px-8">
                 <DialogTitle>{selectedUser.name}</DialogTitle>
-                <DialogDescription className="text-[#6B7280]">
+                <DialogDescription className="text-[#636963]">
                   Visão completa de plano, atividade e contexto operacional da conta.
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#fbfbf8] px-4 py-5 sm:px-6 lg:px-8">
+              <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#f6f6f3] px-4 py-5 sm:px-6 lg:px-8">
                 <AdminUserDetailsPanel data={userDetails} loading={detailsLoading} error={detailsError} onBillingVerified={(report) => {
                   setUsers((current) => current.map((user) => user.id === report.userId ? { ...user, plan: billingPlanLabel(report.resolution.contractedPlan), billing: report.resolution } : user))
                   setUserDetails((current) => current?.user.id === report.userId ? {
@@ -250,16 +250,16 @@ export function AdminUsersPage() {
 
               <DialogFooter className="shrink-0 flex-col items-stretch justify-between gap-3 border-t border-black/[0.06] bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
                 <div className="flex flex-wrap gap-2">
-                  <a href={`mailto:${selectedUser.email}`} className="inline-flex h-10 items-center gap-2 rounded-xl border border-black/[0.06] bg-[#fbfbf8] px-4 text-sm text-[#4B5563] hover:bg-white hover:text-[#111827]">
+                  <a href={`mailto:${selectedUser.email}`} className="inline-flex h-10 items-center gap-2 rounded-xl border border-black/[0.06] bg-[#f6f6f3] px-4 text-sm text-[#636963] hover:bg-white hover:text-[#17201b]">
                     <Mail className="size-4" />
                     Email
                   </a>
-                  <a href={createWhatsAppUrl(selectedUser.whatsApp, `Olá, ${selectedUser.name}. Estamos revisando seu cadastro no Admin EME.`)} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#d7ebdd] bg-[#eef9f1] px-4 text-sm text-[#0f7a35] hover:bg-[#e6f6eb]">
+                  <a href={createWhatsAppUrl(selectedUser.whatsApp, `Olá, ${selectedUser.name}. Estamos revisando seu cadastro no Admin EME.`)} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#c9dccf] bg-[#e3efe6] px-4 text-sm text-[#0f6e31] hover:bg-[#e6f6eb]">
                     <MessageCircleMore className="size-4" />
                     WhatsApp
                   </a>
                 </div>
-                <Button type="button" variant="ghost" onClick={() => { setEditingUser(selectedUser); setSelectedUser(null) }} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#111827]">
+                <Button type="button" variant="ghost" onClick={() => { setEditingUser(selectedUser); setSelectedUser(null) }} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]">
                   Editar usuário
                 </Button>
               </DialogFooter>
@@ -290,12 +290,12 @@ function UserEditDialog({
 
   return (
     <Dialog open={Boolean(user)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl border-black/[0.06] bg-white text-[#050505]">
+      <DialogContent className="max-w-xl border-black/[0.06] bg-white text-[#17201b]">
         {draft ? (
           <>
             <DialogHeader>
               <DialogTitle>Editar usuário</DialogTitle>
-              <DialogDescription className="text-[#6B7280]">Ajuste os dados principais da conta sem alterar a regra comercial do plano.</DialogDescription>
+              <DialogDescription className="text-[#636963]">Ajuste os dados principais da conta sem alterar a regra comercial do plano.</DialogDescription>
             </DialogHeader>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -306,10 +306,10 @@ function UserEditDialog({
             </div>
 
             <DialogFooter>
-              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#4B5563] hover:bg-white hover:text-[#111827]">
+              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} className="h-10 rounded-xl border border-black/[0.06] bg-white px-4 text-[#636963] hover:bg-white hover:text-[#17201b]">
                 Cancelar
               </Button>
-              <Button type="button" onClick={() => onSave(draft)} className="h-10 rounded-xl bg-[#009b3a] px-4 text-sm font-semibold text-white hover:bg-[#008633]">
+              <Button type="button" onClick={() => onSave(draft)} className="h-10 rounded-xl bg-[#138a3e] px-4 text-sm font-semibold text-white hover:bg-[#0f6e31]">
                 Salvar alterações
               </Button>
             </DialogFooter>
@@ -323,7 +323,7 @@ function UserEditDialog({
 function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="grid gap-2">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#98A2B3]">{title}</p>
+      <p className="text-xs font-semibold text-[#636963]">{title}</p>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   )
@@ -336,8 +336,8 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       className={`rounded-full border px-3 py-2 text-sm transition-colors ${
         active
-          ? "border-[#d7ebdd] bg-[#eef9f1] text-[#0f7a35]"
-          : "border-black/[0.06] bg-white text-[#5F6B7A] hover:border-black/[0.12] hover:text-[#111827]"
+          ? "border-[#c9dccf] bg-[#e3efe6] text-[#0f6e31]"
+          : "border-black/[0.06] bg-white text-[#636963] hover:border-black/[0.12] hover:text-[#17201b]"
       }`}
     >
       {children}
@@ -361,7 +361,7 @@ function ActionButton({
       className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
         tone === "danger"
           ? "border-[#f3d4d4] bg-[#fff3f3] text-[#b42318] hover:bg-[#fee9e9]"
-          : "border-black/[0.06] bg-white text-[#4B5563] hover:border-black/[0.12] hover:text-[#111827]"
+          : "border-black/[0.06] bg-white text-[#636963] hover:border-black/[0.12] hover:text-[#17201b]"
       }`}
     >
       {label}
@@ -372,7 +372,7 @@ function ActionButton({
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
   return (
     <div className="grid gap-2">
-      <Label className="text-sm font-medium text-[#4B5563]">{label}</Label>
+      <Label className="text-sm font-medium text-[#636963]">{label}</Label>
       <Input value={value} onChange={(event) => onChange(event.target.value)} className="h-11 rounded-xl" />
     </div>
   )
@@ -381,8 +381,8 @@ function Field({ label, value, onChange }: { label: string; value: string; onCha
 function ReadOnlyField({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid gap-2">
-      <Label className="text-sm font-medium text-[#4B5563]">{label}</Label>
-      <div className="flex h-11 items-center rounded-xl border border-black/[0.06] bg-[#fbfbf8] px-3 text-sm text-[#111827]">
+      <Label className="text-sm font-medium text-[#636963]">{label}</Label>
+      <div className="flex h-11 items-center rounded-xl border border-black/[0.06] bg-[#f6f6f3] px-3 text-sm text-[#17201b]">
         {value}
       </div>
     </div>

@@ -127,7 +127,7 @@ export function AgencyBrokersPage() {
           type="button"
           variant="ghost"
           onClick={() => setFiltersOpen((current) => !current)}
-          className="h-8.5 rounded-xl border border-white/10 bg-white/5 px-4 text-white/75 hover:bg-white/10 hover:text-white"
+          className="h-8.5 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"
         >
           <SlidersHorizontal className="size-4" />
           {filtersOpen ? "Ocultar filtros" : "Filtro"}
@@ -135,7 +135,7 @@ export function AgencyBrokersPage() {
       }
     >
       {billingBypassEnabled ? (
-        <section className="rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+        <section className="rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#0f6e31]">
           Ambiente local com billing em modo de teste. Convites e gestão de corretores estão liberados.
         </section>
       ) : null}
@@ -146,7 +146,7 @@ export function AgencyBrokersPage() {
           <div>
             <Button
               asChild
-              className="h-9 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30"
+              className="h-9 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30"
             >
               <Link href="/imobiliaria/plano">Ativar assinatura</Link>
             </Button>
@@ -155,7 +155,7 @@ export function AgencyBrokersPage() {
       ) : null}
 
       {actionFeedback ? (
-        <section className="rounded-[1.25rem] border border-[#00C853]/20 bg-[#00C853]/10 px-4 py-3 text-sm text-[#69F0AE]">
+        <section className="rounded-[1.25rem] border border-[#138a3e]/20 bg-[#138a3e]/10 px-4 py-3 text-sm text-[#0f6e31]">
           {actionFeedback}
         </section>
       ) : null}
@@ -167,7 +167,7 @@ export function AgencyBrokersPage() {
         <SummaryCard label="Melhor corretor do mês" value={summary.topBroker} />
       </section>
 
-      {filtersOpen && <section className="rounded-[1.5rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.94),rgba(14,14,14,0.9))] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.16)]">
+      {filtersOpen && <section className="rounded-[1.5rem] border border-[#dfe2dc] bg-white p-5 shadow-none">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             {statusFilters.map((filter) => (
@@ -183,30 +183,30 @@ export function AgencyBrokersPage() {
       </section>}
 
       {filteredBrokers.length === 0 ? (
-        <section className="rounded-[1.75rem] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] p-8 text-center shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
-          <h3 className="text-2xl font-semibold text-white">Você ainda não cadastrou corretores</h3>
-          <p className="mt-3 text-sm leading-7 text-white/55">Convide sua equipe para começar a publicar e acompanhar resultados.</p>
-          <Button type="button" onClick={handleOpenInvite} className="mt-6 h-10 rounded-xl bg-[#00C853] px-5 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30">
+        <section className="rounded-[1.75rem] border border-[#dfe2dc] bg-white p-8 text-center shadow-none">
+          <h3 className="text-2xl font-semibold text-[#17201b]">Você ainda não cadastrou corretores</h3>
+          <p className="mt-3 text-sm leading-7 text-[#636963]">Convide sua equipe para começar a publicar e acompanhar resultados.</p>
+          <Button type="button" onClick={handleOpenInvite} className="mt-6 h-10 rounded-xl bg-[#17201b] px-5 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30">
             Convidar primeiro corretor
           </Button>
         </section>
       ) : (
         <section className="grid gap-4 xl:grid-cols-2">
           {filteredBrokers.map((broker) => (
-            <Card key={broker.id} className="rounded-[1.75rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <Card key={broker.id} className="rounded-[1.75rem] border-[#dfe2dc] bg-white py-0 shadow-none">
               <CardContent className="grid gap-5 p-5">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-4">
-                    <div className="flex size-14 items-center justify-center rounded-full bg-[#00C853]/15 text-base font-semibold text-[#69F0AE]">{broker.initials}</div>
+                    <div className="flex size-14 items-center justify-center rounded-full bg-[#138a3e]/15 text-base font-semibold text-[#0f6e31]">{broker.initials}</div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-lg font-semibold text-white">{broker.name}</p>
-                        <span className={`rounded-full border px-3 py-1 text-xs ${broker.status === "Ativo" ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE]" : broker.status === "Pendente" ? "border-[#ffd54f]/20 bg-[#ffd54f]/10 text-[#ffe082]" : "border-white/[0.08] bg-white/[0.04] text-white/65"}`}>{broker.status}</span>
+                        <p className="text-lg font-semibold text-[#17201b]">{broker.name}</p>
+                        <span className={`rounded-full border px-3 py-1 text-xs ${broker.status === "Ativo" ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31]" : broker.status === "Pendente" ? "border-[#ffd54f]/20 bg-[#ffd54f]/10 text-[#7a5200]" : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963]"}`}>{broker.status}</span>
                       </div>
-                      <p className="mt-1 text-sm text-white/50">CRECI {broker.creci}</p>
+                      <p className="mt-1 text-sm text-[#636963]">CRECI {broker.creci}</p>
                     </div>
                   </div>
-                  {broker.highlight && <span className="rounded-full border border-[#00C853]/20 bg-[#00C853]/10 px-3 py-1 text-xs text-[#69F0AE]">{broker.highlight}</span>}
+                  {broker.highlight && <span className="rounded-full border border-[#138a3e]/20 bg-[#138a3e]/10 px-3 py-1 text-xs text-[#0f6e31]">{broker.highlight}</span>}
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-3">
@@ -216,10 +216,10 @@ export function AgencyBrokersPage() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <Button type="button" onClick={() => setSelectedBroker(broker)} className="h-9 rounded-xl bg-[#00C853] px-4 text-sm font-semibold text-black shadow-lg shadow-[#00C853]/20 transition-all hover:bg-[#00E676] hover:shadow-[#00C853]/30">Ver detalhes</Button>
-                  <Button type="button" variant="ghost" onClick={() => setSelectedBroker(broker)} className="h-9 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">Editar</Button>
-                  <Button type="button" variant="ghost" onClick={() => handleToggleStatus(broker)} className="h-9 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">{broker.actionLabel}</Button>
-                  <Button type="button" variant="ghost" onClick={() => openCatalog(broker)} className="h-9 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 text-white/75 hover:bg-white/[0.08] hover:text-white">Abrir catálogo</Button>
+                  <Button type="button" onClick={() => setSelectedBroker(broker)} className="h-9 rounded-xl bg-[#17201b] px-4 text-sm font-semibold text-white transition-all hover:bg-[#138a3e] hover:shadow-[#138a3e]/30">Ver detalhes</Button>
+                  <Button type="button" variant="ghost" onClick={() => setSelectedBroker(broker)} className="h-9 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">Editar</Button>
+                  <Button type="button" variant="ghost" onClick={() => handleToggleStatus(broker)} className="h-9 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">{broker.actionLabel}</Button>
+                  <Button type="button" variant="ghost" onClick={() => openCatalog(broker)} className="h-9 rounded-xl border border-[#dfe2dc] bg-[#fafaf8] px-4 text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]">Abrir catálogo</Button>
                   <Button type="button" variant="ghost" onClick={() => handleDelete(broker)} className="h-9 rounded-xl border border-[#ff6b6b]/15 bg-[#ff6b6b]/8 px-4 text-[#ff9b9b] hover:bg-[#ff6b6b]/12 hover:text-[#ffc1c1]">Excluir</Button>
                 </div>
               </CardContent>
@@ -243,10 +243,10 @@ export function AgencyBrokersPage() {
 
 function SummaryCard({ label, value }: { label: string; value: string }) {
   return (
-    <Card className="rounded-[1.5rem] border-white/[0.08] bg-[linear-gradient(180deg,rgba(17,17,17,0.96),rgba(14,14,14,0.92))] py-0 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+    <Card className="rounded-[1.5rem] border-[#dfe2dc] bg-white py-0 shadow-none">
       <CardContent className="p-4">
-        <p className="text-sm text-white/55">{label}</p>
-        <p className="mt-2.5 text-2xl font-semibold tracking-tight text-white">{value}</p>
+        <p className="text-sm text-[#636963]">{label}</p>
+        <p className="mt-2.5 text-2xl font-semibold tracking-tight text-[#17201b]">{value}</p>
       </CardContent>
     </Card>
   )
@@ -254,9 +254,9 @@ function SummaryCard({ label, value }: { label: string; value: string }) {
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[1rem] border border-white/[0.08] bg-black/20 px-3 py-2.5">
-      <p className="text-[11px] text-white/40">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-white">{value}</p>
+    <div className="rounded-[1rem] border border-[#dfe2dc] bg-[#17201b]/5 px-3 py-2.5">
+      <p className="text-[11px] text-[#636963]">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-[#17201b]">{value}</p>
     </div>
   )
 }
@@ -267,7 +267,7 @@ function FilterButton({ active, onClick, label }: { active: boolean; onClick: ()
       type="button"
       variant="ghost"
       onClick={onClick}
-      className={`h-9 rounded-full border px-4 text-sm ${active ? "border-[#00C853]/20 bg-[#00C853]/10 text-[#69F0AE] hover:bg-[#00C853]/14" : "border-white/[0.08] bg-white/[0.04] text-white/70 hover:bg-white/[0.08] hover:text-white"}`}
+      className={`h-9 rounded-full border px-4 text-sm ${active ? "border-[#138a3e]/20 bg-[#138a3e]/10 text-[#0f6e31] hover:bg-[#138a3e]/14" : "border-[#dfe2dc] bg-[#fafaf8] text-[#636963] hover:bg-[#eef0ec] hover:text-[#17201b]"}`}
     >
       {label}
     </Button>

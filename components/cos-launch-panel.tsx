@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { CalendarDays, Home, Plus, UserRound } from "lucide-react"
+import { ArrowUpRight, CalendarDays, Home, Plus, UserRound } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { BrokerPageShell } from "@/components/broker-page-shell"
@@ -45,8 +45,17 @@ type ConversationCreateResponse = {
 const welcome: Message = {
   id: "welcome",
   role: "assistant",
-  text: "Consulte seus dados ou escolha uma ação para começar.",
+  text: "Comece por uma das perguntas abaixo ou escreva do seu jeito.",
 }
+// Perguntas que o COS já resolve com os dados reais (ver lib/cos-launch/intent.ts).
+const suggestedQuestions = [
+  "Minha agenda de hoje",
+  "Quanto recebi este mês?",
+  "Próximos recebimentos",
+  "Quanto vale minha carteira?",
+  "Meus contratos",
+  "O que o Dot faz?",
+]
 const quickActions = [
   { id: "query:properties", label: "Meus imóveis", icon: Home },
   { id: "query:clients", label: "Meus clientes", icon: UserRound },
@@ -228,6 +237,12 @@ export function CosLaunchPanel() {
     await request({ message })
   }
 
+  async function askQuestion(text: string) {
+    if (busy || requestInFlightRef.current) return
+    setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", text }])
+    await request({ message: text })
+  }
+
   async function runAction(action: string, label?: string) {
     if (busy || requestInFlightRef.current) return
 
@@ -258,57 +273,64 @@ export function CosLaunchPanel() {
 
   return (
     <BrokerPageShell
-      title="COS"
+      title="Dot"
       eyebrow="Portal do corretor"
       subtitle="Operações rápidas com dados reais do EME"
       variant="cos"
       contentClassName="!p-0"
     >
-      <div className="relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-transparent md:bg-[radial-gradient(circle_at_top_left,rgba(214,244,229,.52),transparent_38%),linear-gradient(180deg,#fbfcfa,#f4f7f4)]">
+      <div className="relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-[#f6f6f3]">
         <CosLaunchOperationHealth />
         <div className="mx-auto flex min-h-0 w-full min-w-0 max-w-6xl flex-1 flex-col px-4 pb-3 pt-2 sm:px-6 lg:pb-4 lg:pt-7 lg:pr-[260px]">
-          <header className="mb-3 shrink-0 lg:mb-2">
-            <h1 className="text-[2.1rem] font-medium leading-[1.05] tracking-[-0.035em] text-slate-950 sm:text-[2.2rem] lg:text-[2rem] lg:tracking-[-0.025em]">
+          <header className="mb-5 grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 sm:gap-x-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/dot/dot-eme.webp" alt="" width={80} height={80} className="size-14 object-contain sm:row-span-2 sm:size-20" />
+            <h1 className="pr-36 text-[2rem] font-light leading-[1.05] tracking-[-0.03em] text-[#17201b] sm:text-[2.5rem] lg:pr-0">
               Olá, {firstName}.
             </h1>
+            <p className="col-span-2 text-[15px] text-[#565c56] sm:col-span-1 sm:col-start-2">Sou o Dot. Pergunte sobre sua agenda, seus clientes ou seus números.</p>
           </header>
-          <div className="mb-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:gap-1.5">
+          <div className="mb-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {quickActions.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 disabled={busy}
                 onClick={() => void runAction(item.id, item.label)}
-                className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full border border-slate-200/65 bg-white/70 px-2.5 text-[10px] font-medium text-slate-600 shadow-[0_3px_10px_rgba(15,23,42,.035)] backdrop-blur-xl transition hover:border-emerald-200 hover:bg-white hover:text-emerald-800 disabled:opacity-50 lg:min-h-9 lg:bg-white/75 lg:px-3 lg:text-[11px] lg:font-semibold lg:shadow-[0_4px_14px_rgba(15,23,42,.04)]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#c9cdc7] bg-transparent px-4 text-[14px] font-medium text-[#17201b] transition-colors hover:border-[#17201b] disabled:opacity-50"
               >
-                <item.icon className="size-3 text-emerald-700 lg:size-3.5" />
+                <item.icon className="size-4 text-[#636963]" aria-hidden="true" />
                 {item.label}
               </button>
             ))}
           </div>
 
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-[26px] border border-white/80 bg-white/28 px-3 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,.8)] sm:rounded-[30px] sm:px-5 sm:py-4">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-[14px] border border-[#dfe2dc] bg-white px-3 py-3 sm:px-6 sm:py-5">
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
               <div className="flex-1 space-y-4 overflow-y-auto pr-2">
                 {isConversationLoading ? (
-                  <div className="flex w-fit items-center gap-2 rounded-full bg-white/80 px-3.5 py-2 text-xs text-slate-500 shadow-sm">
-                    <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
-                    Carregando conversa...
+                  <div className="flex w-fit items-center gap-2 px-1 py-2 text-[14px] text-[#636963]">
+                    <span className="size-2 animate-pulse rounded-full bg-[#138a3e]" aria-hidden="true" />
+                    Carregando a conversa
                   </div>
                 ) : messages.map((message) => (
-                  <section key={message.id} className={message.role === "user" ? "ml-auto max-w-2xl" : "max-w-4xl"}>
+                  <section key={message.id} className={message.role === "user" ? "ml-auto max-w-2xl" : message.id === "welcome" ? "max-w-4xl" : "relative max-w-4xl pl-10"}>
+                    {message.role === "assistant" && message.id !== "welcome" ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src="/dot/dot-eme-avatar.webp" alt="" width={32} height={32} className="absolute left-0 top-0 size-8 object-contain" />
+                    ) : null}
                     <div
                       className={
                         message.id === "welcome"
-                          ? "w-full bg-transparent px-1 py-0.5 text-xs italic leading-5 text-slate-400 shadow-none sm:text-[13px]"
+                          ? "w-full bg-transparent px-1 py-0.5 text-[15px] leading-6 text-[#636963]"
                           : message.role === "user"
-                          ? "ml-auto w-fit rounded-[20px_20px_6px_20px] bg-emerald-950 px-3.5 py-2.5 text-sm text-white shadow-sm"
-                          : "w-fit max-w-2xl rounded-[6px_20px_20px_20px] border border-slate-100/80 bg-white/80 px-3.5 py-2.5 text-sm leading-6 text-slate-700 shadow-[0_5px_18px_rgba(15,23,42,.04)] backdrop-blur-xl"
+                          ? "ml-auto w-fit rounded-[16px_16px_4px_16px] bg-[#17201b] px-4 py-2.5 text-[15px] text-[#f6f6f3]"
+                          : "w-fit max-w-2xl whitespace-pre-line rounded-[4px_16px_16px_16px] border border-[#dfe2dc] bg-[#fafaf8] px-4 py-3 text-[15px] leading-6 text-[#17201b]"
                       }
                     >
                       {message.text}
                       {message.role === "assistant" && typeof message.elapsedMs === "number" ? (
-                        <span className="ml-2 text-[10px] text-slate-400">{message.elapsedMs} ms</span>
+                        <span className="ml-2 text-[13px] text-[#636963]">{message.elapsedMs} ms</span>
                       ) : null}
                     </div>
                     {message.cards?.length ? <div className="mt-3"><CosLaunchCards cards={message.cards} /></div> : null}
@@ -319,7 +341,7 @@ export function CosLaunchPanel() {
                             <Link
                               key={action.id}
                               href={action.href}
-                              className="rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold text-emerald-800"
+                              className="inline-flex min-h-11 items-center rounded-full border border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] hover:border-[#17201b]"
                             >
                               {action.label}
                             </Link>
@@ -329,7 +351,7 @@ export function CosLaunchPanel() {
                               type="button"
                               disabled={busy}
                               onClick={() => void runAction(action.id, action.label)}
-                              className="rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold text-emerald-800"
+                              className="inline-flex min-h-11 items-center rounded-full border border-[#c9cdc7] bg-white px-4 text-[14px] font-medium text-[#17201b] hover:border-[#17201b]"
                             >
                               {action.label}
                             </button>
@@ -356,10 +378,28 @@ export function CosLaunchPanel() {
                   </section>
                 ))}
 
+                {!isConversationLoading && !messages.some((message) => message.role === "user") ? (
+                  <ul className="grid gap-px overflow-hidden rounded-[12px] border border-[#dfe2dc] bg-[#dfe2dc] sm:grid-cols-2" aria-label="Perguntas prontas">
+                    {suggestedQuestions.map((question, index) => (
+                      <li key={question} className={index >= 4 ? "hidden bg-white sm:block" : "bg-white"}>
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() => void askQuestion(question)}
+                          className="flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-[15px] text-[#17201b] transition-colors hover:bg-[#fafaf8] disabled:opacity-50"
+                        >
+                          {question}
+                          <ArrowUpRight className="size-4 shrink-0 text-[#636963]" aria-hidden="true" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
                 {busy ? (
-                  <div className="flex w-fit items-center gap-2 rounded-full bg-white/80 px-3.5 py-2 text-xs text-slate-500 shadow-sm">
-                    <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
-                    Consultando o EME...
+                  <div className="flex w-fit items-center gap-2 px-1 py-2 text-[14px] text-[#636963]">
+                    <span className="size-2 animate-pulse rounded-full bg-[#138a3e]" aria-hidden="true" />
+                    Consultando o EME
                   </div>
                 ) : null}
                 <div ref={endRef} />

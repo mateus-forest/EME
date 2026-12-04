@@ -174,7 +174,7 @@ export function BrokerSidebarConversations({
   }
 
   async function deleteConversation(item: CosConversationSummary) {
-    if (!window.confirm("Deseja excluir esta conversa do COS?")) return
+    if (!window.confirm("Deseja excluir esta conversa do Dot?")) return
     try {
       const response = await fetch(`/api/assistant/eme/conversations/${encodeURIComponent(item.id)}`, {
         method: "DELETE",
@@ -211,12 +211,12 @@ export function BrokerSidebarConversations({
   }
 
   return (
-    <section className="mt-2 flex min-h-0 flex-col border-t border-[var(--broker-border)] pt-2" aria-label="Conversas do COS">
+    <section className="mt-2 flex min-h-0 flex-col border-t border-[var(--broker-border)] pt-2" aria-label="Conversas do Dot">
       <div className="flex items-center gap-1 px-0.5">
         <button
           type="button"
           onClick={() => setExpanded((current) => !current)}
-          className="flex h-5.5 min-w-0 flex-1 items-center justify-between rounded-lg px-2.5 text-left text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--broker-muted-soft)] transition-colors hover:bg-[var(--broker-surface-inset)] hover:text-[var(--broker-ink)]"
+          className="flex h-5.5 min-w-0 flex-1 items-center justify-between rounded-lg px-2.5 text-left text-[13px] font-semibold text-[var(--broker-muted-soft)] transition-colors hover:bg-[var(--broker-surface-inset)] hover:text-[var(--broker-ink)]"
           aria-expanded={expanded}
           aria-controls="cos-sidebar-conversation-history"
         >
@@ -226,7 +226,7 @@ export function BrokerSidebarConversations({
         <button
           type="button"
           onClick={() => void createConversation()}
-          className="flex size-6 shrink-0 items-center justify-center rounded-lg text-[var(--broker-muted)] transition-colors hover:bg-[var(--broker-accent-soft)] hover:text-[var(--broker-accent-strong)]"
+          className="flex size-6 shrink-0 items-center justify-center rounded-lg text-[var(--broker-muted)] transition-colors hover:bg-[#eef0ec] hover:text-[#17201b]"
           title="Nova conversa"
         >
           <Plus className="size-3" />
@@ -242,21 +242,21 @@ export function BrokerSidebarConversations({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Buscar conversas"
-              className="h-8 w-full rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)] pl-8 pr-2 text-xs text-[var(--broker-ink)] outline-none placeholder:text-[var(--broker-muted-soft)] focus:border-[var(--broker-accent-border)]"
+              className="h-8 w-full rounded-[var(--broker-radius-sm)] border border-[var(--broker-border)] bg-[var(--broker-surface-subtle)] pl-8 pr-2 text-[13px] text-[var(--broker-ink)] outline-none placeholder:text-[var(--broker-muted-soft)] focus:border-[var(--broker-accent-border)]"
             />
           </label>
 
           <div className="eme-subtle-scrollbar mt-2 max-h-[min(34vh,19rem)] overflow-y-auto pr-0.5">
             {isLoading && conversations.length === 0 ? (
-              <p className="px-2 py-3 text-xs text-[var(--broker-muted-soft)]">Carregando conversas...</p>
+              <p className="px-2 py-3 text-[13px] text-[var(--broker-muted-soft)]">Carregando conversas...</p>
             ) : groupedConversations.length === 0 ? (
-              <p className="px-2 py-3 text-xs leading-relaxed text-[var(--broker-muted-soft)]">
+              <p className="px-2 py-3 text-[13px] leading-relaxed text-[var(--broker-muted-soft)]">
                 {search.trim() ? "Nenhuma conversa encontrada." : "Suas conversas aparecerão aqui."}
               </p>
             ) : (
               groupedConversations.map((group) => (
                 <div key={group.label} className="mb-2.5 last:mb-0">
-                  <p className="mb-1 px-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--broker-muted-soft)]">{group.label}</p>
+                  <p className="mb-1 px-2 text-[13px] font-semibold text-[var(--broker-muted-soft)]">{group.label}</p>
                   <div className="grid gap-0.5">
                     {group.items.map((item) => {
                       const active = item.id === activeConversationId
@@ -272,7 +272,7 @@ export function BrokerSidebarConversations({
                           <button
                             type="button"
                             onClick={() => navigateToConversation(item.id)}
-                            className={`min-w-0 flex-1 truncate px-2 py-2 text-left text-[12px] font-medium ${active ? "text-[var(--broker-accent-strong)]" : "text-[var(--broker-muted)]"}`}
+                            className={`min-w-0 flex-1 truncate px-2 py-2 text-left text-[13px] font-medium ${active ? "text-[var(--broker-accent-strong)]" : "text-[var(--broker-muted)]"}`}
                             title={item.title}
                           >
                             {item.title}
@@ -304,7 +304,7 @@ export function BrokerSidebarConversations({
               ))
             )}
           </div>
-          {feedback ? <p className="mt-2 px-2 text-[10px] leading-relaxed text-red-600">{feedback}</p> : null}
+          {feedback ? <p className="mt-2 px-2 text-[13px] leading-relaxed text-red-600">{feedback}</p> : null}
         </div>
       ) : null}
     </section>
