@@ -11,7 +11,8 @@
  * - `Authorization: Bearer <chave>` comparado em tempo constante; errado → 401;
  * - apenas GET;
  * - corpo só com inteiros agregados (nunca nome, e-mail, telefone ou id);
- * - tabela inexistente → a métrica é omitida; qualquer outro erro → 5xx;
+ * - tabela inexistente ou fonte externa indisponível (`GrupoMfMetricUnavailable`)
+ *   → a métrica é omitida; qualquer outro erro → 5xx;
  *   nenhuma métrica calculável → 5xx (nunca devolvemos zeros inventados).
  */
 import { timingSafeEqual } from "node:crypto"
@@ -91,6 +92,17 @@ export function isMissingTableError(error: unknown): boolean {
   return false
 }
 
+/**
+ * Lançado por uma métrica cuja fonte está fora do ar ou não configurada (ex.:
+ * Stripe sem chave de produção). A métrica é omitida, sem derrubar o relatório.
+ */
+export class GrupoMfMetricUnavailable extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = "GrupoMfMetricUnavailable"
+  }
+}
+
 export class GrupoMfReportError extends Error {
   constructor(message: string) {
     super(message)
@@ -108,7 +120,7 @@ export async function collectGrupoMfMetrics(source: GrupoMfMetricSource): Promis
     try {
       value = await load()
     } catch (error) {
-      if (isMissingTableError(error)) continue
+      if (isMissingTableError(error) || error instanceof GrupoMfMetricUnavailable) continue
       throw error
     }
     if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0) {
